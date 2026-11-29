@@ -2,6 +2,48 @@
 
 Guía de trabajo para el equipo de IS1. La [RTF recibida](Informe-RTF-Planificador-de-Estudios.pdf) evalúa el commit `6169443` y propone aceptar con modificaciones, sin nueva RTF. El [guion de defensa](Guion_defensa_RTF_Planificador.pdf) sirve para la reunión. Esta guía sirve para hacer las correcciones y dejar una prueba de cada una. Las acciones descritas están propuestas, pendientes de comprobar en la versión que las implemente.
 
+## Acta y seguimiento del martes 1 de diciembre
+
+**Uso.** El informe recibido ya documenta la inspección del 29 de noviembre. Este apartado recoge la presentación al equipo productor y los acuerdos del martes. Si se ratifica el dictamen anterior, anotar la ratificación y su fecha. Conservar el PDF recibido como referencia histórica.
+
+**Durante la sesión.** El jefe de revisión abre y sigue la agenda. El productor presenta brevemente el Planificador y la versión revisada. Los revisores exponen los hallazgos y el productor aclara con evidencias. El registrador recoge el problema y el acuerdo. Para un desacuerdo, anotar qué falta comprobar. Dejar la implementación para después de la reunión.
+
+**Sumario para completar al terminar** (extensión orientativa de una página, con el registro detallado como anexo).
+
+| Campo | Registro de la sesión |
+|---|---|
+| Fecha prevista y horario efectivo | 01/12/2026 · inicio y fin por completar |
+| Producto y versión examinada | Planificador de Estudios · informe sobre `6169443` |
+| Asistentes efectivos y roles | Por completar |
+| Hallazgos confirmados, matizados o pendientes | Por completar |
+| Dictamen y motivo | El informe recibido propone aceptar con modificaciones sin nueva RTF. Registrar qué se acuerda el martes. |
+| Responsable de verificar las correcciones | Por acordar |
+| Firmas o constancia de conformidad de los asistentes | Por recoger al cierre |
+
+**Registro de acuerdos.** Para cada punto, recoger qué se acepta o qué queda por comprobar. Completar las últimas columnas cuando exista evidencia de la corrección.
+
+| ID | Acuerdo del martes | Responsable y fecha | Evidencia o commit | Verificación y estado |
+|---|---|---|---|---|
+| G-01 | | | | |
+| G-02 | | | | |
+| G-03 | | | | |
+| M-01 | | | | |
+| M-02 | | | | |
+| M-03 | | | | |
+| M-04 | | | | |
+| M-05 | | | | |
+| M-06 | | | | |
+| M-07 | | | | |
+| L-01 | | | | |
+| L-02 | | | | |
+| L-03 | | | | |
+| L-04 | | | | |
+| L-05 | | | | |
+| L-06 | | | | |
+| L-07 | | | | |
+| L-08 | | | | |
+| L-09 | | | | |
+
 ## Por dónde empezar
 
 | Orden | Trabajo | Resultado para pasar al bloque siguiente |
