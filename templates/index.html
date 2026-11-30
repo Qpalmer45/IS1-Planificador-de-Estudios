@@ -821,6 +821,7 @@
         <section class="mini-game-card" aria-labelledby="sudoku-title">
           <h3 id="sudoku-title">Sudoku diario</h3>
           <p>Un tablero cada día. Completa las casillas vacías.</p>
+          <small id="sudoku-highscore" class="mini-game-highscore"></small>
           <div id="sudoku-status" role="status" aria-live="polite">Cargando…</div>
           <div id="sudoku-board" class="sudoku-board" role="group" aria-label="Sudoku 9 por 9"></div>
           <div class="mini-game-actions"><button id="sudoku-check" type="button" class="primary-btn">Comprobar</button><button id="sudoku-reset" type="button" class="secondary-btn">Reiniciar</button></div>
@@ -828,6 +829,7 @@
         <section class="mini-game-card" aria-labelledby="game2048-title">
           <h3 id="game2048-title">2048</h3>
           <p>Usa las flechas o los botones para combinar números iguales.</p>
+          <small id="game2048-highscore" class="mini-game-highscore"></small>
           <div id="game2048-score" role="status">Puntuación: 0</div>
           <div id="game2048-board" class="game2048-board" role="group" aria-label="Tablero 2048"></div>
           <div class="mini-game-actions mini-game-arrows">
@@ -838,6 +840,7 @@
         <section class="mini-game-card" aria-labelledby="simon-title">
           <h3 id="simon-title">Simon</h3>
           <p>Memoriza y repite la secuencia de colores.</p>
+          <small id="simon-highscore" class="mini-game-highscore"></small>
           <div id="simon-status" role="status" aria-live="polite">Pulsa Empezar.</div>
           <div id="simon-board" class="simon-board" role="group" aria-label="Simon de cuatro colores">
             <button type="button" data-simon="0" aria-label="Verde"></button><button type="button" data-simon="1" aria-label="Rojo"></button>

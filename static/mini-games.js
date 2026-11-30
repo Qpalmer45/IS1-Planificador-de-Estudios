@@ -18,6 +18,14 @@
 
   // Sudoku diario: nunca exponer la solución en el GET; comprobar en el servidor.
   let sudokuInitial = null, sudokuValues = null, sudokuKey = "";
+  const sudokuBestKey = "studyplan:sudoku:best-time:v1:" + email;
+  let sudokuStart = 0;
+  const sudokuHighscore = $("sudoku-highscore");
+  const formatSeconds = s => s >= 60 ? Math.floor(s / 60) + " min " + (s % 60) + " s" : s + " s";
+  function renderSudokuRecord() {
+    const best = Number(read(sudokuBestKey));
+    if (sudokuHighscore) sudokuHighscore.textContent = best > 0 ? "Récord: " + formatSeconds(best) : "";
+  }
   const sudokuCells = [];
   for (let i = 0; i < 81; i++) {
     const input = document.createElement("input");
@@ -59,6 +67,8 @@
         ? saved.map((row,r) => row.map((n,c) => sudokuInitial[r][c] || (Number.isInteger(n) && n >= 0 && n <= 9 ? n : 0)))
         : sudokuInitial.map(row => row.slice());
       renderSudoku(); $("sudoku-status").textContent = "Sudoku del " + data.fecha + ".";
+      sudokuStart = Date.now();
+      renderSudokuRecord();
     } catch (_) { $("sudoku-status").textContent = "No se ha podido cargar el Sudoku. Recarga la página."; }
   }
   $("sudoku-check").addEventListener("click", async () => {
@@ -70,19 +80,33 @@
       });
       const data = await response.json();
       if (!response.ok) throw Error(data.error || "No se pudo comprobar");
-      $("sudoku-status").textContent = data.completo ? "¡Sudoku completado!" :
-        "Todavía no es correcto. Casillas vacías: " + data.restantes + ".";
+      if (data.completo) {
+        const elapsed = Math.max(1, Math.round((Date.now() - sudokuStart) / 1000));
+        const best = Number(read(sudokuBestKey));
+        if (!best || elapsed < best) {
+          store(sudokuBestKey, elapsed);
+          renderSudokuRecord();
+          $("sudoku-status").textContent = "¡Sudoku completado! Nuevo récord: " + formatSeconds(elapsed) + ".";
+        } else {
+          $("sudoku-status").textContent = "¡Sudoku completado! Tu récord es " + formatSeconds(best) + ".";
+        }
+      } else {
+        $("sudoku-status").textContent = "Todavía no es correcto. Casillas vacías: " + data.restantes + ".";
+      }
     } catch (error) { $("sudoku-status").textContent = error.message; }
   });
   $("sudoku-reset").addEventListener("click", () => {
     if (!sudokuInitial) return;
     sudokuValues = sudokuInitial.map(row => row.slice()); store(sudokuKey, sudokuValues);
+    sudokuStart = Date.now();
     renderSudoku(); $("sudoku-status").textContent = "Sudoku reiniciado.";
   });
   void loadSudoku();
 
   // 2048: reglas deterministas en cliente, números aleatorios mediante Web Crypto.
   const key2048 = "studyplan:2048:v1:" + email;
+  const record2048Key = "studyplan:2048:record:v1:" + email;
+  const highscore2048 = $("game2048-highscore");
   let game = read(key2048);
   if (!game || !Array.isArray(game.board) || game.board.length !== 16 || !game.board.every(n => Number.isInteger(n) && n >= 0)) game = {board:Array(16).fill(0),score:0};
   // Coloca una ficha nueva (2 o 4) en una casilla vacía al azar.
@@ -100,6 +124,9 @@
     });
     $("game2048-score").textContent = "Puntuación: " + game.score +
       (game.board.includes(2048) ? " · ¡Has llegado a 2048!" : "");
+    const best = Number(read(record2048Key)) || 0;
+    if (game.score > best) store(record2048Key, game.score);
+    if (highscore2048) highscore2048.textContent = "Récord: " + Math.max(best, game.score);
     store(key2048, game);
   }
   // Aplica la regla de fusión de una fila/columna del 2048 y suma los puntos.
@@ -150,6 +177,12 @@
   const simonKey = "studyplan:simon:record:v1:" + email;
   // Devuelve el récord de rondas de Simon guardado para este usuario.
   const record = () => Number(read(simonKey)) || 0;
+  const simonHighscore = $("simon-highscore");
+  // Muestra el récord de rondas de Simon en la tarjeta del juego.
+  function renderSimonRecord() {
+    if (simonHighscore) simonHighscore.textContent = record() > 0 ? "Récord: " + record() + " rondas" : "";
+  }
+  renderSimonRecord();
   // Cancela los temporizadores pendientes y apaga los botones iluminados.
   function clearTimers() { timerIds.forEach(clearTimeout); timerIds = []; simonButtons.forEach(b => b.classList.remove("lit")); }
   // Enciende un botón de Simon durante un instante según la secuencia.
@@ -178,6 +211,7 @@
     cursor++;
     if (cursor===sequence.length) {
       accepting = false; store(simonKey, Math.max(record(), sequence.length));
+      renderSimonRecord();
       $("simon-status").textContent = "¡Correcto! Preparando siguiente ronda…";
       timerIds.push(setTimeout(nextRound, 900));
     }
