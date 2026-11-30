@@ -53,7 +53,7 @@ El Product Backlog está compuesto por las Historias de Usuario documentadas en 
 - Joaquín Palmer Pifarré
 - Antonio Bucciarelli Imbrondone
 - Yong Sheng Zhou Zhou
-- Pablo Pérez Roldán
+- Pablo Hernández Roldán
 - Andrés Fernández Cordero
 
 ## Cómo poner en marcha la aplicación
