@@ -106,6 +106,24 @@ class TestHorariosYPeriodosLibres(unittest.TestCase):
         self.assertEqual(asig_creada["dificultad"], "media")
         self.assertEqual(asig_creada["prioridad"], "media")
 
+    def test_horario_rechazado_no_crea_una_asignatura(self):
+        self.registrar()
+        bloque = {"dia_semana": "lunes", "hora_inicio": "10:00", "hora_fin": "11:00"}
+        url = "/api/horarios"
+        largo = "T" * 101
+        self.assertEqual(self.client.post(url, json={**bloque, "asignatura_nombre": largo}).status_code, 400)
+        primera = self.client.post(url, json={**bloque, "asignatura_nombre": "Física"})
+        self.assertEqual(primera.status_code, 201)
+        self.assertEqual(self.client.post(url, json={**bloque, "asignatura_nombre": "Química"}).status_code, 400)
+        segunda = self.client.post(url, json={**bloque, "dia_semana": "martes", "asignatura_nombre": "Física"})
+        url_edicion = f"{url}/{segunda.get_json()['id']}"
+        self.assertEqual(self.client.patch(url_edicion, json={"asignatura_nombre": largo}).status_code, 400)
+        solapado = {**bloque, "asignatura_nombre": "Biología"}
+        self.assertEqual(self.client.patch(url_edicion, json=solapado).status_code, 400)
+        nombres = [a["nombre"] for a in self.client.get("/api/asignaturas").get_json()]
+        self.assertEqual(nombres, ["Física"])
+        self.assertEqual(self.client.get(url_edicion).get_json()["dia_semana"], "martes")
+
     def test_crear_clase_reutiliza_asignatura_si_ya_existe_por_nombre(self):
         """Si se introduce el nombre de una asignatura ya existente, se asocia a esa en lugar de duplicarla."""
         self.registrar()

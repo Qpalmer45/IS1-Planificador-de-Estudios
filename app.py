@@ -1417,7 +1417,7 @@ def resolver_o_crear_asignatura(db, usuario_id, data):
             if asig["nombre"].strip().casefold() == nombre_limpio.casefold():
                 return asig["id"]
 
-        # Si no existe, se crea automáticamente con valores por defecto
+        nombre_limpio = validar_nombre_asignatura(nombre_limpio)
         cursor = db.execute(
             "INSERT INTO asignaturas (usuario_id, nombre, dificultad, prioridad) VALUES (?, ?, 'media', 'media')",
             (usuario_id, nombre_limpio),
@@ -1487,16 +1487,18 @@ def crear_horario():
     db = get_db()
 
     with db:
-        try:
-            asignatura_id = resolver_o_crear_asignatura(db, usuario_id, data)
-        except ValueError as e:
-            return jsonify({"error": str(e)}), 400
-
+        # Comprueba el bloque antes de crear una asignatura que podría quedar huérfana.
+        db.execute("BEGIN IMMEDIATE")
         solapado = buscar_solapamiento_horario(db, usuario_id, dia_semana, hora_inicio, hora_fin)
         if solapado is not None:
             return jsonify({
                 "error": f"El horario se solapa con la clase existente '{solapado['asignatura_nombre']}' ({solapado['hora_inicio']} - {solapado['hora_fin']})."
             }), 400
+
+        try:
+            asignatura_id = resolver_o_crear_asignatura(db, usuario_id, data)
+        except ValueError as e:
+            return jsonify({"error": str(e)}), 400
 
         cursor = db.execute(
             """INSERT INTO horarios_clases
@@ -1575,18 +1577,20 @@ def actualizar_horario(horario_id):
     aula = str(data["aula"]).strip() if "aula" in data else actual["aula"]
 
     with db:
+        # Comprueba el bloque antes de crear una asignatura que podría quedar huérfana.
+        db.execute("BEGIN IMMEDIATE")
+        solapado = buscar_solapamiento_horario(db, usuario_id, dia_semana, hora_inicio, hora_fin, exclude_id=horario_id)
+        if solapado is not None:
+            return jsonify({
+                "error": f"El horario modificado se solapa con '{solapado['asignatura_nombre']}' ({solapado['hora_inicio']} - {solapado['hora_fin']})."
+            }), 400
+
         asignatura_id = actual["asignatura_id"]
         if "asignatura_id" in data or "asignatura_nombre" in data or "nombre_asignatura" in data:
             try:
                 asignatura_id = resolver_o_crear_asignatura(db, usuario_id, data)
             except ValueError as e:
                 return jsonify({"error": str(e)}), 400
-
-        solapado = buscar_solapamiento_horario(db, usuario_id, dia_semana, hora_inicio, hora_fin, exclude_id=horario_id)
-        if solapado is not None:
-            return jsonify({
-                "error": f"El horario modificado se solapa con '{solapado['asignatura_nombre']}' ({solapado['hora_inicio']} - {solapado['hora_fin']})."
-            }), 400
 
         db.execute(
             """UPDATE horarios_clases
