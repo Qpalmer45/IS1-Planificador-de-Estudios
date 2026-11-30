@@ -840,6 +840,30 @@ class TestStudyPlannerApp(unittest.TestCase):
         self.assertEqual(asignatura["nombre"], "Matemáticas I")
         self.assertEqual(asignatura["usuario_id"], 1)
 
+    def test_longitud_del_nombre_al_crear_y_renombrar_asignaturas(self):
+        self.registrar()
+        nombre = "Á" * 100
+        creada = self.crear_asignatura(" " + nombre + " ")
+        self.assertEqual(creada.status_code, 201)
+        url = f"/api/asignaturas/{creada.get_json()['id']}"
+        self.assertEqual(self.crear_asignatura(nombre + "B").status_code, 400)
+        self.assertEqual(self.client.patch(url, json={"nombre": nombre + "B"}).status_code, 400)
+        self.assertEqual(self.client.get(url).get_json()["nombre"], nombre)
+        self.assertEqual(self.client.patch(url, json={"nombre": "B" * 100}).status_code, 200)
+
+    def test_editar_atributos_de_asignatura_con_nombre_largo_preexistente(self):
+        self.registrar()
+        nombre = "A" * 101
+        with sqlite3.connect(main_app.DATABASE) as db:
+            asignatura_id = db.execute(
+                "INSERT INTO asignaturas (usuario_id, nombre) VALUES (1, ?)", (nombre,)
+            ).lastrowid
+        url = f"/api/asignaturas/{asignatura_id}"
+        respuesta = self.client.patch(url, json={"nombre": nombre, "prioridad": "alta"})
+        self.assertEqual(respuesta.status_code, 200)
+        self.assertEqual(respuesta.get_json()["nombre"], nombre)
+        self.assertEqual(respuesta.get_json()["prioridad"], "alta")
+
     def test_crear_asignatura_rechaza_nombre_ausente_vacio_o_no_textual(self):
         """La creación devuelve 400 si nombre falta, está vacío o no es texto."""
         self.registrar()

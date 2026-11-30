@@ -642,6 +642,19 @@ def list_asignaturas():
     return jsonify([asignatura_to_dict(row) for row in rows]), 200
 
 
+LONGITUD_MAX_NOMBRE_ASIGNATURA = 100
+
+
+def validar_nombre_asignatura(valor, nombre_actual=None):
+    """Recorta espacios y permite conservar un nombre anterior al límite."""
+    if not isinstance(valor, str) or not valor.strip():
+        raise ValueError("El nombre de la asignatura no puede estar vacío.")
+    nombre = valor.strip()
+    if len(nombre) > LONGITUD_MAX_NOMBRE_ASIGNATURA and nombre != nombre_actual:
+        raise ValueError(f"El nombre de la asignatura admite hasta {LONGITUD_MAX_NOMBRE_ASIGNATURA} caracteres.")
+    return nombre
+
+
 @app.post("/api/asignaturas")
 @login_required
 def create_asignatura():
@@ -652,12 +665,10 @@ def create_asignatura():
     if not isinstance(data, dict):
         return jsonify({"error": "Debes enviar un objeto JSON con el nombre de la asignatura."}), 400
 
-    # Exige un nombre textual no vacío y guarda su versión sin espacios
-    # exteriores para mantener los registros consistentes.
-    nombre = data.get("nombre")
-    if not isinstance(nombre, str) or not nombre.strip():
-        return jsonify({"error": "El nombre de la asignatura no puede estar vacío."}), 400
-    nombre = nombre.strip()
+    try:
+        nombre = validar_nombre_asignatura(data.get("nombre"))
+    except ValueError as exc:
+        return jsonify(error=str(exc)), 400
 
     dificultad = "media"
     if "dificultad" in data:
@@ -719,7 +730,7 @@ def update_asignatura(asignatura_id):
     usuario_id = session["usuario_id"]
     db = get_db()
     existing = db.execute(
-        "SELECT id FROM asignaturas WHERE id = ? AND usuario_id = ?",
+        "SELECT id, nombre FROM asignaturas WHERE id = ? AND usuario_id = ?",
         (asignatura_id, usuario_id),
     ).fetchone()
     # Se informa como no encontrada si no existe o pertenece a otro usuario.
@@ -735,11 +746,12 @@ def update_asignatura(asignatura_id):
     params = []
 
     if "nombre" in data:
-        nombre = data["nombre"]
-        if not isinstance(nombre, str) or not nombre.strip():
-            return jsonify({"error": "El nombre de la asignatura no puede estar vacío."}), 400
+        try:
+            nombre = validar_nombre_asignatura(data["nombre"], existing["nombre"])
+        except ValueError as exc:
+            return jsonify(error=str(exc)), 400
         updates.append("nombre = ?")
-        params.append(nombre.strip())
+        params.append(nombre)
 
     if "dificultad" in data:
         dif_val = data["dificultad"]
