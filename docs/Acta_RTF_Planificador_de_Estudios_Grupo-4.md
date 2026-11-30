@@ -13,6 +13,7 @@ Planificador de Estudios · Ingeniería del Software I
 | Asistente | Grupo | Papel en la reunión |
 | --- | --- | --- |
 | Joaquín Palmer Pifarré | Grupo 6 | Representante del equipo revisado |
+| Yong Sheng Zhou Zhou | Grupo 6 | Representante del equipo revisado |
 | David Peñaranda Ortega | Grupo 4 | Jefe de revisión y registrador |
 | Jaime Martin Berges | Grupo 4 | Revisor |
 
@@ -109,6 +110,7 @@ El seguimiento se realizará mediante las evidencias de las correcciones en el r
 | Participante | Representación | Firma |
 | --- | --- | --- |
 | Joaquín Palmer Pifarré | Equipo revisado | \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ |
+| Yong Sheng Zhou Zhou | Equipo revisado | \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ |
 | David Peñaranda Ortega | Grupo 4 · Revisión | \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ |
 | Jaime Martin Berges | Grupo 4 · Revisión | \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ |
 
