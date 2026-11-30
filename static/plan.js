@@ -30,6 +30,7 @@
     if (Array.isArray(saved)) blocks = saved.filter(b => b && typeof b.fecha === "string" && typeof b.motivo === "string");
   } catch (_) { blocks = []; }
 
+  // Devuelve las fechas de los siete días que componen la semana a partir de la fecha elegida.
   function weekDates() {
     const base = new Date(dateInput.value + "T12:00:00");
     if (Number.isNaN(base.getTime())) return [];
@@ -41,12 +42,14 @@
     });
   }
 
+  // Guarda la lista de bloqueos en localStorage para este usuario.
   function persistBlocks() {
     if (!blocksKey) return;
     try { localStorage.setItem(blocksKey, JSON.stringify(blocks)); }
     catch (_) { blockFeedback.textContent = "No se pudieron guardar los bloqueos en este navegador."; }
   }
 
+  // Dibuja el selector de día y la mini-cuadrícula semanal con las franjas bloqueadas.
   function renderBlocks() {
     const days = weekDates();
     const previous = blockDate.value;
@@ -176,6 +179,7 @@
     });
   }
 
+  // Descarga las preferencias de estudio y rellena el formulario y la duración del generador.
   async function cargarPreferenciasEstudio() {
     try {
       const res = await fetch("/api/preferencias-estudio", { credentials: "same-origin" });
@@ -247,6 +251,7 @@
   const homeContent = document.getElementById("home-study-plan-content");
   const homeSummary = document.getElementById("home-study-plan-summary");
 
+  // Muestra el plan guardado como resumen semanal dentro de la pestaña Inicio.
   function renderHomePlan(plan) {
     if (!homeContent || !homeSummary) return;
     homeContent.replaceChildren();
@@ -288,6 +293,7 @@
     homeContent.append(grid);
   }
 
+  // Persiste los parámetros y el plan generado en localStorage para restaurarlos después.
   function guardarPlan(plan) {
     if (!storageKey) return;
     try {
@@ -298,6 +304,7 @@
     }
   }
 
+  // Recupera el último plan guardado, restaura los parámetros del formulario y lo vuelve a dibujar.
   function restaurarPlan() {
     if (!storageKey) return;
     try {
@@ -315,6 +322,7 @@
     }
   }
 
+  // Crea un elemento DOM con el texto indicado, evitando la inyección de HTML.
   function text(tag, value, className) {
     const node = document.createElement(tag);
     node.textContent = value;
@@ -322,11 +330,13 @@
     return node;
   }
 
+  // Convierte una hora 'HH:MM' a minutos desde medianoche.
   function minutosDeHora(hora) {
     const [horas, minutos] = hora.split(":").map(Number);
     return horas * 60 + minutos;
   }
 
+  // Dibuja la semana completa: una tarjeta por día con sus sesiones, bloqueos y descansos.
   function render(plan) {
     week.replaceChildren();
     summary.textContent = plan.total_sesiones

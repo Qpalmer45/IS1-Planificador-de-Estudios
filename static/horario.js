@@ -36,6 +36,7 @@
     { bg: "#fef2f2", border: "#ef4444", text: "#b91c1c" }  // Rojo suave
   ];
 
+  // Elige de forma determinista un color de la paleta a partir del nombre de la asignatura.
   function obtenerColorParaAsignatura(nombre) {
     if (!nombre) return PALETA_COLORES[0];
     let hash = 0;
@@ -90,7 +91,7 @@
   const freeDaysEmpty = document.getElementById("free-days-empty");
   const freeDaysFeedback = document.getElementById("free-days-feedback");
 
-  // Helper de llamada a la API
+  // Llama a la API en JSON; redirige al login si la sesión caducó y lanza el error del servidor.
   async function fetchApi(path, options = {}) {
     const res = await fetch(path, {
       ...options,
@@ -113,13 +114,14 @@
     return res.status === 204 ? null : data;
   }
 
-  // Notificaciones de feedback
+  // Muestra un mensaje de feedback con el estilo de éxito o error indicado.
   function mostrarFeedback(el, msg, tipo = "error") {
     if (!el) return;
     el.textContent = msg;
     el.className = `feedback-alert ${tipo}`;
   }
 
+  // Oculta el feedback anterior antes de iniciar otra operación.
   function limpiarFeedback(el) {
     if (!el) return;
     el.textContent = "";
@@ -130,6 +132,7 @@
   // CARGA DE DATOS
   // =========================================================================
 
+  // Descarga las asignaturas del usuario y refresca el selector del modal de clases.
   async function cargarAsignaturas() {
     try {
       const data = await fetchApi("/api/asignaturas");
@@ -142,6 +145,7 @@
     }
   }
 
+  // Reconstruye las opciones del selector: placeholder, asignaturas existentes y "nueva asignatura".
   function actualizarSelectAsignaturas(asignaturaSeleccionadaId = null) {
     if (!classSubjectSelect) return;
 
@@ -171,6 +175,7 @@
     classSubjectSelect.appendChild(newOption);
   }
 
+  // Descarga los bloques de clase y vuelve a dibujar la cuadrícula semanal.
   async function cargarHorarios() {
     try {
       limpiarFeedback(scheduleFeedbackEl);
@@ -185,6 +190,7 @@
     }
   }
 
+  // Actualiza el contador de clases semanales en la vista y en la navegación.
   function actualizarContadorClases() {
     const total = horarios.length;
     if (classCounterEl) {
@@ -196,6 +202,7 @@
     }
   }
 
+  // Descarga los períodos libres (festivos, vacaciones) y repinta su lista.
   async function cargarPeriodosLibres() {
     try {
       limpiarFeedback(freeDaysFeedback);
@@ -213,11 +220,13 @@
   // RENDERIZADO DE LA CUADRÍCULA SEMANAL
   // =========================================================================
 
+  // Convierte una hora 'HH:MM' a minutos desde medianoche para calcular posiciones.
   function horaStringToMinutos(horaStr) {
     const [h, m] = horaStr.split(":").map(Number);
     return h * 60 + m;
   }
 
+  // Dibuja la cuadrícula semanal con franjas horarias clickeables y los bloques de clase posicionados.
   function renderizarCuadricula() {
     if (!gridContainer) return;
     gridContainer.innerHTML = "";
@@ -376,6 +385,7 @@
   // GESTIÓN DEL MODAL DE CLASES
   // =========================================================================
 
+  // Abre el modal de clase en modo creación (con día/hora opcionales) o edición de una clase existente.
   function abrirModalClase({ claseData = null, dia = "lunes", horaInicio = "09:00", horaFin = "10:00" } = {}) {
     if (!classModal) return;
 
@@ -434,6 +444,7 @@
     }, 50);
   }
 
+  // Cierra el modal, limpia el estado de edición y desbloquea el desplazamiento del fondo.
   function cerrarModalClase() {
     if (!classModal) return;
     classModal.hidden = true;
@@ -606,6 +617,7 @@
   // GESTIÓN DE DÍAS Y PERÍODOS LIBRES (FESTIVOS / VACACIONES)
   // =========================================================================
 
+  // Dibuja la lista de períodos libres ordenados por fecha con su botón de eliminación.
   function renderizarPeriodosLibres() {
     if (!freeDaysList) return;
     freeDaysList.replaceChildren();

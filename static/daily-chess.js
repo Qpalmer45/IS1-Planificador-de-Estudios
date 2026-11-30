@@ -9,7 +9,9 @@
   const prompt=document.getElementById("daily-chess-prompt");
   const email=document.getElementById("user-email-display")?.textContent?.trim()||"guest";
   const cells={};let puzzles=[],completed=[],index=0,initial={},pieces={},selected=null,busy=false,storageKey="";
+  // Indica si la pieza de una casilla pertenece al color que debe mover.
   const isOwn=p=>p&&p!== "."&&(p===p.toUpperCase())===(puzzles[index].color==="white");
+  // Convierte la notación FEN del ejercicio en un mapa de casillas -> pieza.
   function parseFen(fen){
     const result={},ranks=fen.split(" ")[0].split("/");
     if(ranks.length!==8)throw Error("FEN inválido");
@@ -19,8 +21,11 @@
     }if(file!==8)throw Error("FEN inválido");});
     return result;
   }
+  // Guarda en localStorage los IDs de los ejercicios ya resueltos hoy.
   function persist(){try{localStorage.setItem(storageKey,JSON.stringify(completed));}catch(_){}}
+  // Carga la posición inicial del ejercicio actual y limpia la selección.
   function load(){initial=parseFen(puzzles[index].fen);pieces={...initial};selected=null;}
+  // Repinta el tablero, el indicador de progreso y el estado de los botones.
   function render(){
     const done=completed.includes(puzzles[index].id);
     for(const [square,button] of Object.entries(cells)){
@@ -34,6 +39,7 @@
     progress.textContent=completed.length+"/5 ejercicios completados hoy."+(completed.length===5?" ¡Reto diario terminado!":"");
     document.getElementById("daily-chess-hint").disabled=busy||done;
   }
+  // Envía la jugada al servidor para comprobarla y, si es correcta, avanza al siguiente ejercicio.
   async function attempt(from,to){
     if(busy)return;busy=true;
     status.textContent="Comprobando jugada…";
@@ -51,6 +57,7 @@
     }catch(_){status.textContent="Error de conexión. Reintenta la jugada.";}
     selected=null;busy=false;render();
   }
+  // Gestiona la selección de pieza y destino al hacer clic en una casilla.
   function click(square){
     if(!puzzles.length||busy||completed.includes(puzzles[index].id))return;
     if(selected===null){if(isOwn(pieces[square])){selected=square;status.textContent="Selecciona el destino.";}else status.textContent="Selecciona una pieza del color que juega.";}
@@ -72,6 +79,7 @@
     completed=completed.filter(id=>id!==puzzles[index].id);persist();load();
     status.textContent="Ejercicio reiniciado. Selecciona una pieza.";render();
   });
+  // Descarga los cinco ejercicios del día, restaura el progreso guardado y arranca el reto.
   async function init(){
     status.textContent="Cargando cinco ejercicios desde la API…";
     try{

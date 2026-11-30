@@ -1006,6 +1006,7 @@ try:
 except (ZoneInfoNotFoundError, Exception):
     from datetime import tzinfo
     class _FallbackMadrid(tzinfo):
+        """Zona horaria de reserva si el sistema no tiene datos de Europe/Madrid."""
         key = "Europe/Madrid"
         def utcoffset(self, dt):
             return timedelta(hours=1)
@@ -1017,10 +1018,12 @@ except (ZoneInfoNotFoundError, Exception):
 
 
 def hoy_planificador():
+    """Devuelve la fecha de 'hoy' en la zona horaria del planificador (Europe/Madrid)."""
     return datetime.now(ZONA_PLANIFICADOR).date()
 
 
 def validar_minutos_semanales(valor):
+    """Valida que el objetivo semanal de estudio sea un entero entre 0 y 10080 minutos."""
     if type(valor) is not int or not 0 <= valor <= 10080:
         raise ValueError("El tiempo semanal debe ser un entero entre 0 y 10080 minutos.")
     return valor
@@ -1072,6 +1075,7 @@ def validar_tarea(datos, parcial=False, fecha_anterior=None):
 
 
 def listar_tareas_planificadas(usuario_id):
+    """Devuelve las tareas, entregas y exámenes del usuario ordenadas por fecha límite."""
     filas = get_db().execute(
         """SELECT id, titulo, tipo, fecha_limite, minutos_estimados, minutos_semanales, asignatura_id
            FROM tareas_planificadas WHERE usuario_id = ? ORDER BY fecha_limite, id""",
@@ -1083,12 +1087,14 @@ def listar_tareas_planificadas(usuario_id):
 @app.get("/api/tareas")
 @login_required
 def listar_tareas():
+    """Lista las actividades planificables del usuario autenticado (HU04)."""
     return jsonify(listar_tareas_planificadas(session["usuario_id"]))
 
 
 @app.post("/api/tareas")
 @login_required
 def crear_tarea():
+    """Crea una tarea, entrega o examen para el usuario autenticado (HU04)."""
     try:
         campos = validar_tarea(request.get_json(silent=True))
     except ValueError as error:
@@ -1112,6 +1118,7 @@ def crear_tarea():
 @app.patch("/api/tareas/<int:tarea_id>")
 @login_required
 def editar_tarea(tarea_id):
+    """Actualiza parcialmente una actividad propia; los exámenes no admiten minutos propios."""
     db = get_db()
     identidad = {"id": str(tarea_id), "usuario_id": session["usuario_id"]}
     with db:
@@ -1154,6 +1161,7 @@ def editar_tarea(tarea_id):
 @app.delete("/api/tareas/<int:tarea_id>")
 @login_required
 def eliminar_tarea(tarea_id):
+    """Elimina una actividad planificada que pertenezca al usuario actual."""
     db = get_db()
     with db:
         cursor = db.execute(
@@ -1270,6 +1278,7 @@ def api_datos_planificacion():
 @app.route("/api/plan/semana", methods=["GET", "POST"])
 @login_required
 def api_plan_semana():
+    """Genera la vista previa del plan semanal a partir de los datos guardados (HU42)."""
     from planificador import generar_semana
     usuario_id = session["usuario_id"]
     datos = request.get_json(silent=True) if request.method == "POST" else None
@@ -1955,6 +1964,7 @@ def configurar_recordatorios():
 
 @app.route('/api/recordatorios', methods=['GET'])
 def obtener_recordatorios():
+    """Devuelve las tareas, entregas y exámenes próximos dentro del periodo de aviso (HU19)."""
     # Detectar el ID de usuario desde la sesión
     user_id = session.get('usuario_id') or session.get('user_id')
     if not user_id:
@@ -2140,6 +2150,7 @@ CHESS_PUZZLE_API = "https://chess.mauriulloa.com/v1/puzzles"
 
 
 def _chess_fetch_json(url):
+    """Descarga y decodifica un JSON de la API externa de ajedrez (HU44)."""
     import json
     from urllib.request import Request, urlopen
     req = Request(url, headers={"User-Agent": "StudyPlan/1.0", "Accept": "application/json"})
@@ -2200,6 +2211,7 @@ def _chess_daily_set(today):
 
 @app.get("/api/ajedrez/diario")
 def api_ajedrez_diario():
+    """Devuelve los cinco ejercicios de mate en una jugada del día, sin la solución (HU44)."""
     from datetime import date
     try:
         puzzles = _chess_daily_set(date.today().isoformat())
@@ -2213,6 +2225,7 @@ def api_ajedrez_diario():
 
 @app.post("/api/ajedrez/comprobar")
 def api_ajedrez_comprobar():
+    """Comprueba en el servidor si el movimiento propuesto resuelve el ejercicio del día."""
     from datetime import date
     data = request.get_json(silent=True) or {}
     ident, move = data.get("id"), data.get("movimiento")
@@ -2231,11 +2244,14 @@ def api_ajedrez_comprobar():
 # Juegos mentales: API REST propia de Sudoku diario, 2048 y Simon.
 # Sin proveedores externos ni claves. Generación determinista y validación del servidor.
 def _sudoku_daily(date_string):
+    """Genera de forma determinista el tablero y la solución del Sudoku de una fecha."""
     import hashlib
     import random
     seed = int.from_bytes(hashlib.sha256(date_string.encode("utf-8")).digest()[:8], "big")
     rng = random.Random(seed)
     base = [0, 1, 2]
+
+    # Baraja las bandas y columnas del patrón base para obtener una solución válida.
     def shuffled_bands():
         groups = rng.sample(base, 3)
         return [g * 3 + x for g in groups for x in rng.sample(base, 3)]
@@ -2250,6 +2266,7 @@ def _sudoku_daily(date_string):
 
 @app.get("/api/juegos/sudoku/diario")
 def api_sudoku_daily():
+    """Devuelve el tablero del Sudoku diario sin revelar la solución."""
     from datetime import date
     today = date.today().isoformat()
     board, _ = _sudoku_daily(today)
@@ -2258,6 +2275,7 @@ def api_sudoku_daily():
 
 @app.post("/api/juegos/sudoku/comprobar")
 def api_sudoku_check():
+    """Valida el tablero enviado: conserva las pistas y comprueba si está completo."""
     from datetime import date
     data = request.get_json(silent=True) or {}
     board = data.get("tablero")
@@ -2281,6 +2299,7 @@ def api_sudoku_check():
 
 @app.get("/api/juegos/configuracion")
 def api_games_config():
+    """Expone la configuración compartida de los juegos mentales al cliente y a los tests."""
     # API interna versionada: reglas compartidas por cliente y tests.
     return jsonify({"version": 1, "2048": {"tamano": 4, "objetivo": 2048},
                     "simon": {"colores": 4, "max_rondas": 99}})

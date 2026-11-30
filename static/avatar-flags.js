@@ -23,6 +23,7 @@
   const flag = code => [...code].map(c => String.fromCodePoint(127397 + c.charCodeAt(0))).join("");
   const normalize = str => str.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
   const countries = countryCodes.map(code => ({ code, name: display ? display.of(code) : code })).sort((a,b) => a.name.localeCompare(b.name, "es"));
+  // Crea la imagen de una bandera desde flagcdn.com; si falla, muestra el emoji regional.
   function makeFlagImage(code, size = 40) {
     const img = document.createElement("img");
     img.className = "avatar-flag-image";
@@ -34,6 +35,7 @@
     }, { once: true });
     return img;
   }
+  // Muestra el escudo de un equipo como avatar del perfil.
   function setClubAvatar(club) {
     if (!club || !/^https:\/\//.test(club.escudo) || !club.nombre) return;
     avatar.replaceChildren();
@@ -47,6 +49,7 @@
     avatar.title = "Escudo: " + club.nombre + ". Cambiar avatar";
     avatar.setAttribute("aria-label", avatar.title);
   }
+  // Muestra la bandera del país indicado, o restaura la inicial si el código no es válido.
   function setAvatar(code) {
     const valid = countryCodes.includes(code);
     avatar.replaceChildren();
@@ -56,6 +59,7 @@
     avatar.title = valid ? "Bandera: " + countries.find(c => c.code === code).name + ". Cambiar bandera" : "Elegir bandera de perfil";
     avatar.setAttribute("aria-label", avatar.title);
   }
+  // Dibuja la lista de países filtrados por el texto de búsqueda.
   function render(query = "") {
     list.replaceChildren();
     if (mode === "clubs") { renderClubs(query); return; }
@@ -86,6 +90,7 @@
     else setAvatar(localStorage.getItem(key));
   } catch (_) { setAvatar(null); }
 
+  // Dibuja los equipos de la liga seleccionada filtrados por el texto de búsqueda.
   function renderClubs(query = "") {
     list.replaceChildren();
     const clubs = clubLists.get(leagueSelect.value) || [];
@@ -113,6 +118,7 @@
       list.append(empty);
     }
   }
+  // Descarga (o reutiliza de la caché) los escudos de la liga elegida y los muestra.
   async function loadClubs() {
     const league = leagueSelect.value;
     const sequence = ++loadSequence;
@@ -134,6 +140,7 @@
     clubStatus.textContent = clubLists.get(league).length + " equipos disponibles";
     renderClubs(search.value);
   }
+  // Alterna entre el modo banderas y el modo escudos de equipos en el diálogo.
   function setMode(next) {
     mode = next;
     search.value = "";

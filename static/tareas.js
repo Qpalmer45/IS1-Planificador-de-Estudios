@@ -17,6 +17,7 @@ document.addEventListener("DOMContentLoaded", () => {
     timeZone: form.dataset.zona, year: "numeric", month: "2-digit", day: "2-digit",
   });
 
+  // Mantiene el mínimo de fecha según 'hoy' en la zona del planificador y muestra el aviso si la fecha es pasada.
   function actualizarFecha() {
     const hoy = formatoLocal.format(new Date());
     const conservaFecha = editando && fecha.value === editando.fecha_limite && fecha.value < hoy;
@@ -24,6 +25,7 @@ document.addEventListener("DOMContentLoaded", () => {
     fecha.setCustomValidity(fecha.validity.rangeUnderflow ? "La fecha debe ser hoy o posterior." : "");
   }
 
+  // Rellena el selector de asignaturas del formulario sin perder la selección actual.
   async function cargarAsignaturas() {
     try {
       const materias = await api("/api/asignaturas");
@@ -38,6 +40,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
+  // Los exámenes no llevan tiempo propio: deshabilita esos campos y exige asignatura.
   function actualizarCamposExamen() {
     const examen = form.elements.tipo.value === "examen";
     document.getElementById("tarea-aviso-examen").hidden = !examen;
@@ -58,11 +61,13 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
+  // Cambia la etiqueta de la fecha según el tipo elegido ("Día del examen" o "Fecha límite").
   function actualizarEtiqueta() {
     document.getElementById("tarea-etiqueta-fecha").textContent =
       form.elements.tipo.value === "examen" ? "Día del examen" : "Fecha límite";
   }
 
+  // Bloquea o desbloquea todos los controles mientras hay una petición en curso.
   function bloquear(ocupado) {
     campos.disabled = ocupado;
     guardar.disabled = ocupado;
@@ -71,6 +76,7 @@ document.addEventListener("DOMContentLoaded", () => {
     lista.querySelectorAll("button").forEach(boton => { boton.disabled = ocupado; });
   }
 
+  // Rellena el formulario para crear una actividad nueva o editar una existente.
   function prepararFormulario(actividad) {
     editando = actividad;
     form.reset();
@@ -88,6 +94,7 @@ document.addEventListener("DOMContentLoaded", () => {
     form.elements.titulo.focus();
   }
 
+  // Dibuja la lista de actividades ordenadas por fecha límite con sus botones de acción.
   function dibujar() {
     lista.replaceChildren();
     vacia.hidden = actividades.length > 0;
@@ -127,6 +134,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
+  // Descarga las actividades del servidor y repinta la lista; permite reintentar si falla.
   async function cargar() {
     bloquear(true);
     try {
@@ -144,6 +152,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
+  // Elimina una actividad tras confirmación y actualiza la lista y los recordatorios.
   async function eliminar(actividad) {
     if (!window.confirm("¿Eliminar «" + actividad.titulo + "»?")) return;
     bloquear(true);

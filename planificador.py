@@ -6,6 +6,7 @@ PESO = {"baja": 1, "media": 2, "alta": 3}
 
 
 def minutos(hora):
+    """Convierte una hora 'HH:MM' a minutos desde medianoche; rechaza formatos inválidos."""
     partes = hora.split(":")
     if len(partes) != 2 or not all(p.isdigit() for p in partes):
         raise ValueError("Hora inválida; usa HH:MM.")
@@ -16,12 +17,32 @@ def minutos(hora):
 
 
 def formato(valor):
+    """Convierte una cantidad de minutos desde medianoche a la cadena 'HH:MM'."""
     return f"{valor // 60:02d}:{valor % 60:02d}"
 
 
 def generar_semana(inicio, asignaturas, actividades, clases, periodos, *,
                    hora_inicio="16:00", hora_fin="21:00", duracion=60, descanso=15,
                    bloqueos=None, franja_concentracion="sin_preferencia"):
+    """Genera el plan semanal de estudio repartiendo las franjas libres.
+
+    Recibe las asignaturas, las actividades con plazo, las clases semanales y
+    los períodos libres del usuario, y devuelve una vista previa (no se
+    persiste) con las sesiones de cada día, los minutos asignados por
+    asignatura y por actividad, y los déficits de los objetivos semanales que
+    no han cabido en la semana.
+
+    Parámetros principales:
+        inicio: fecha 'AAAA-MM-DD' o `date` del lunes de la semana a planificar.
+        asignaturas: materias con `minutos_semanales`, `prioridad` y `dificultad`.
+        actividades: tareas, entregas y exámenes con `fecha_limite`.
+        clases: bloques semanales recurrentes por `dia_semana`.
+        periodos: rangos de fechas libres (festivos, vacaciones) que bloquean
+            por completo los días que coincidan.
+        bloqueos: compromisos puntuales de un día concreto con motivo.
+        franja_concentracion: preferencia horaria ('manana', 'tarde', 'noche'
+            o 'sin_preferencia') para ordenar las franjas disponibles.
+    """
     if isinstance(inicio, str):
         inicio = date.fromisoformat(inicio)
     if not isinstance(inicio, date):
@@ -122,6 +143,7 @@ def generar_semana(inicio, asignaturas, actividades, clases, periodos, *,
         return preferidas + resto
 
     def peso(m):
+        """Peso de una materia: prioridad × dificultad (valores desconocidos cuentan como 'media')."""
         return PESO.get(m.get("prioridad"), 2) * PESO.get(m.get("dificultad"), 2)
 
     def orden_carga(candidato, fecha):

@@ -4,8 +4,10 @@
   const $ = id => document.getElementById(id);
   if (!$("sudoku-board")) return;
   const email = $("user-email-display")?.textContent?.trim() || "guest";
+  // Persistencia en localStorage con tolerancia a navegadores que la bloquean.
   const store = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch (_) {} };
   const read = key => { try { return JSON.parse(localStorage.getItem(key) || "null"); } catch (_) { return null; } };
+  // Entero aleatorio; prefiere Web Crypto y recurre a Math.random si no está disponible.
   const randomInt = n => {
     if (window.crypto?.getRandomValues) {
       const values = new Uint32Array(1); window.crypto.getRandomValues(values);
@@ -34,6 +36,7 @@
     });
     sudokuCells.push(input); $("sudoku-board").append(input);
   }
+  // Repinta las casillas del Sudoku aplicando pistas fijas y valores guardados.
   function renderSudoku() {
     sudokuCells.forEach((cell, i) => {
       const r = Math.floor(i / 9), c = i % 9, fixed = sudokuInitial[r][c] !== 0;
@@ -42,6 +45,7 @@
       cell.classList.toggle("fixed", fixed);
     });
   }
+  // Descarga el Sudoku del día y restaura la partida guardada en localStorage.
   async function loadSudoku() {
     try {
       const response = await fetch("/api/juegos/sudoku/diario", {credentials:"same-origin"});
@@ -81,10 +85,12 @@
   const key2048 = "studyplan:2048:v1:" + email;
   let game = read(key2048);
   if (!game || !Array.isArray(game.board) || game.board.length !== 16 || !game.board.every(n => Number.isInteger(n) && n >= 0)) game = {board:Array(16).fill(0),score:0};
+  // Coloca una ficha nueva (2 o 4) en una casilla vacía al azar.
   function spawn() {
     const empty = game.board.map((n,i) => n ? -1 : i).filter(i => i >= 0);
     if (empty.length) game.board[empty[randomInt(empty.length)]] = randomInt(10) === 0 ? 4 : 2;
   }
+  // Redibuja el tablero de 2048, la puntuación y guarda la partida.
   function render2048() {
     $("game2048-board").replaceChildren();
     game.board.forEach(n => {
@@ -96,6 +102,7 @@
       (game.board.includes(2048) ? " · ¡Has llegado a 2048!" : "");
     store(key2048, game);
   }
+  // Aplica la regla de fusión de una fila/columna del 2048 y suma los puntos.
   function slide(line) {
     const values = line.filter(Boolean), merged = [];
     for (let i = 0; i < values.length; i++) {
@@ -106,6 +113,7 @@
     while (merged.length < 4) merged.push(0);
     return merged;
   }
+  // Mueve todas las fichas en la dirección indicada y detecta el fin de partida.
   function move(direction) {
     const before = game.board.join(",");
     for (let k = 0; k < 4; k++) {
@@ -140,12 +148,16 @@
   const simonButtons = [...document.querySelectorAll("[data-simon]")];
   let sequence = [], cursor = 0, accepting = false, timerIds = [];
   const simonKey = "studyplan:simon:record:v1:" + email;
+  // Devuelve el récord de rondas de Simon guardado para este usuario.
   const record = () => Number(read(simonKey)) || 0;
+  // Cancela los temporizadores pendientes y apaga los botones iluminados.
   function clearTimers() { timerIds.forEach(clearTimeout); timerIds = []; simonButtons.forEach(b => b.classList.remove("lit")); }
+  // Enciende un botón de Simon durante un instante según la secuencia.
   function flash(index,delay) {
     timerIds.push(setTimeout(() => simonButtons[index].classList.add("lit"), delay));
     timerIds.push(setTimeout(() => simonButtons[index].classList.remove("lit"), delay + 440));
   }
+  // Añade un paso a la secuencia, la reproduce y habilita la respuesta del jugador.
   function nextRound() {
     accepting = false; cursor = 0; sequence.push(randomInt(4));
     $("simon-status").textContent = "Ronda " + sequence.length + " · Observa la secuencia. Récord: " + record();

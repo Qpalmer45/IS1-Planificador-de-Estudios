@@ -1337,6 +1337,7 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 // HU19: preferencias persistentes de recordatorios.
+/** Carga los días de antelación configurados y guarda los cambios desde el formulario. */
 async function configurarFormularioRecordatorios() {
   const form = document.getElementById("recordatorios-config-form");
   if (!form) return;
@@ -1377,6 +1378,7 @@ async function configurarFormularioRecordatorios() {
 // ==============================================================================
 // HU19: CARGA Y RENDERIZADO DE RECORDATORIOS EN EL DASHBOARD
 // ==============================================================================
+/** Descarga los recordatorios próximos y los pinta en el dashboard con su nivel de urgencia. */
 async function cargarRecordatorios() {
     const contenedor = document.getElementById('lista-recordatorios');
     const badgeTotal = document.getElementById('badge-total-recordatorios');

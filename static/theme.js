@@ -6,6 +6,7 @@
   try { saved = localStorage.getItem(KEY); } catch (_) {}
   const preferred = saved === "dark" || saved === "light" ? saved : (media.matches ? "dark" : "light");
 
+  // Aplica el tema a <html> y actualiza el aspecto y la etiqueta de cada botón de alternancia.
   function apply(theme) {
     document.documentElement.dataset.theme = theme;
     document.documentElement.style.colorScheme = theme;
