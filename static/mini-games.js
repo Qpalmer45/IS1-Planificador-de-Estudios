@@ -98,9 +98,9 @@
   }
   function slide(line) {
     const values = line.filter(Boolean), merged = [];
-    for (let i=0;i<values.length;i++) {
-      if (i+1 < values.length && values[i] === values[i+1]) {
-        merged.push(values[i]*2); game.score += values[i]*2; i++;
+    for (let i = 0; i < values.length; i++) {
+      if (i + 1 < values.length && values[i] === values[i + 1]) {
+        merged.push(values[i] * 2); game.score += values[i] * 2; i++;
       } else merged.push(values[i]);
     }
     while (merged.length < 4) merged.push(0);
@@ -108,19 +108,19 @@
   }
   function move(direction) {
     const before = game.board.join(",");
-    for (let k=0;k<4;k++) {
+    for (let k = 0; k < 4; k++) {
       const indexes = [];
-      for (let j=0;j<4;j++) indexes.push(
+      for (let j = 0; j < 4; j++) indexes.push(
         direction === "left" ? k*4+j : direction === "right" ? k*4+3-j :
         direction === "up" ? j*4+k : (3-j)*4+k
       );
-      const result = slide(indexes.map(i=>game.board[i]));
-      indexes.forEach((i,j)=>{game.board[i]=result[j];});
+      const result = slide(indexes.map(i => game.board[i]));
+      indexes.forEach((i, j) => { game.board[i] = result[j]; });
     }
     if (before !== game.board.join(",")) spawn();
     render2048();
-    if (!game.board.includes(0) && !game.board.some((n,i) =>
-      (i%4<3 && game.board[i+1]===n) || (i<12 && game.board[i+4]===n)
+    if (!game.board.includes(0) && !game.board.some((n, i) =>
+      (i % 4 < 3 && game.board[i + 1] === n) || (i < 12 && game.board[i + 4] === n)
     )) $("game2048-score").textContent += " · Fin de partida";
   }
   if (!game.board.some(Boolean)) { spawn(); spawn(); }
@@ -128,36 +128,36 @@
   document.querySelectorAll("[data-move]").forEach(button => button.addEventListener("click", () => move(button.dataset.move)));
   document.addEventListener("keydown", event => {
     if (!$("tab-ajedrez")?.classList.contains("active")) return;
-    if (["INPUT","TEXTAREA","SELECT"].includes(document.activeElement?.tagName)) return;
-    const directions = {ArrowUp:"up",ArrowDown:"down",ArrowLeft:"left",ArrowRight:"right"};
-    if (directions[event.key]) {event.preventDefault();move(directions[event.key]);}
+    if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)) return;
+    const directions = { ArrowUp: "up", ArrowDown: "down", ArrowLeft: "left", ArrowRight: "right" };
+    if (directions[event.key]) { event.preventDefault(); move(directions[event.key]); }
   });
   $("game2048-new").addEventListener("click", () => {
-    game={board:Array(16).fill(0),score:0};spawn();spawn();render2048();
+    game = { board: Array(16).fill(0), score: 0 }; spawn(); spawn(); render2048();
   });
 
   // Simon: secuencia local, aleatoriedad Web Crypto, récord guardado.
   const simonButtons = [...document.querySelectorAll("[data-simon]")];
-  let sequence=[], cursor=0, accepting=false, timerIds=[];
-  const simonKey="studyplan:simon:record:v1:"+email;
-  const record=()=>Number(read(simonKey))||0;
-  function clearTimers(){timerIds.forEach(clearTimeout);timerIds=[];simonButtons.forEach(b=>b.classList.remove("lit"));}
+  let sequence = [], cursor = 0, accepting = false, timerIds = [];
+  const simonKey = "studyplan:simon:record:v1:" + email;
+  const record = () => Number(read(simonKey)) || 0;
+  function clearTimers() { timerIds.forEach(clearTimeout); timerIds = []; simonButtons.forEach(b => b.classList.remove("lit")); }
   function flash(index,delay) {
-    timerIds.push(setTimeout(()=>simonButtons[index].classList.add("lit"),delay));
-    timerIds.push(setTimeout(()=>simonButtons[index].classList.remove("lit"),delay+440));
+    timerIds.push(setTimeout(() => simonButtons[index].classList.add("lit"), delay));
+    timerIds.push(setTimeout(() => simonButtons[index].classList.remove("lit"), delay + 440));
   }
-  function nextRound(){
-    accepting=false;cursor=0;sequence.push(randomInt(4));
-    $("simon-status").textContent="Ronda "+sequence.length+" · Observa la secuencia. Récord: "+record();
-    sequence.forEach((value,i)=>flash(value,500+i*690));
-    timerIds.push(setTimeout(()=>{accepting=true;$("simon-status").textContent="Ronda "+sequence.length+" · Repite la secuencia.";},500+sequence.length*690));
+  function nextRound() {
+    accepting = false; cursor = 0; sequence.push(randomInt(4));
+    $("simon-status").textContent = "Ronda " + sequence.length + " · Observa la secuencia. Récord: " + record();
+    sequence.forEach((value, i) => flash(value, 500 + i * 690));
+    timerIds.push(setTimeout(() => { accepting = true; $("simon-status").textContent = "Ronda " + sequence.length + " · Repite la secuencia."; }, 500 + sequence.length * 690));
   }
-  $("simon-start").addEventListener("click",()=>{
-    clearTimers();sequence=[];cursor=0;accepting=false;nextRound();
+  $("simon-start").addEventListener("click", () => {
+    clearTimers(); sequence = []; cursor = 0; accepting = false; nextRound();
   });
-  simonButtons.forEach((button,index)=>button.addEventListener("click",()=>{
+  simonButtons.forEach((button, index) => button.addEventListener("click", () => {
     if (!accepting) return;
-    button.classList.add("lit");timerIds.push(setTimeout(()=>button.classList.remove("lit"),180));
+    button.classList.add("lit"); timerIds.push(setTimeout(() => button.classList.remove("lit"), 180));
     if (sequence[cursor] !== index) {
       accepting=false;
       $("simon-status").textContent="Fin de partida. Alcanzaste "+(sequence.length-1)+" rondas. Récord: "+record()+".";
@@ -165,9 +165,9 @@
     }
     cursor++;
     if (cursor===sequence.length) {
-      accepting=false;store(simonKey,Math.max(record(),sequence.length));
-      $("simon-status").textContent="¡Correcto! Preparando siguiente ronda…";
-      timerIds.push(setTimeout(nextRound,900));
+      accepting = false; store(simonKey, Math.max(record(), sequence.length));
+      $("simon-status").textContent = "¡Correcto! Preparando siguiente ronda…";
+      timerIds.push(setTimeout(nextRound, 900));
     }
   }));
 })();

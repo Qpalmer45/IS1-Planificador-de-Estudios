@@ -264,8 +264,8 @@
       homeContent.append(empty);
       return;
     }
-    const total = plan.dias.reduce((n,day)=>n+(Array.isArray(day.sesiones)?day.sesiones.length:0),0);
-    const minutes = plan.dias.reduce((n,day)=>n+(Array.isArray(day.sesiones)?day.sesiones.reduce((sum,item)=>sum+minutosDeHora(item.fin)-minutosDeHora(item.inicio),0):0),0);
+    const total = plan.dias.reduce((n, day) => n + (Array.isArray(day.sesiones) ? day.sesiones.length : 0), 0);
+    const minutes = plan.dias.reduce((n, day) => n + (Array.isArray(day.sesiones) ? day.sesiones.reduce((sum, item) => sum + minutosDeHora(item.fin) - minutosDeHora(item.inicio), 0) : 0), 0);
     homeSummary.textContent = total + " sesiones · " + (minutes/60).toLocaleString("es-ES",{maximumFractionDigits:2}) + " horas planificadas";
     const grid = document.createElement("div");
     grid.className = "home-study-plan-grid";
@@ -330,7 +330,7 @@
   function render(plan) {
     week.replaceChildren();
     summary.textContent = plan.total_sesiones
-      ? plan.total_sesiones + " sesiones · " + (plan.dias.reduce((total, day) => total + day.sesiones.reduce((minutes, session) => { 
+      ? plan.total_sesiones + " sesiones · " + (plan.dias.reduce((total, day) => total + day.sesiones.reduce((minutes, session) => {
           const [h1, m1] = session.inicio.split(":").map(Number);
           const [h2, m2] = session.fin.split(":").map(Number);
           return minutes + (h2 * 60 + m2) - (h1 * 60 + m1);

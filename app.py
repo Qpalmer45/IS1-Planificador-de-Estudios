@@ -995,8 +995,6 @@ def delete_tema(tema_id):
     return jsonify({"mensaje": "Tema eliminado con éxito."}), 200
 
 
-
-
 # --- HU04: TAREAS Y ENTREGAS ---
 
 CAMPOS_TAREA = ("titulo", "tipo", "fecha_limite", "minutos_estimados")
@@ -1918,6 +1916,7 @@ def is_time_slot_available(usuario_id, target_datetime, duration_minutes=60):
 
     return True
 
+
 # Prepara o actualiza el esquema al importar el módulo, antes de atender rutas.
 initialize_database()
 
@@ -1928,6 +1927,8 @@ import os
 import sqlite3
 from datetime import datetime, timedelta
 from flask import jsonify, session
+
+
 @app.route('/api/recordatorios/configuracion', methods=['GET', 'PUT'])
 def configurar_recordatorios():
     """Consultar o guardar los días de aviso anticipado del usuario autenticado."""
