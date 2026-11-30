@@ -748,6 +748,8 @@ def update_asignatura(asignatura_id):
     # Restringe toda consulta y actualización al propietario de la sesión.
     usuario_id = session["usuario_id"]
     db = get_db()
+    # Lee el nombre vigente y comprueba el futuro dentro de la misma transacción.
+    db.execute("BEGIN IMMEDIATE")
     existing = db.execute(
         "SELECT id, nombre FROM asignaturas WHERE id = ? AND usuario_id = ?",
         (asignatura_id, usuario_id),
@@ -769,6 +771,9 @@ def update_asignatura(asignatura_id):
             nombre = validar_nombre_asignatura(data["nombre"], existing["nombre"])
         except ValueError as exc:
             return jsonify(error=str(exc)), 400
+        cambia_nombre = clave_nombre_asignatura(nombre) != clave_nombre_asignatura(existing["nombre"])
+        if cambia_nombre and buscar_asignatura_por_nombre(db, usuario_id, nombre) is not None:
+            return jsonify(error="Ya tienes una asignatura con ese nombre."), 409
         updates.append("nombre = ?")
         params.append(nombre)
 

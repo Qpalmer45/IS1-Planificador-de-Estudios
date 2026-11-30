@@ -939,6 +939,29 @@ class TestStudyPlannerApp(unittest.TestCase):
     # Casos: cambio y recorte del nombre, conservación de otras asignaturas,
     # rechazo de datos inválidos y ausencia de cambios ante errores.
     # ------------------------------------------------------------------
+    def test_renombrar_no_duplica_ni_modifica_otros_campos_si_hay_conflicto(self):
+        self.registrar()
+        self.crear_asignatura("Álgebra")
+        historia = self.crear_asignatura("Historia").get_json()
+        url = f"/api/asignaturas/{historia['id']}"
+        rechazada = self.client.patch(url, json={"nombre": " álgebra ", "prioridad": "alta"})
+        self.assertEqual(rechazada.status_code, 409)
+        self.assertEqual(self.client.get(url).get_json(), historia)
+        self.assertEqual(self.client.patch(url, json={"nombre": "HISTORIA"}).status_code, 200)
+
+    def test_dos_asignaturas_anteriores_duplicadas_conservan_sus_ids(self):
+        self.registrar()
+        primera = self.crear_asignatura("Historia").get_json()
+        with sqlite3.connect(main_app.DATABASE) as db:
+            segunda_id = db.execute(
+                "INSERT INTO asignaturas (usuario_id, nombre) VALUES (1, 'historia')"
+            ).lastrowid
+        url = f"/api/asignaturas/{segunda_id}"
+        self.assertEqual(self.client.patch(url, json={"nombre": "historia", "prioridad": "alta"}).status_code, 200)
+        self.assertEqual(self.crear_asignatura("HISTORIA").status_code, 409)
+        self.assertEqual(self.client.patch(url, json={"nombre": "Historia II"}).status_code, 200)
+        self.assertEqual(self.client.get(f"/api/asignaturas/{primera['id']}").get_json(), primera)
+
     def test_editar_asignatura_actualiza_solo_la_seleccionada(self):
         """PATCH actualiza la materia solicitada sin modificar las demás."""
         self.registrar()
