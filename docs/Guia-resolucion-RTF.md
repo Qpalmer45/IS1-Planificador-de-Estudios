@@ -75,6 +75,18 @@ Si hay trabajo local pendiente, consérvalo antes de actualizar. Con el árbol l
 3. Vincula la siguiente HU con su cambio, revisión por otro integrante, pruebas y commit integrado. Cuando aceptéis el sprint, anotad en el acta el hash y la etiqueta que lo identifica. Comprueba que apuntan al mismo commit mediante `git rev-list -n 1 nombre-de-la-etiqueta`. Para sprints anteriores etiqueta solo versiones identificables.
 4. **Evidencia de cierre:** DoD vigente, ejemplo completo de revisión y acta con línea base reproducible. Un integrante distinto del autor debe poder localizar la versión entregada.
 
+**Reconstrucción de las líneas base a 30/11/2026.** Las referencias de los cuatro primeros sprints identifican el estado de `main` al cierre según las fechas de las actas. La wiki conserva sus propias revisiones. Las issues se cuentan por fecha de apertura, incluso si se cerraron después. En un día compartido se asigna la actividad al sprint que termina.
+
+| Sprint | Cierre | Etiqueta prevista | Referencia | Commits incorporados | Ediciones de wiki | Issues creadas | Trabajo registrado |
+|---|---|---|---|---:|---:|---:|---|
+| 1 | 02/10 | `sprint-1` | [6b052b8](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/6b052b8) | [5](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commits/6b052b8) | 0 | 20 | README, licencia y backlog inicial en las issues #1–#20. |
+| 2 | 20/10 | `sprint-2` | [a61cbc3](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/a61cbc3) | [23](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/compare/6b052b8...a61cbc3) | 48 | 8 | Tecnologías, registro, sesión y To-Dos. |
+| 3 | 03/11 | `sprint-3` | [c3c8539](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/c3c8539) | [9](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/compare/a61cbc3...c3c8539) | 27 | 6 | HU01 y HU23, pruebas de backend y frontend. |
+| 4 | 17/11 | `sprint-4` | [bf8af39](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/bf8af39) | [17](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/compare/c3c8539...bf8af39) | 13 | 12 | Tareas, horario, dificultad, recordatorios y temario. |
+| 5 | En curso | Pendiente de aceptación | [1184a6c](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/1184a6c) | [248](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/compare/bf8af39...1184a6c) | 21 | 9 | Corte provisional. Plan semanal, preferencias, accesibilidad, juegos, pruebas y documentación. |
+
+**Seguimiento.** Publicar las etiquetas anotadas de los sprints 1–4 en los commits indicados y verificar sus destinos con `git ls-remote --tags origin`. Registrar la referencia del sprint 5 cuando se acepte el incremento. Para acreditar el control de cambios, configurar la protección de `main` con PR y aprobación de otro integrante y enlazar en el acta la primera revisión aprobada.
+
 ### G-02 · Una historia, un estado verificable
 
 1. Empieza por HU02, HU16, HU11 y HU45–HU47. Abre en paralelo [índice](Indice-backlog.md), [fichas de HU](Historias-de-usuario.md), [INVEST](Analisis-INVEST-Historias-de-Usuario.md), wiki e issue. Registra para cada HU dónde discrepan.
