@@ -12,6 +12,7 @@ from datetime import date, datetime, timedelta
 from flask import jsonify, session
 from functools import wraps
 from pathlib import Path
+from unicodedata import normalize
 from zoneinfo import ZoneInfo
 import re
 import sqlite3
@@ -655,6 +656,20 @@ def validar_nombre_asignatura(valor, nombre_actual=None):
     return nombre
 
 
+def clave_nombre_asignatura(nombre):
+    """Compara nombres sin espacios exteriores, diferencias de caja ni de forma Unicode."""
+    return normalize("NFC", nombre.strip()).casefold()
+
+
+def buscar_asignatura_por_nombre(db, usuario_id, nombre):
+    clave = clave_nombre_asignatura(nombre)
+    filas = db.execute("SELECT id, nombre FROM asignaturas WHERE usuario_id = ? ORDER BY id", (usuario_id,))
+    for fila in filas:
+        if clave_nombre_asignatura(fila["nombre"]) == clave:
+            return fila["id"]
+    return None
+
+
 @app.post("/api/asignaturas")
 @login_required
 def create_asignatura():
@@ -694,6 +709,10 @@ def create_asignatura():
     usuario_id = session["usuario_id"]
     db = get_db()
     with db:
+        # La comprobación y el alta comparten el bloqueo de escritura de SQLite.
+        db.execute("BEGIN IMMEDIATE")
+        if buscar_asignatura_por_nombre(db, usuario_id, nombre) is not None:
+            return jsonify(error="Ya tienes una asignatura con ese nombre."), 409
         cursor = db.execute(
             "INSERT INTO asignaturas (usuario_id, nombre, dificultad, prioridad, minutos_semanales) VALUES (?, ?, ?, ?, ?)",
             (usuario_id, nombre, dificultad, prioridad, minutos_semana),
@@ -1408,14 +1427,9 @@ def resolver_o_crear_asignatura(db, usuario_id, data):
     # Caso 2: Nombre de asignatura proporcionado (nueva o existente por nombre)
     if isinstance(asignatura_nombre, str) and asignatura_nombre.strip():
         nombre_limpio = asignatura_nombre.strip()
-        # Buscar en las asignaturas del usuario con casefold (soporta tildes en español)
-        asigs_usuario = db.execute(
-            "SELECT id, nombre FROM asignaturas WHERE usuario_id = ?",
-            (usuario_id,),
-        ).fetchall()
-        for asig in asigs_usuario:
-            if asig["nombre"].strip().casefold() == nombre_limpio.casefold():
-                return asig["id"]
+        existente_id = buscar_asignatura_por_nombre(db, usuario_id, nombre_limpio)
+        if existente_id is not None:
+            return existente_id
 
         nombre_limpio = validar_nombre_asignatura(nombre_limpio)
         cursor = db.execute(

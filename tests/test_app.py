@@ -840,6 +840,16 @@ class TestStudyPlannerApp(unittest.TestCase):
         self.assertEqual(asignatura["nombre"], "Matemáticas I")
         self.assertEqual(asignatura["usuario_id"], 1)
 
+    def test_el_nombre_es_unico_por_usuario_incluso_con_acentos_descompuestos(self):
+        self.registrar()
+        self.assertEqual(self.crear_asignatura("Álgebra").status_code, 201)
+        self.assertEqual(self.crear_asignatura("  A\u0301LGEBRA  ").status_code, 409)
+        listado = self.client.get("/api/asignaturas").get_json()
+        self.assertEqual([a["nombre"] for a in listado], ["Álgebra"])
+        otra_cuenta = main_app.app.test_client()
+        self.registrar("otra@ucm.es", client=otra_cuenta)
+        self.assertEqual(self.crear_asignatura("Álgebra", client=otra_cuenta).status_code, 201)
+
     def test_longitud_del_nombre_al_crear_y_renombrar_asignaturas(self):
         self.registrar()
         nombre = "Á" * 100
@@ -1425,11 +1435,11 @@ class TestStudyPlannerApp(unittest.TestCase):
         """POST /api/asignaturas guarda correctamente niveles 'baja', 'media' y 'alta'."""
         self.registrar()
 
-        for nivel in ["baja", "media", "alta", "  ALTA  ", "Media"]:
+        for indice, nivel in enumerate(["baja", "media", "alta", "  ALTA  ", "Media"]):
             with self.subTest(nivel=nivel):
                 res = self.client.post(
                     "/api/asignaturas",
-                    json={"nombre": f"Asignatura {nivel.strip()}", "dificultad": nivel},
+                    json={"nombre": f"Asignatura {indice}", "dificultad": nivel},
                 )
                 self.assertEqual(res.status_code, 201)
                 self.assertEqual(res.get_json()["dificultad"], nivel.strip().lower())
@@ -1438,11 +1448,11 @@ class TestStudyPlannerApp(unittest.TestCase):
         """POST /api/asignaturas guarda prioridades válidas y las expone en API."""
         self.registrar()
 
-        for nivel in ["baja", "media", "alta", "  ALTA  ", "Media"]:
+        for indice, nivel in enumerate(["baja", "media", "alta", "  ALTA  ", "Media"]):
             with self.subTest(nivel=nivel):
                 response = self.client.post(
                     "/api/asignaturas",
-                    json={"nombre": f"Asignatura prioridad {nivel.strip()}", "prioridad": nivel},
+                    json={"nombre": f"Asignatura prioridad {indice}", "prioridad": nivel},
                 )
                 self.assertEqual(response.status_code, 201)
                 self.assertEqual(
