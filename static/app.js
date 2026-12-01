@@ -1091,6 +1091,29 @@ function editAsignatura(asignatura, item) {
     prioritySelect.appendChild(option);
   });
 
+  const colorSelect = document.createElement("select");
+  colorSelect.className = "edit-select subject-color-select";
+  colorSelect.setAttribute("aria-label", `Color para ${asignatura.nombre}`);
+  [
+    { value: "", label: "Color automático" },
+    { value: "azul", label: "Azul" },
+    { value: "verde", label: "Verde" },
+    { value: "morado", label: "Morado" },
+    { value: "naranja", label: "Naranja" },
+    { value: "rosa", label: "Rosa" },
+    { value: "turquesa", label: "Turquesa" },
+    { value: "ambar", label: "Ámbar" },
+    { value: "indigo", label: "Índigo" },
+    { value: "cian", label: "Cian" },
+    { value: "rojo", label: "Rojo" },
+  ].forEach(opt => {
+    const option = document.createElement("option");
+    option.value = opt.value;
+    option.textContent = opt.label;
+    if ((asignatura.color || "") === opt.value) option.selected = true;
+    colorSelect.appendChild(option);
+  });
+
   const weeklyLabel = document.createElement("label");
   weeklyLabel.className = "weekly-goal-label";
   weeklyLabel.textContent = "Minutos de estudio por semana";
@@ -1124,7 +1147,7 @@ function editAsignatura(asignatura, item) {
       const newDiff = diffSelect.value;
       const currentPriority = asignatura.prioridad || "media";
       const newPriority = prioritySelect.value;
-      const patchBody = { nombre: input.value, minutos_semanales: Number(weeklyInput.value) };
+      const patchBody = { nombre: input.value, minutos_semanales: Number(weeklyInput.value), color: colorSelect.value };
       if (newDiff !== currentDiff) {
         patchBody.dificultad = newDiff;
       }
@@ -1141,7 +1164,7 @@ function editAsignatura(asignatura, item) {
     }
   });
 
-  form.append(input, diffSelect, prioritySelect, weeklyLabel, saveButton, cancelButton);
+  form.append(input, diffSelect, prioritySelect, colorSelect, weeklyLabel, saveButton, cancelButton);
   item.replaceChildren(form);
   input.focus();
 }
@@ -1296,6 +1319,7 @@ function setupSubjectEvents() {
 
     const diffInput = document.querySelector("#subject-difficulty");
     const priorityInput = document.querySelector("#subject-priority");
+    const colorInput = document.querySelector("#subject-color");
     const weeklyInput = document.getElementById("subject-weekly-minutes");
     const payload = { nombre, minutos_semanales: weeklyInput ? Number(weeklyInput.value) : 0 };
     if (diffInput && diffInput.value) {
@@ -1303,6 +1327,9 @@ function setupSubjectEvents() {
     }
     if (priorityInput && priorityInput.value) {
       payload.prioridad = priorityInput.value;
+    }
+    if (colorInput) {
+      payload.color = colorInput.value;
     }
 
     try {
@@ -1315,6 +1342,7 @@ function setupSubjectEvents() {
       subjectNameInput.value = "";
       if (diffInput) diffInput.value = "media";
       if (priorityInput) priorityInput.value = "media";
+      if (colorInput) colorInput.value = "";
       if (weeklyInput) weeklyInput.value = "0";
       await loadAsignaturas(null);
       subjectNameInput.focus();

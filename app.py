@@ -205,6 +205,10 @@ def initialize_database():
             if 'minutos_semanales' not in [r[1] for r in conn.execute('PRAGMA table_info(asignaturas)')]:
                 conn.execute('ALTER TABLE asignaturas ADD COLUMN minutos_semanales INTEGER NOT NULL DEFAULT 0')
 
+            # Color predefinido opcional para distinguir la asignatura en el horario.
+            if 'color' not in [r[1] for r in conn.execute('PRAGMA table_info(asignaturas)')]:
+                conn.execute("ALTER TABLE asignaturas ADD COLUMN color TEXT NOT NULL DEFAULT ''")
+
             # Cada tema organiza un bloque de apuntes dentro de una asignatura.
             # Se guarda el usuario también en el tema para filtrar todas las
             # consultas por propietario; las claves en cascada evitan huérfanos
@@ -282,6 +286,10 @@ def login_required(f):
 NIVELES_DIFICULTAD = ("baja", "media", "alta")
 NIVELES_PRIORIDAD = ("baja", "media", "alta")
 
+# Colores predefinidos que el usuario puede asignar a cada asignatura en el horario.
+COLORES_ASIGNATURA = ("azul", "verde", "morado", "naranja", "rosa",
+                      "turquesa", "ambar", "indigo", "cian", "rojo")
+
 
 def todo_to_dict(row):
     """Convierte una fila de la tabla todos a un diccionario serializable (HU27, HU12)."""
@@ -317,6 +325,8 @@ def asignatura_to_dict(row):
         data["prioridad"] = row["prioridad"]
     if "minutos_semanales" in row.keys():
         data["minutos_semanales"] = row["minutos_semanales"]
+    if "color" in row.keys():
+        data["color"] = row["color"]
     return data
 
 
@@ -634,7 +644,7 @@ def list_asignaturas():
     # asignaturas añadidas más recientemente.
     usuario_id = session["usuario_id"]
     rows = get_db().execute(
-        """SELECT id, usuario_id, nombre, dificultad, prioridad, minutos_semanales
+        """SELECT id, usuario_id, nombre, dificultad, prioridad, minutos_semanales, color
            FROM asignaturas
            WHERE usuario_id = ?
            ORDER BY id DESC""",
@@ -659,6 +669,13 @@ def validar_nombre_asignatura(valor, nombre_actual=None):
 def clave_nombre_asignatura(nombre):
     """Compara nombres sin espacios exteriores, diferencias de caja ni de forma Unicode."""
     return normalize("NFC", nombre.strip()).casefold()
+
+
+def validar_color_asignatura(valor):
+    """Devuelve el color válido, '' para automático o None si el valor no es admitido."""
+    if valor is None or valor == "":
+        return ""
+    return valor if valor in COLORES_ASIGNATURA else None
 
 
 def buscar_asignatura_por_nombre(db, usuario_id, nombre):
@@ -704,6 +721,10 @@ def create_asignatura():
     except ValueError as exc:
         return jsonify(error=str(exc)), 400
 
+    color = validar_color_asignatura(data.get('color'))
+    if color is None:
+        return jsonify({"error": "El color debe ser uno de los predefinidos."}), 400
+
     # Asocia la nueva materia al usuario actual y lee el registro insertado
     # para devolver el ID generado por la base de datos.
     usuario_id = session["usuario_id"]
@@ -714,11 +735,11 @@ def create_asignatura():
         if buscar_asignatura_por_nombre(db, usuario_id, nombre) is not None:
             return jsonify(error="Ya tienes una asignatura con ese nombre."), 409
         cursor = db.execute(
-            "INSERT INTO asignaturas (usuario_id, nombre, dificultad, prioridad, minutos_semanales) VALUES (?, ?, ?, ?, ?)",
-            (usuario_id, nombre, dificultad, prioridad, minutos_semana),
+            "INSERT INTO asignaturas (usuario_id, nombre, dificultad, prioridad, minutos_semanales, color) VALUES (?, ?, ?, ?, ?, ?)",
+            (usuario_id, nombre, dificultad, prioridad, minutos_semana, color),
         )
         row = db.execute(
-            "SELECT id, usuario_id, nombre, dificultad, prioridad, minutos_semanales FROM asignaturas WHERE id = ? AND usuario_id = ?",
+            "SELECT id, usuario_id, nombre, dificultad, prioridad, minutos_semanales, color FROM asignaturas WHERE id = ? AND usuario_id = ?",
             (cursor.lastrowid, usuario_id),
         ).fetchone()
     return jsonify(asignatura_to_dict(row)), 201
@@ -731,7 +752,7 @@ def get_asignatura(asignatura_id):
     # El ID solicitado y el ID de sesión forman juntos la condición: las
     # asignaturas inexistentes y las ajenas producen el mismo 404.
     row = get_db().execute(
-        """SELECT id, usuario_id, nombre, dificultad, prioridad, minutos_semanales
+        """SELECT id, usuario_id, nombre, dificultad, prioridad, minutos_semanales, color
            FROM asignaturas
            WHERE id = ? AND usuario_id = ?""",
         (asignatura_id, session["usuario_id"]),
@@ -799,6 +820,13 @@ def update_asignatura(asignatura_id):
         updates.append("minutos_semanales = ?")
         params.append(minutos_semana)
 
+    if "color" in data:
+        color = validar_color_asignatura(data["color"])
+        if color is None:
+            return jsonify({"error": "El color debe ser uno de los predefinidos."}), 400
+        updates.append("color = ?")
+        params.append(color)
+
     if not updates:
         return jsonify({"error": "Debes enviar al menos un campo para actualizar."}), 400
 
@@ -810,7 +838,7 @@ def update_asignatura(asignatura_id):
             (*params, asignatura_id, usuario_id),
         )
         row = db.execute(
-            "SELECT id, usuario_id, nombre, dificultad, prioridad, minutos_semanales FROM asignaturas WHERE id = ? AND usuario_id = ?",
+            "SELECT id, usuario_id, nombre, dificultad, prioridad, minutos_semanales, color FROM asignaturas WHERE id = ? AND usuario_id = ?",
             (asignatura_id, usuario_id),
         ).fetchone()
     return jsonify(asignatura_to_dict(row)), 200
@@ -1246,7 +1274,7 @@ def obtener_datos_planificacion(usuario_id):
     """Devuelve dificultad y prioridad de asignaturas y tareas para HU06."""
     db = get_db()
     asignaturas_rows = db.execute(
-        """SELECT id, usuario_id, nombre, dificultad, prioridad, minutos_semanales
+        """SELECT id, usuario_id, nombre, dificultad, prioridad, minutos_semanales, color
            FROM asignaturas
            WHERE usuario_id = ?
            ORDER BY id DESC""",
@@ -1381,6 +1409,8 @@ def horario_to_dict(row):
         data["asignatura_dificultad"] = row["asignatura_dificultad"]
     if "asignatura_prioridad" in keys:
         data["asignatura_prioridad"] = row["asignatura_prioridad"]
+    if "asignatura_color" in keys:
+        data["asignatura_color"] = row["asignatura_color"]
     return data
 
 
@@ -1465,7 +1495,7 @@ def listar_horarios():
         """SELECT h.id, h.usuario_id, h.asignatura_id, h.dia_semana,
                   h.hora_inicio, h.hora_fin, h.aula,
                   a.nombre AS asignatura_nombre, a.dificultad AS asignatura_dificultad,
-                  a.prioridad AS asignatura_prioridad
+                  a.prioridad AS asignatura_prioridad, a.color AS asignatura_color
            FROM horarios_clases h
            JOIN asignaturas a ON h.asignatura_id = a.id
            WHERE h.usuario_id = ?
@@ -1536,7 +1566,7 @@ def crear_horario():
             """SELECT h.id, h.usuario_id, h.asignatura_id, h.dia_semana,
                       h.hora_inicio, h.hora_fin, h.aula,
                       a.nombre AS asignatura_nombre, a.dificultad AS asignatura_dificultad,
-                      a.prioridad AS asignatura_prioridad
+                      a.prioridad AS asignatura_prioridad, a.color AS asignatura_color
                FROM horarios_clases h
                JOIN asignaturas a ON h.asignatura_id = a.id
                WHERE h.id = ? AND h.usuario_id = ?""",
@@ -1555,7 +1585,7 @@ def obtener_horario(horario_id):
         """SELECT h.id, h.usuario_id, h.asignatura_id, h.dia_semana,
                   h.hora_inicio, h.hora_fin, h.aula,
                   a.nombre AS asignatura_nombre, a.dificultad AS asignatura_dificultad,
-                  a.prioridad AS asignatura_prioridad
+                  a.prioridad AS asignatura_prioridad, a.color AS asignatura_color
            FROM horarios_clases h
            JOIN asignaturas a ON h.asignatura_id = a.id
            WHERE h.id = ? AND h.usuario_id = ?""",
@@ -1628,7 +1658,7 @@ def actualizar_horario(horario_id):
             """SELECT h.id, h.usuario_id, h.asignatura_id, h.dia_semana,
                       h.hora_inicio, h.hora_fin, h.aula,
                       a.nombre AS asignatura_nombre, a.dificultad AS asignatura_dificultad,
-                      a.prioridad AS asignatura_prioridad
+                      a.prioridad AS asignatura_prioridad, a.color AS asignatura_color
                FROM horarios_clases h
                JOIN asignaturas a ON h.asignatura_id = a.id
                WHERE h.id = ? AND h.usuario_id = ?""",

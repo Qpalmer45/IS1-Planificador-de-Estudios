@@ -22,22 +22,27 @@
     domingo: "Domingo"
   };
 
-  // Paleta de colores distintivos y armoniosos para asignaturas
-  const PALETA_COLORES = [
-    { bg: "#eff6ff", border: "#3b82f6", text: "#1d4ed8" }, // Azul
-    { bg: "#f0fdf4", border: "#22c55e", text: "#15803d" }, // Verde
-    { bg: "#faf5ff", border: "#a855f7", text: "#7e22ce" }, // Morado
-    { bg: "#fff7ed", border: "#f97316", text: "#c2410c" }, // Naranja
-    { bg: "#fdf2f8", border: "#ec4899", text: "#be185d" }, // Rosa
-    { bg: "#f0fdfa", border: "#14b8a6", text: "#0f766e" }, // Turquesa
-    { bg: "#fefce8", border: "#eab308", text: "#a16207" }, // Ámbar
-    { bg: "#f5f3ff", border: "#6366f1", text: "#4338ca" }, // Índigo
-    { bg: "#ecfeff", border: "#06b6d4", text: "#0e7490" }, // Cian
-    { bg: "#fef2f2", border: "#ef4444", text: "#b91c1c" }  // Rojo suave
-  ];
+  // Colores predefinidos por clave; coinciden con COLORES_ASIGNATURA del backend.
+  const COLORES_ASIGNATURA = {
+    azul: { bg: "#eff6ff", border: "#3b82f6", text: "#1d4ed8" },
+    verde: { bg: "#f0fdf4", border: "#22c55e", text: "#15803d" },
+    morado: { bg: "#faf5ff", border: "#a855f7", text: "#7e22ce" },
+    naranja: { bg: "#fff7ed", border: "#f97316", text: "#c2410c" },
+    rosa: { bg: "#fdf2f8", border: "#ec4899", text: "#be185d" },
+    turquesa: { bg: "#f0fdfa", border: "#14b8a6", text: "#0f766e" },
+    ambar: { bg: "#fefce8", border: "#eab308", text: "#a16207" },
+    indigo: { bg: "#f5f3ff", border: "#6366f1", text: "#4338ca" },
+    cian: { bg: "#ecfeff", border: "#06b6d4", text: "#0e7490" },
+    rojo: { bg: "#fef2f2", border: "#ef4444", text: "#b91c1c" }
+  };
+  const PALETA_COLORES = Object.values(COLORES_ASIGNATURA);
 
-  // Elige de forma determinista un color de la paleta a partir del nombre de la asignatura.
-  function obtenerColorParaAsignatura(nombre) {
+  // Usa el color predefinido elegido para la asignatura; si no tiene, asigna
+  // uno de la paleta de forma determinista a partir del nombre.
+  function obtenerColorParaAsignatura(clase) {
+    const clave = clase && clase.asignatura_color;
+    if (clave && COLORES_ASIGNATURA[clave]) return COLORES_ASIGNATURA[clave];
+    const nombre = clase && clase.asignatura_nombre;
     if (!nombre) return PALETA_COLORES[0];
     let hash = 0;
     for (let i = 0; i < nombre.length; i++) {
@@ -323,7 +328,7 @@
         const topPx = (offsetMin / 60) * alturaFilaPx + 2;
         const heightPx = Math.max((duracionMin / 60) * alturaFilaPx - 4, 24);
 
-        const colores = obtenerColorParaAsignatura(clase.asignatura_nombre);
+        const colores = obtenerColorParaAsignatura(clase);
 
         const block = document.createElement("div");
         block.className = "schedule-class-block";
