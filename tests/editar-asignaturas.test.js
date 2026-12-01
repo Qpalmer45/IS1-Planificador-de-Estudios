@@ -34,7 +34,7 @@ test("editar asignatura muestra los minutos semanales y guarda todos los campos"
   await new Promise(resolve => setImmediate(resolve));
   expect(api).toHaveBeenCalledWith("/api/asignaturas/8", {
     method: "PATCH",
-    body: JSON.stringify({ nombre: "Álgebra II", minutos_semanales: 180 })
+    body: JSON.stringify({ nombre: "Álgebra II", minutos_semanales: 180, color: "" })
   });
   expect(loadAsignaturas).toHaveBeenCalledTimes(1);
   dom.window.close();
