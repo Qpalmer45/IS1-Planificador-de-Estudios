@@ -55,6 +55,8 @@
         <div class="form-group">
           <div class="form-label-row">
             <label for="password">Contraseña</label>
+            <!-- Enlace reservado: la recuperación de contraseña se implementará más adelante. -->
+            <a href="#" id="forgot-password" class="forgot-password-link">¿Has olvidado tu contraseña?</a>
           </div>
           <div class="input-icon-group">
             <svg class="field-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
@@ -112,6 +114,9 @@
     );
     window.addEventListener("pointerup", () => setPasswordVisible(false));
     revealBtn.addEventListener("contextmenu", e => e.preventDefault());
+
+    // Reserva el enlace de recuperación: por ahora no realiza ninguna acción.
+    document.querySelector("#forgot-password").addEventListener("click", e => e.preventDefault());
 
     // Muestra un mensaje y aplica el estilo de error o de éxito correspondiente.
     function showAlert(message, isError = true) {
