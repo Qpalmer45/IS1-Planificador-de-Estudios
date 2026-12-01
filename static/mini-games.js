@@ -15,6 +15,14 @@
     }
     return Math.floor(Math.random() * n);
   };
+  // Activa un brillo breve sobre el elemento al batir un récord.
+  const celebrateRecord = el => {
+    if (!el) return;
+    el.classList.remove("record-new");
+    void el.offsetWidth;
+    el.classList.add("record-new");
+    setTimeout(() => el.classList.remove("record-new"), 1500);
+  };
 
   // Sudoku diario: nunca exponer la solución en el GET; comprobar en el servidor.
   let sudokuInitial = null, sudokuValues = null, sudokuKey = "";
@@ -85,7 +93,8 @@
         const best = Number(read(sudokuBestKey));
         if (!best || elapsed < best) {
           store(sudokuBestKey, elapsed);
-          renderSudokuRecord();
+          if (sudokuHighscore) sudokuHighscore.textContent = "¡Nuevo récord: " + formatSeconds(elapsed) + "!";
+          celebrateRecord(sudokuHighscore);
           $("sudoku-status").textContent = "¡Sudoku completado! Nuevo récord: " + formatSeconds(elapsed) + ".";
         } else {
           $("sudoku-status").textContent = "¡Sudoku completado! Tu récord es " + formatSeconds(best) + ".";
@@ -107,6 +116,8 @@
   const key2048 = "studyplan:2048:v1:" + email;
   const record2048Key = "studyplan:2048:record:v1:" + email;
   const highscore2048 = $("game2048-highscore");
+  // Puntuación del récord recién batido en esta sesión, para mantener el texto de celebración.
+  let justBeat2048 = 0;
   let game = read(key2048);
   if (!game || !Array.isArray(game.board) || game.board.length !== 16 || !game.board.every(n => Number.isInteger(n) && n >= 0)) game = {board:Array(16).fill(0),score:0};
   // Coloca una ficha nueva (2 o 4) en una casilla vacía al azar.
@@ -125,8 +136,14 @@
     $("game2048-score").textContent = "Puntuación: " + game.score +
       (game.board.includes(2048) ? " · ¡Has llegado a 2048!" : "");
     const best = Number(read(record2048Key)) || 0;
-    if (game.score > best) store(record2048Key, game.score);
-    if (highscore2048) highscore2048.textContent = "Récord: " + Math.max(best, game.score);
+    if (game.score > best) {
+      store(record2048Key, game.score);
+      justBeat2048 = game.score;
+      celebrateRecord(highscore2048);
+    }
+    if (highscore2048) highscore2048.textContent = game.score > 0 && game.score === justBeat2048
+      ? "¡Nuevo récord: " + game.score + "!"
+      : "Récord: " + Math.max(best, game.score);
     store(key2048, game);
   }
   // Aplica la regla de fusión de una fila/columna del 2048 y suma los puntos.
@@ -168,7 +185,7 @@
     if (directions[event.key]) { event.preventDefault(); move(directions[event.key]); }
   });
   $("game2048-new").addEventListener("click", () => {
-    game = { board: Array(16).fill(0), score: 0 }; spawn(); spawn(); render2048();
+    game = { board: Array(16).fill(0), score: 0 }; justBeat2048 = 0; spawn(); spawn(); render2048();
   });
 
   // Simon: secuencia local, aleatoriedad Web Crypto, récord guardado.
@@ -210,8 +227,14 @@
     }
     cursor++;
     if (cursor===sequence.length) {
-      accepting = false; store(simonKey, Math.max(record(), sequence.length));
+      accepting = false;
+      const newRecord = sequence.length > record();
+      store(simonKey, Math.max(record(), sequence.length));
       renderSimonRecord();
+      if (newRecord && simonHighscore) {
+        simonHighscore.textContent = "¡Nuevo récord: " + sequence.length + " rondas!";
+        celebrateRecord(simonHighscore);
+      }
       $("simon-status").textContent = "¡Correcto! Preparando siguiente ronda…";
       timerIds.push(setTimeout(nextRound, 900));
     }
