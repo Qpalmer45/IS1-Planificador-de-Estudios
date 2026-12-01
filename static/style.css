@@ -1576,6 +1576,36 @@ body.subject-modal-open {
   box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
 }
 
+/* Reserva espacio a la derecha para el botón de revelar contraseña. */
+.input-icon-group input.password-field {
+  padding-right: 46px;
+}
+
+/* Botón de ojo dentro del campo de contraseña: revela el texto solo al pulsarlo. */
+.password-reveal {
+  position: absolute;
+  right: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-light);
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+.password-reveal:hover,
+.password-reveal.active {
+  color: var(--primary);
+  background: var(--primary-light);
+}
+
 /* Variante de botón principal que ocupa el ancho completo del formulario. */
 .btn-block {
   width: 100%;

@@ -60,11 +60,20 @@
             <svg class="field-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
             <input
               id="password"
+              class="password-field"
               type="password"
               required
               placeholder="••••••••"
               autocomplete="current-password"
             >
+            <button
+              type="button"
+              id="password-reveal"
+              class="password-reveal"
+              aria-label="Mantén pulsado para ver la contraseña"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+            </button>
           </div>
         </div>
 
@@ -86,6 +95,23 @@
     const alertBox = document.querySelector("#auth-alert");
     const alertMsg = document.querySelector("#alert-message");
     const submitBtn = document.querySelector("#btn-submit");
+    const passwordInput = document.querySelector("#password");
+    const revealBtn = document.querySelector("#password-reveal");
+
+    // Revela la contraseña solo mientras el botón está pulsado.
+    const setPasswordVisible = visible => {
+      passwordInput.type = visible ? "text" : "password";
+      revealBtn.classList.toggle("active", visible);
+    };
+    revealBtn.addEventListener("pointerdown", e => {
+      e.preventDefault();
+      setPasswordVisible(true);
+    });
+    ["pointerup", "pointerleave", "pointercancel"].forEach(evento =>
+      revealBtn.addEventListener(evento, () => setPasswordVisible(false))
+    );
+    window.addEventListener("pointerup", () => setPasswordVisible(false));
+    revealBtn.addEventListener("contextmenu", e => e.preventDefault());
 
     // Muestra un mensaje y aplica el estilo de error o de éxito correspondiente.
     function showAlert(message, isError = true) {
