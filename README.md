@@ -145,7 +145,7 @@ La documentación detallada se encuentra en [docs/tecnica/](docs/tecnica/README.
 
 Para la verificación funcional y pruebas paso a paso de la aplicación, consulta la [Guía de Revisión Técnica Formal (RTF)](docs/guia-revision-rtf.md).
 
-El [Informe de Revisión Técnica Formal (RTF)](docs/Informe-RTF-Planificador-de-Estudios.pdf) está disponible en PDF dentro de `docs`.
+El [informe de RTF del Grupo 4](docs/Informe-RTF-Planificador-de-Estudios.pdf) recoge la revisión recibida.
 
 ## Estado del proyecto
 
