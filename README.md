@@ -147,6 +147,8 @@ Para la verificación funcional y pruebas paso a paso de la aplicación, consult
 
 El [informe de RTF del Grupo 4](docs/Informe-RTF-Planificador-de-Estudios.pdf) recoge la revisión recibida. Consulta también el [acta del Grupo 4](docs/Acta_RTF_Planificador_de_Estudios_Grupo-4.md) y la [guía de resolución de hallazgos](docs/Guia-resolucion-RTF.md).
 
+El [acta del Grupo 5](docs/Acta_RTF_Planificador_de_Estudios_Grupo-5.md) recoge la otra revisión recibida.
+
 ## Estado del proyecto
 
 - **Sprint 1 (Finalizado):**
