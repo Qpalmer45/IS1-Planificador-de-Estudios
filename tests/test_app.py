@@ -2051,9 +2051,6 @@ class TestValidacionHU04(unittest.TestCase):
                 main_app.validar_tarea(datos, parcial=True)
 
 
-if __name__ == "__main__":
-    unittest.main()
-
 # ==============================================================================
 # PRUEBAS UNITARIAS - HISTORIA DE USUARIO 19 (HU19: RECORDATORIOS)
 # ==============================================================================
@@ -2061,22 +2058,38 @@ class TestHU19Recordatorios(unittest.TestCase):
 
     def setUp(self):
         """Inicializa el cliente de pruebas de Flask antes de cada test."""
-        main_app.app.config['TESTING'] = True
-        main_app.app.config['SECRET_KEY'] = 'clave_secreta_pruebas'
+        self.temp_dir = tempfile.TemporaryDirectory()
+        self.original_database = main_app.DATABASE
+        self.original_testing = main_app.app.config.get("TESTING")
+        self.original_secret_key = main_app.app.config.get("SECRET_KEY")
+
+        main_app.DATABASE = Path(self.temp_dir.name) / "test.db"
+        main_app.app.config["TESTING"] = True
+        main_app.app.config["SECRET_KEY"] = "clave_secreta_pruebas"
         self.client = main_app.app.test_client()
+        main_app.initialize_database()
+
+    def tearDown(self):
+        """Restaura la configuración y limpia la base de datos temporal."""
+        with main_app.app.app_context():
+            main_app.close_db()
+        main_app.DATABASE = self.original_database
+        main_app.app.config["TESTING"] = self.original_testing
+        main_app.app.config["SECRET_KEY"] = self.original_secret_key
+        self.temp_dir.cleanup()
 
     def test_recordatorios_sin_autenticacion(self):
         """Comprueba que sin iniciar sesión la API retorne 401 Unauthorized."""
         respuesta = self.client.get('/api/recordatorios')
         self.assertEqual(respuesta.status_code, 401)
-        
+
         datos = respuesta.get_json()
         self.assertIn('error', datos)
 
     def test_recordatorios_usuario_autenticado(self):
         """Comprueba que con sesión activa retorne 200 OK y la lista de avisos."""
         with self.client.session_transaction() as sesion:
-            sesion['user_id'] = 1
+            sesion['usuario_id'] = 1
 
         respuesta = self.client.get('/api/recordatorios')
         self.assertEqual(respuesta.status_code, 200)
@@ -2086,4 +2099,6 @@ class TestHU19Recordatorios(unittest.TestCase):
         self.assertIn('recordatorios', datos)
         self.assertIsInstance(datos['recordatorios'], list)
 
-    
+
+if __name__ == "__main__":
+    unittest.main()

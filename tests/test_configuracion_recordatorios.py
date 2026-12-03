@@ -55,6 +55,7 @@ class ConfiguracionRecordatoriosTests(unittest.TestCase):
 
     def test_no_autenticado(self):
         self.login(None)
+        self.assertEqual(self.client.get("/api/recordatorios").status_code, 401)
         self.assertEqual(self.client.get("/api/recordatorios/configuracion").status_code, 401)
         self.assertEqual(self.client.put("/api/recordatorios/configuracion", json={"dias_anticipacion": 7}).status_code, 401)
 
@@ -74,6 +75,48 @@ class ConfiguracionRecordatoriosTests(unittest.TestCase):
         self.client.put("/api/recordatorios/configuracion", json={"dias_anticipacion": 14})
         segundo = self.client.get("/api/recordatorios")
         self.assertEqual(segundo.json["total"], 2)
+
+    def test_recordatorios_sin_duplicados_y_aislados(self):
+        hoy = backend.hoy_planificador()
+        self.assertEqual(self.client.post("/api/tareas", json={
+            "titulo": "Práctica próxima", "tipo": "tarea",
+            "fecha_limite": (hoy + timedelta(days=2)).isoformat(),
+            "minutos_estimados": 45,
+        }).status_code, 201)
+        self.assertEqual(self.client.post("/api/tareas", json={
+            "titulo": "Entrega lejana", "tipo": "entrega",
+            "fecha_limite": (hoy + timedelta(days=20)).isoformat(),
+            "minutos_estimados": 60,
+        }).status_code, 201)
+        self.login(2)
+        self.assertEqual(self.client.post("/api/tareas", json={
+            "titulo": "Tarea ajena próxima", "tipo": "tarea",
+            "fecha_limite": (hoy + timedelta(days=1)).isoformat(),
+            "minutos_estimados": 30,
+        }).status_code, 201)
+
+        self.login(1)
+        respuesta = self.client.get("/api/recordatorios")
+        self.assertEqual(respuesta.status_code, 200)
+        datos = respuesta.get_json()
+        self.assertEqual(datos["total"], 1)
+        self.assertEqual([r["titulo"] for r in datos["recordatorios"]], ["Práctica próxima"])
+
+    def test_recordatorios_incluye_examen_sin_duplicados(self):
+        hoy = backend.hoy_planificador()
+        asig = self.client.post("/api/asignaturas", json={"nombre": "Cálculo"}).get_json()
+        self.assertEqual(self.client.post("/api/tareas", json={
+            "titulo": "Parcial Cálculo", "tipo": "examen",
+            "asignatura_id": asig["id"],
+            "fecha_limite": (hoy + timedelta(days=2)).isoformat(),
+            "minutos_estimados": 90,
+        }).status_code, 201)
+        respuesta = self.client.get("/api/recordatorios")
+        self.assertEqual(respuesta.status_code, 200)
+        datos = respuesta.get_json()
+        self.assertEqual(datos["total"], 1)
+        self.assertEqual(datos["recordatorios"][0]["tipo"], "Examen")
+        self.assertEqual(datos["recordatorios"][0]["titulo"], "Parcial Cálculo")
 
 if __name__ == "__main__":
     unittest.main()
