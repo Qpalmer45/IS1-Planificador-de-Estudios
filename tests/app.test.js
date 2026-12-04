@@ -1273,6 +1273,7 @@ describe("eventos y operaciones de asignaturas", () => {
     expect(JSON.parse(context.fetchMock.mock.calls[1][1].body)).toEqual({
       nombre: "Análisis",
       minutos_semanales: 0,
+      color: "",
     });
     expect(subjectItem(context).querySelector(".subject-list-name").textContent)
       .toBe("Análisis");
@@ -1314,6 +1315,7 @@ describe("eventos y operaciones de asignaturas", () => {
     expect(JSON.parse(context.fetchMock.mock.calls[1][1].body)).toEqual({
       nombre: "Biología",
       minutos_semanales: 0,
+      color: "",
       dificultad: "alta",
       prioridad: "alta",
     });
@@ -1364,6 +1366,7 @@ describe("eventos y operaciones de asignaturas", () => {
     expect(JSON.parse(context.fetchMock.mock.calls[1][1].body)).toEqual({
       nombre: "  Química orgánica  ",
       minutos_semanales: 0,
+      color: "",
     });
     expect(subjectItem(context).querySelector(".subject-list-name").textContent)
       .toBe("Química orgánica");
