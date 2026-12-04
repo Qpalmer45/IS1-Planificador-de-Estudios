@@ -6,6 +6,13 @@
 
 > Las tablas separan el alcance seleccionado, su desglose y la comprobación prevista. Las evidencias de cierre se refieren a los artefactos disponibles, no a una certificación de que cada tarea se ejecutó exactamente en el día indicado.
 
+## Datos y correspondencia con la Wiki
+**Periodo:** 03/11/2026–17/11/2026 (dos semanas). **Estado:** Finalizado. [Sprint 4 en la Wiki](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/wiki/Sprint-4).
+
+La selección oficial de **seis HU** en la Wiki fue HU04, HU05, HU07, HU12, HU19 y HU26. La planificación dividió el trabajo en dos bloques: **gestión por asignatura** (HU04, HU12, HU19, HU26) y **planificación horaria** (HU05, HU07). El objetivo era desarrollar formularios y persistencia Flask/SQLite, frontend HTML/CSS/JS y pruebas.
+
+La continuidad de **HU07 hacia Sprint 5** es expresa en la Wiki de Sprint 5: se encontraba pendiente del sprint anterior. Por ello, su presencia en este backlog es un **compromiso inicial del Sprint 4**, no prueba de entrega terminada en su cierre. La capacidad no se recalcula como si HU07 se hubiese completado dos veces.
+
 ## Objetivo del Sprint
 Convertir las asignaturas en una agenda académica utilizable: registrar tareas, entregas y exámenes, guardar horario de clases y temario, y visualizar recordatorios y calendario semanal.
 
@@ -55,6 +62,6 @@ El calendario **HU07** depende del motor HU06: se visualiza una **vista previa**
 | Vinculaciones huérfanas al borrar asignaturas | Alta | Revisar regla de integridad; riesgo registrado en RTF |
 
 ## Review y resultados
-El [README](../../README.md) documenta como finalizadas HU04, HU05, HU12, HU19 y HU26; HU07 aparece como incorporación posterior al incremento del Sprint 4. Se conserva esa distinción: **no se atribuye automáticamente HU07 a la versión exacta de cierre**. Las revisiones del Grupo 4 y 5 identificaron discrepancias en documentación, pruebas y reglas de borrado que precisan seguimiento.
+El [README](../../README.md) documenta como finalizadas HU04, HU05, HU12, HU19 y HU26; HU07 queda pendiente y se arrastra expresamente al Sprint 5 según la Wiki. Se conserva esa distinción: **no se atribuye automáticamente HU07 a la versión exacta de cierre**. Las revisiones del Grupo 4 y 5 identificaron discrepancias en documentación, pruebas y reglas de borrado que precisan seguimiento.
 
 **DoD:** validación en servidor, funcionamiento de la pantalla, pruebas de datos ajenos y límites, código en main y documentación actualizada. **Transición a Sprint 5:** revisar trazabilidad y calidad, completar núcleo de planificación y priorizar deuda técnica.
