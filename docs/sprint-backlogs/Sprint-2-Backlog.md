@@ -6,6 +6,11 @@
 
 > Las tablas separan el alcance seleccionado, su desglose y la comprobación prevista. Las evidencias de cierre se refieren a los artefactos disponibles, no a una certificación de que cada tarea se ejecutó exactamente en el día indicado.
 
+## Correspondencia con la Wiki
+**Fuente:** [Sprint 2 en la Wiki](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/wiki/Sprint-2) y [índice de asignación de HU](../Indice-backlog.md). El Sprint 2 precede al periodo del Sprint 3, que comienza el 20/10/2026.
+
+El reparto de HU asentado en el índice es **HU20 (registro), HU21 (login) y HU27 (To-Dos)**, con trabajo inicial de HU01/HU23 continuado en Sprint 3. No se asigna una fecha exacta de inicio/cierre ni responsables nominales si no constan contrastados. Esos datos no se deben deducir de la secuencia de commits.
+
 ## Objetivo del Sprint
 Obtener un primer incremento ejecutable: un usuario puede registrarse, iniciar sesión y gestionar su propia lista rápida de tareas desde la web, con persistencia en SQLite.
 
