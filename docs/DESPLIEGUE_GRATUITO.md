@@ -31,3 +31,67 @@ Fuentes oficiales:
 
 No se necesita React, Node.js ni despliegue separado del frontend para servir las páginas existentes. La opción propuesta pretende reutilizar la aplicación actual y su SQLite.
 
+## 3. Preparación antes de publicar
+
+**No publicar datos reales sin corregir la seguridad.** En el `app.py` actual la clave de firma de sesión está escrita en el repositorio. Antes de registrar usuarios reales, sustituir:
+
+```python
+app.secret_key = "clave_secreta_is1_planificador_estudios_segura"
+```
+
+por:
+
+```python
+import os
+app.secret_key = os.environ["FLASK_SECRET_KEY"]
+```
+
+Esto requiere configurar `FLASK_SECRET_KEY` en el servidor, con una clave aleatoria larga, y también en cualquier entorno local que utilice el código modificado. Una forma de generarla desde una consola Python es:
+
+```bash
+python -c "import secrets; print(secrets.token_hex(32))"
+```
+
+No subir nunca esa clave a GitHub, a capturas o a la documentación. Mantener `SESSION_COOKIE_HTTPONLY=True` y `SESSION_COOKIE_SAMESITE="Lax"`; al servir exclusivamente por HTTPS, configurar también `SESSION_COOKIE_SECURE=True`. Comprobar protección CSRF para operaciones autenticadas y revisar permisos de los endpoints antes de exponerlos a internet.
+
+**Datos:** la base `todos.db` del servidor será distinta de la local. La inicialización actual crea las tablas si no existen; no subir una base de desarrollo con información personal. Guardar copias de seguridad privadas de SQLite, especialmente antes de migrar o actualizar el esquema.
+
+**Pruebas previas** (desde la raíz en un entorno con dependencias instaladas):
+
+```bash
+python -m unittest discover -s tests -p "test_*.py" -v
+```
+
+Revisar también las pruebas manuales de registro, login, tareas, asignaturas, planificación y cierre de sesión. El despliegue no subsana fallos de la aplicación.
+
+## 4. Crear el hosting gratis
+
+1. Abrir https://www.pythonanywhere.com/ y crear una cuenta gratuita (elegir, cuando proceda, la región adecuada).
+2. Confirmar el correo y acceder al panel de PythonAnywhere.
+3. En **Consoles**, abrir una consola **Bash**.
+4. Clonar el repositorio público (sustituir solo si cambia el nombre real):
+
+```bash
+cd ~
+git clone https://github.com/Qpalmer45/IS1-Planificador-de-Estudios.git
+cd IS1-Planificador-de-Estudios
+```
+
+5. Crear un entorno virtual con una versión de Python disponible y compatible con Flask 3.x. Ejemplo usando Python 3.13 si está disponible:
+
+```bash
+python3.13 -m venv ~/venvs/is1
+source ~/venvs/is1/bin/activate
+python -m pip install -r requirements.txt
+```
+
+Si `python3.13` no existe, escoger una versión soportada por el panel y usar esa **misma versión** al crear la aplicación web. No asumir que todas las cuentas ofrecen las mismas versiones.
+
+6. Comprobar que se importan las dependencias:
+
+```bash
+python -c "import flask; print(flask.__version__ if hasattr(flask, '__version__') else 'Flask instalado')"
+```
+
+No arrancar `python app.py` como método de publicación: eso inicia el servidor local de desarrollo.
+
