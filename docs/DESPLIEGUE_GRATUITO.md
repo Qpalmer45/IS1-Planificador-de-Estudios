@@ -135,3 +135,35 @@ La base de datos se crea automáticamente al importar `app.py` si la carpeta es 
 - **Concurrencia:** SQLite es apropiado para una demo pequeña; con muchos usuarios o escrituras simultáneas habrá que reevaluarlo.
 - **Actualizaciones:** `git pull` actualiza el código, **no** debe sobrescribir `todos.db`. Revisar previamente las migraciones de `backend/db.py`.
 
+## 7. Actualizar la app desde GitHub
+
+Cuando haya cambios aprobados en `main`:
+
+```bash
+cd ~/IS1-Planificador-de-Estudios
+git status
+git pull --ff-only origin main
+source ~/venvs/is1/bin/activate
+python -m pip install -r requirements.txt
+```
+
+Luego abrir **Web** y pulsar **Reload**. No hacer `git reset --hard` ni comandos que puedan eliminar cambios o datos sin copia de seguridad. Ejecutar pruebas antes de actualizar la aplicación pública.
+
+**No es despliegue automático:** en esta guía la sincronización es manual. GitHub por sí solo no reinicia la aplicación de PythonAnywhere.
+
+## 8. Comprobaciones tras publicarla
+
+- [ ] La URL pública abre el inicio.
+- [ ] Carga correctamente CSS, imágenes y JavaScript.
+- [ ] Permite registrarse con una cuenta de prueba.
+- [ ] Permite cerrar sesión e iniciar sesión.
+- [ ] Las tareas y asignaturas siguen disponibles después de recargar la página.
+- [ ] Un usuario no puede leer ni modificar los datos privados de otro.
+- [ ] Se puede ejecutar una planificación sin errores visibles.
+- [ ] Las rutas de ajedrez/escudos fallan de forma controlada si la red externa está bloqueada.
+- [ ] La web se visita por HTTPS y las cookies de sesión usan configuración apropiada.
+- [ ] Se han hecho pruebas y existe una copia de seguridad restaurable.
+- [ ] El equipo conoce la fecha de expiración/renovación del sitio gratuito.
+
+**Limitación funcional ya documentada en el README:** las preferencias y partes de la vista previa del plan se guardan en `localStorage`, así que no se sincronizan entre diferentes navegadores o dispositivos, aunque se abra la misma web pública.
+
