@@ -95,3 +95,43 @@ python -c "import flask; print(flask.__version__ if hasattr(flask, '__version__'
 
 No arrancar `python app.py` como método de publicación: eso inicia el servidor local de desarrollo.
 
+## 5. Conectar Flask a la web pública (WSGI)
+
+1. En PythonAnywhere abrir **Web** > **Add a new web app**.
+2. Elegir **Manual configuration** y la misma versión de Python utilizada en el entorno virtual.
+3. En el campo **Virtualenv**, indicar `/home/TU_USUARIO/venvs/is1` (adaptar a tu cuenta).
+4. En **Code** abrir el enlace del **WSGI configuration file** y sustituir el contenido de ejemplo por lo siguiente (adaptar `TU_USUARIO`):
+
+```python
+import os
+import sys
+
+project_path = "/home/TU_USUARIO/IS1-Planificador-de-Estudios"
+if project_path not in sys.path:
+    sys.path.insert(0, project_path)
+
+# Solo después de que app.py lea la clave desde una variable de entorno.
+# Para evitar meter secretos en GitHub, se puede definir aquí la variable
+# en un archivo WSGI privado del servidor (NO copiar una clave real al repo).
+os.environ["FLASK_SECRET_KEY"] = "SUSTITUIR_EN_SERVIDOR_POR_SECRETO_ALEATORIO"
+
+from app import app as application
+```
+
+**Atención:** la línea de ejemplo con `SUSTITUIR...` no es una clave segura. Hay que reemplazarla en el archivo WSGI privado del servidor. Mejor aún, configurar el secreto por el mecanismo de variables de entorno que proporcione el hosting. No cambiar el nombre `application`: PythonAnywhere busca ese objeto WSGI. Si aún no se ha aplicado el cambio de seguridad indicado en el apartado 3, no dar por finalizado el despliegue público.
+
+5. En **Web**, comprobar que el virtualenv es correcto. En el apartado **Static files** se puede mapear `/static/` a `/home/TU_USUARIO/IS1-Planificador-de-Estudios/static/`, si el panel lo requiere; Flask sigue generando las rutas mediante `url_for('static', ...)`.
+6. Pulsar **Reload** en la pestaña **Web**.
+7. Abrir `https://TU_USUARIO.pythonanywhere.com/` desde un navegador diferente o un móvil.
+
+Si aparece un error 500, consultar el **error log** desde la pestaña Web. Los fallos más comunes son una ruta mal escrita, entorno virtual equivocado, ausencia de dependencias, permisos de `todos.db` o imports incorrectos.
+
+## 6. Qué ocurre con SQLite
+
+La base de datos se crea automáticamente al importar `app.py` si la carpeta es escribible. En el proyecto actual su ruta se determina por `BASE_DIR / "todos.db"`, y `backend/db.py` resuelve la misma ubicación. No se debe cambiar a una ruta temporal o a memoria.
+
+- **Persistencia:** los archivos de la cuenta gratuita de PythonAnywhere se conservan en su almacenamiento habitual, sujeto a las condiciones y cuotas del servicio. No supone una copia de seguridad automática.
+- **Copias de seguridad:** hacerlas fuera del repositorio público y preferentemente usando el mecanismo de copia segura de SQLite (por ejemplo `sqlite3.Connection.backup`), evitando copiar directamente una base mientras se está escribiendo.
+- **Concurrencia:** SQLite es apropiado para una demo pequeña; con muchos usuarios o escrituras simultáneas habrá que reevaluarlo.
+- **Actualizaciones:** `git pull` actualiza el código, **no** debe sobrescribir `todos.db`. Revisar previamente las migraciones de `backend/db.py`.
+
