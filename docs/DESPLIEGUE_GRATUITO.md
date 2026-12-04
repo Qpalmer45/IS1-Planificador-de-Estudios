@@ -167,3 +167,33 @@ Luego abrir **Web** y pulsar **Reload**. No hacer `git reset --hard` ni comandos
 
 **Limitación funcional ya documentada en el README:** las preferencias y partes de la vista previa del plan se guardan en `localStorage`, así que no se sincronizan entre diferentes navegadores o dispositivos, aunque se abra la misma web pública.
 
+## 9. Diagnóstico y riesgos
+
+| Síntoma | Causa probable | Qué comprobar |
+|---|---|---|
+| Error 500/502/504 | Fallo al importar Flask o WSGI | **Web > Error log**, ruta del proyecto, `from app import app as application` |
+| `ModuleNotFoundError` | Entorno virtual incorrecto | Ruta de virtualenv y `pip install -r requirements.txt` |
+| No aparece CSS/JS | Mapeo estático o ruta incorrecta | `/static/`, `static/`, panel Web |
+| SQLite `unable to open database file` | Permisos o ruta de escritura | Carpeta del proyecto, permisos del usuario, cuota |
+| `database is locked` | Escrituras simultáneas prolongadas | Cerrar conexiones, transacciones y revisar carga |
+| Usuarios pierden su sesión | Clave de sesión variable o inválida | Mantener secreto estable en el servidor; no publicarlo |
+| Ajedrez/escudos no cargan | Restricciones de Internet saliente | Lista de dominios permitidos de PythonAnywhere y fallback local |
+| Web deja de estar disponible al mes | Caducidad del servicio gratuito | Renovarla en el panel o evaluar otro plan |
+| Datos distintos entre móvil y PC | Uso de `localStorage` | Sincronización aún no implementada |
+
+### Riesgos técnicos pendientes antes de una publicación real
+
+1. **Seguridad:** clave de sesión hardcodeada; desplazarla a un secreto del entorno y auditar autorización, validación de entradas y CSRF.
+2. **Datos personales:** no trasladar una `todos.db` de pruebas con cuentas reales al repositorio ni a una demo pública; documentar quién administra los datos.
+3. **Dependencia externa:** las APIs de ajedrez y fútbol podrían no ser accesibles en el plan gratuito; el ajedrez tiene reserva local, los escudos pueden devolver error.
+4. **Cuotas:** CPU, disco y una única aplicación/worker; no está diseñado como infraestructura de producción a gran escala.
+5. **Continuidad:** renovar la app gratuita cuando corresponda y conservar backups; no prometer disponibilidad permanente.
+
+### Bibliografía y notas de alcance
+
+- Características del plan gratis: https://help.pythonanywhere.com/pages/FreeAccountsFeatures
+- Configuración de Flask existente por WSGI: https://help.pythonanywhere.com/pages/Flask/
+- Guía general de apps web: https://help.pythonanywhere.com/pages/WebAppBasics/
+- Precios y posibles cambios: https://www.pythonanywhere.com/pricing/
+
+Esta guía describe **cómo** se publicaría la aplicación actual. No crea una cuenta de hosting, no realiza el despliegue, no cambia credenciales ni certifica que la app sea segura. El resultado final depende de aplicar las correcciones y verificar el servicio desplegado.
