@@ -6,6 +6,13 @@
 
 > Las tablas separan el alcance seleccionado, su desglose y la comprobación prevista. Las evidencias de cierre se refieren a los artefactos disponibles, no a una certificación de que cada tarea se ejecutó exactamente en el día indicado.
 
+## Datos y correspondencia con la Wiki
+**Periodo:** 20/10/2026–03/11/2026 (dos semanas). **Estado:** Terminado. [Sprint 3 en la Wiki](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/wiki/Sprint-3).
+
+La Wiki establece explícitamente tres componentes del Sprint Backlog: **HU01, HU23 y pruebas unitarias**. El objetivo incluye probar y corregir código de sprints anteriores, comentar el código para hacerlo comprensible y mejorar la documentación según el feedback de clase. El plan de ejecución declara la intención de aplicar **Test Driven Development (TDD)** y repartir la responsabilidad de las pruebas entre el equipo. El seguimiento se lleva con GitHub Projects y Daily Scrums presenciales o por chat.
+
+La review refleja que se completaron las dos HU y las pruebas de frontend/backend, pero que el volumen de pruebas limitó el desarrollo de otras funcionalidades. Se priorizaron las pruebas y la calidad sobre incrementar artificialmente el número de HU, dejando los horarios y el planificador para iteraciones futuras.
+
 ## Objetivo del Sprint
 Pasar de una aplicación de cuentas y To-Dos a un planificador con asignaturas propias y apartados individuales; añadir pruebas de regresión para estabilizar las funcionalidades previas.
 
