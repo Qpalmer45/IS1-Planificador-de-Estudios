@@ -1382,7 +1382,11 @@ describe("eventos y operaciones de asignaturas", () => {
     subjectItem(context).querySelector(".action-btn.delete").click();
     await settlePromises();
 
-    expect(context.confirmMock).toHaveBeenCalledWith('¿Seguro que deseas eliminar "Conservar"?');
+    expect(context.confirmMock).toHaveBeenCalledWith(
+      '¿Seguro que deseas eliminar "Conservar"? ' +
+      "Sus tareas y entregas quedarán como «Sin asignatura»; se borrarán sus temas y clases. " +
+      "Antes debes reasignar o eliminar sus exámenes. Los To-Dos rápidos se conservarán."
+    );
     expect(context.fetchMock).toHaveBeenCalledTimes(1);
     expect(subjectItem(context)).not.toBeNull();
   });

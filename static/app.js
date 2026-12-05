@@ -1171,8 +1171,11 @@ function editAsignatura(asignatura, item) {
 
 /** Elimina una asignatura únicamente después de pedir confirmación. */
 async function deleteAsignatura(asignatura) {
-  // La confirmación previene borrados accidentales desde la fila de la materia.
-  if (!window.confirm(`¿Seguro que deseas eliminar "${asignatura.nombre}"?`)) return;
+  if (!window.confirm(
+    `¿Seguro que deseas eliminar "${asignatura.nombre}"? ` +
+    "Sus tareas y entregas quedarán como «Sin asignatura»; se borrarán sus temas y clases. " +
+    "Antes debes reasignar o eliminar sus exámenes. Los To-Dos rápidos se conservarán."
+  )) return;
 
   try {
     clearSubjectFeedback();

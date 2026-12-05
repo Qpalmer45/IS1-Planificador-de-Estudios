@@ -241,15 +241,54 @@ def update_asignatura(asignatura_id):
 @asignaturas_bp.delete("/api/asignaturas/<int:asignatura_id>")
 @login_required
 def delete_asignatura(asignatura_id):
-    """Elimina una asignatura perteneciente al usuario actual."""
+    """Elimina una asignatura y conserva tareas y entregas sin materia."""
     db = get_db()
+    usuario_id = session["usuario_id"]
     with db:
-        cursor = db.execute(
-            "DELETE FROM asignaturas WHERE id = ? AND usuario_id = ?",
-            (asignatura_id, session["usuario_id"]),
+        db.execute("BEGIN IMMEDIATE")
+        asignatura = db.execute(
+            "SELECT id FROM asignaturas WHERE id = ? AND usuario_id = ?",
+            (asignatura_id, usuario_id),
+        ).fetchone()
+        if asignatura is None:
+            return jsonify({"error": "Asignatura no encontrada."}), 404
+
+        dependencia_ajena = db.execute(
+            """SELECT 1 FROM (
+                   SELECT usuario_id FROM tareas_planificadas WHERE asignatura_id = ?
+                   UNION ALL
+                   SELECT usuario_id FROM temas WHERE asignatura_id = ?
+                   UNION ALL
+                   SELECT usuario_id FROM horarios_clases WHERE asignatura_id = ?
+               ) WHERE usuario_id != ? LIMIT 1""",
+            (asignatura_id, asignatura_id, asignatura_id, usuario_id),
+        ).fetchone()
+        if dependencia_ajena is not None:
+            return jsonify({
+                "error": "No se puede eliminar la asignatura porque tiene datos asociados a otra cuenta."
+            }), 409
+
+        examen = db.execute(
+            """SELECT 1 FROM tareas_planificadas
+               WHERE asignatura_id = ? AND usuario_id = ? AND tipo = 'examen'
+               LIMIT 1""",
+            (asignatura_id, usuario_id),
+        ).fetchone()
+        if examen is not None:
+            return jsonify({
+                "error": "No se puede eliminar la asignatura mientras tenga exámenes asociados. Reasígnalos o elimínalos primero."
+            }), 409
+
+        db.execute(
+            """UPDATE tareas_planificadas SET asignatura_id = NULL
+               WHERE asignatura_id = ? AND usuario_id = ?
+               AND tipo IN ('tarea', 'entrega')""",
+            (asignatura_id, usuario_id),
         )
-    if cursor.rowcount == 0:
-        return jsonify({"error": "Asignatura no encontrada."}), 404
+        db.execute(
+            "DELETE FROM asignaturas WHERE id = ? AND usuario_id = ?",
+            (asignatura_id, usuario_id),
+        )
     return jsonify({"mensaje": "Asignatura eliminada con éxito."}), 200
 
 

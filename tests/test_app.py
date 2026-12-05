@@ -1029,6 +1029,15 @@ class TestStudyPlannerApp(unittest.TestCase):
         client2 = main_app.app.test_client()
         self.registrar("uno@ucm.es", client=client1, nombre="Usuario 1")
         asignatura = self.crear_asignatura("Privada", client=client1).get_json()
+        actividad = client1.post(
+            "/api/tareas",
+            json={
+                **ACTIVIDAD_HU04,
+                "tipo": "examen",
+                "asignatura_id": asignatura["id"],
+            },
+        )
+        self.assertEqual(actividad.status_code, 201)
         self.registrar("dos@ucm.es", client=client2, nombre="Usuario 2")
         url = f"/api/asignaturas/{asignatura['id']}"
 
@@ -1037,6 +1046,7 @@ class TestStudyPlannerApp(unittest.TestCase):
         user2_update = client2.patch(url, json={"nombre": "Modificación ajena"})
         user2_delete = client2.delete(url)
         owner_detail = client1.get(url)
+        owner_activities = client1.get("/api/tareas").get_json()
 
         self.assertEqual(user2_list.status_code, 200)
         self.assertEqual(user2_list.get_json(), [])
@@ -1045,11 +1055,10 @@ class TestStudyPlannerApp(unittest.TestCase):
         self.assertEqual(user2_delete.status_code, 404)
         self.assertEqual(owner_detail.status_code, 200)
         self.assertEqual(owner_detail.get_json()["nombre"], "Privada")
+        self.assertEqual([item["id"] for item in owner_activities], [actividad.get_json()["id"]])
 
     # ------------------------------------------------------------------
-    # delete_asignatura elimina únicamente la materia seleccionada y deja
-    # de estar disponible tanto en el listado como en su apartado individual.
-    # Casos: borrado correcto, conservación de las demás e ID ya eliminado.
+    # delete_asignatura desvincula tareas y entregas, y bloquea exámenes.
     # ------------------------------------------------------------------
     def test_borrar_asignatura_no_elimina_las_demas(self):
         """DELETE elimina una asignatura propia y conserva el resto."""
@@ -1069,6 +1078,140 @@ class TestStudyPlannerApp(unittest.TestCase):
             [historia["id"]],
         )
         self.assertEqual(deleted_detail.status_code, 404)
+
+    def test_borrar_asignatura_desvincula_tareas_y_entregas_y_conserva_las_ajenas(self):
+        self.registrar()
+        matematicas = self.crear_asignatura("Matemáticas").get_json()
+        historia = self.crear_asignatura("Historia").get_json()
+        actividades_matematicas = [
+            self.crear_actividad(tipo=tipo, asignatura_id=matematicas["id"])
+            for tipo in ("tarea", "entrega")
+        ]
+        actividad_historia = self.crear_actividad(
+            tipo="entrega",
+            asignatura_id=historia["id"],
+        )
+        todo = self.crear_todo("Repasar tema pendiente").get_json()
+
+        respuesta = self.client.delete(f"/api/asignaturas/{matematicas['id']}")
+
+        self.assertEqual(respuesta.status_code, 200)
+        restantes = self.client.get("/api/tareas").get_json()
+        ids_restantes = {actividad["id"] for actividad in restantes}
+        ids_eliminadas = {actividad["id"] for actividad in actividades_matematicas}
+        self.assertEqual(
+            ids_restantes,
+            {actividad["id"] for actividad in actividades_matematicas}
+            | {actividad_historia["id"]},
+        )
+        desvinculadas = [
+            actividad for actividad in restantes
+            if actividad["id"] in ids_eliminadas
+        ]
+        self.assertEqual(
+            {actividad["asignatura_id"] for actividad in desvinculadas},
+            {None},
+        )
+        self.assertEqual(
+            next(
+                actividad["asignatura_id"] for actividad in restantes
+                if actividad["id"] == actividad_historia["id"]
+            ),
+            historia["id"],
+        )
+        self.assertEqual(
+            [item["id"] for item in self.client.get("/api/todos").get_json()],
+            [todo["id"]],
+        )
+        db = sqlite3.connect(main_app.DATABASE)
+        try:
+            referencias_restantes = db.execute(
+                "SELECT COUNT(*) FROM tareas_planificadas WHERE asignatura_id = ?",
+                (matematicas["id"],),
+            ).fetchone()[0]
+        finally:
+            db.close()
+        self.assertEqual(referencias_restantes, 0)
+
+    def test_borrar_asignatura_con_examen_devuelve_409_sin_cambios(self):
+        self.registrar()
+        asignatura = self.crear_asignatura("Biología").get_json()
+        tareas = [
+            self.crear_actividad(tipo=tipo, asignatura_id=asignatura["id"])
+            for tipo in ("tarea", "entrega", "examen")
+        ]
+
+        respuesta = self.client.delete(f"/api/asignaturas/{asignatura['id']}")
+
+        self.assertEqual(respuesta.status_code, 409)
+        self.assertIn("exámenes", respuesta.get_json()["error"])
+        self.assertEqual(
+            self.client.get(f"/api/asignaturas/{asignatura['id']}").status_code,
+            200,
+        )
+        restantes = self.client.get("/api/tareas").get_json()
+        self.assertEqual(
+            {actividad["id"] for actividad in restantes},
+            {actividad["id"] for actividad in tareas},
+        )
+        self.assertEqual(
+            {actividad["asignatura_id"] for actividad in restantes},
+            {asignatura["id"]},
+        )
+
+    def test_borrado_no_elimina_actividades_vinculadas_desde_otra_cuenta(self):
+        self.registrar("dueno@ucm.es")
+        asignatura = self.crear_asignatura("Privada").get_json()
+        otra_cuenta = main_app.app.test_client()
+        self.registrar("otro@ucm.es", client=otra_cuenta)
+        otro_usuario_id = otra_cuenta.get("/api/usuario_actual").get_json()["id"]
+        fecha = (main_app.hoy_planificador() + timedelta(days=30)).isoformat()
+        db = sqlite3.connect(main_app.DATABASE)
+        try:
+            db.execute(
+                """INSERT INTO tareas_planificadas
+                   (usuario_id, titulo, tipo, fecha_limite, minutos_estimados,
+                    minutos_semanales, asignatura_id)
+                   VALUES (?, 'Actividad inconsistente', 'tarea', ?, 30, 0, ?)""",
+                (otro_usuario_id, fecha, asignatura["id"]),
+            )
+            db.commit()
+        finally:
+            db.close()
+
+        respuesta = self.client.delete(f"/api/asignaturas/{asignatura['id']}")
+
+        self.assertEqual(respuesta.status_code, 409)
+        self.assertEqual(self.client.get(f"/api/asignaturas/{asignatura['id']}").status_code, 200)
+        self.assertEqual(otra_cuenta.get("/api/tareas").get_json()[0]["titulo"], "Actividad inconsistente")
+
+    def test_borrado_atomico_conserva_datos_si_falla_la_eliminacion_de_asignatura(self):
+        self.registrar()
+        asignatura = self.crear_asignatura("Química").get_json()
+        actividad = self.crear_actividad(tipo="entrega", asignatura_id=asignatura["id"])
+        db = sqlite3.connect(main_app.DATABASE)
+        try:
+            db.execute(
+                """CREATE TRIGGER impedir_borrado_asignatura
+                   BEFORE DELETE ON asignaturas
+                   BEGIN SELECT RAISE(ABORT, 'borrado de prueba'); END"""
+            )
+            db.commit()
+        finally:
+            db.close()
+
+        with self.assertRaises(sqlite3.IntegrityError):
+            self.client.delete(f"/api/asignaturas/{asignatura['id']}")
+
+        self.assertEqual(self.client.get(f"/api/asignaturas/{asignatura['id']}").status_code, 200)
+        self.assertEqual(
+            [item["id"] for item in self.client.get("/api/tareas").get_json()],
+            [actividad["id"]],
+        )
+        self.assertEqual(
+            self.client.get("/api/tareas").get_json()[0]["asignatura_id"],
+            asignatura["id"],
+        )
 
     # ------------------------------------------------------------------
     # Todas las operaciones de gestión requieren autenticación, igual que
@@ -1387,6 +1530,17 @@ class TestStudyPlannerApp(unittest.TestCase):
         self.registrar()
         asignatura = self.crear_asignatura().get_json()
         self.crear_tema(asignatura["id"], "Tema dependiente")
+        db = sqlite3.connect(main_app.DATABASE)
+        try:
+            db.execute(
+                """INSERT INTO horarios_clases
+                   (usuario_id, asignatura_id, dia_semana, hora_inicio, hora_fin)
+                   VALUES (?, ?, 'lunes', '09:00', '10:00')""",
+                (asignatura["usuario_id"], asignatura["id"]),
+            )
+            db.commit()
+        finally:
+            db.close()
         self.assertEqual(
             self.client.get(
                 f"/api/asignaturas/{asignatura['id']}/temas"
@@ -1403,9 +1557,14 @@ class TestStudyPlannerApp(unittest.TestCase):
                 "SELECT COUNT(*) FROM temas WHERE asignatura_id = ?",
                 (asignatura["id"],),
             ).fetchone()[0]
+            schedule_count = connection.execute(
+                "SELECT COUNT(*) FROM horarios_clases WHERE asignatura_id = ?",
+                (asignatura["id"],),
+            ).fetchone()[0]
         finally:
             connection.close()
         self.assertEqual(topic_count, 0)
+        self.assertEqual(schedule_count, 0)
 
     def test_api_temas_requiere_autenticacion(self):
         """Listar, crear, editar y borrar temas requieren sesión."""
