@@ -51,10 +51,13 @@ def registrar_usuario():
     data = request.get_json(silent=True) or {}
     nombre = data.get("nombre", "").strip()
     email = data.get("email", "").strip().lower()
-    password = data.get("password", "").strip()
+    password = data.get("password", "")
 
     if not email or not EMAIL_REGEX.match(email):
         return jsonify({"error": "Debes introducir un correo electrónico válido."}), 400
+
+    if not isinstance(password, str) or not password.strip():
+        return jsonify({"error": "La contraseña debe tener al menos 6 caracteres."}), 400
 
     if not nombre:
         nombre = email.split("@")[0].capitalize()
@@ -92,9 +95,9 @@ def iniciar_sesion():
     """Inicia sesión con credenciales válidas (HU21)."""
     data = request.get_json(silent=True) or {}
     email = data.get("email", "").strip().lower()
-    password = data.get("password", "").strip()
+    password = data.get("password", "")
 
-    if not email or not password:
+    if not email or not isinstance(password, str) or not password:
         return jsonify({"error": "Por favor, introduce tu correo y contraseña."}), 400
 
     db = get_db()

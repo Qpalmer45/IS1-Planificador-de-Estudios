@@ -465,6 +465,9 @@ class TestStudyPlannerApp(unittest.TestCase):
             {"email": "", "nombre": "Test", "password": "password123"},
             {"email": "correo-no-valido", "nombre": "Test", "password": "password123"},
             {"email": "test@ucm.es", "nombre": "Test", "password": "12345"},
+            {"email": "test@ucm.es", "nombre": "Test", "password": "      "},
+            {"email": "test@ucm.es", "nombre": "Test", "password": None},
+            {"email": "test@ucm.es", "nombre": "Test", "password": 123456},
             {"email": "test@ucm.es", "nombre": "N" * 101, "password": "password123"},
         ]
 
@@ -473,6 +476,27 @@ class TestStudyPlannerApp(unittest.TestCase):
                 response = self.client.post("/api/registro", json=data)
                 self.assertEqual(response.status_code, 400)
                 self.assertIn("error", response.get_json())
+
+    def test_registro_y_login_respetan_los_espacios_de_la_contrasena(self):
+        password = "  clave123  "
+        registro = self.registrar(
+            email="espacios@ucm.es",
+            password=password,
+        )
+        self.assertEqual(registro.status_code, 201)
+        self.client.post("/api/logout")
+
+        password_recortada = self.client.post(
+            "/api/login",
+            json={"email": "espacios@ucm.es", "password": password.strip()},
+        )
+        password_exacta = self.client.post(
+            "/api/login",
+            json={"email": "espacios@ucm.es", "password": password},
+        )
+
+        self.assertEqual(password_recortada.status_code, 401)
+        self.assertEqual(password_exacta.status_code, 200)
 
     def test_registro_sin_json(self):
         """registrar_usuario rechaza una petición sin cuerpo JSON."""
@@ -514,7 +538,7 @@ class TestStudyPlannerApp(unittest.TestCase):
         self.assertEqual(success_response.get_json()["usuario"]["nombre"], "Carlos")
 
     def test_login_normaliza_email(self):
-        """iniciar_sesion elimina espacios y convierte el correo a minúsculas."""
+        """iniciar_sesion normaliza el correo y conserva literalmente la contraseña."""
         self.registrar(email="alumno@ucm.es")
         self.client.post("/api/logout")
 
@@ -530,6 +554,9 @@ class TestStudyPlannerApp(unittest.TestCase):
         missing_fields = self.client.post(
             "/api/login", json={"email": "", "password": ""}
         )
+        non_string_password = self.client.post(
+            "/api/login", json={"email": "alumno@ucm.es", "password": 123456}
+        )
         missing_json = self.client.post("/api/login")
         unknown_user = self.client.post(
             "/api/login",
@@ -537,6 +564,7 @@ class TestStudyPlannerApp(unittest.TestCase):
         )
 
         self.assertEqual(missing_fields.status_code, 400)
+        self.assertEqual(non_string_password.status_code, 400)
         self.assertEqual(missing_json.status_code, 400)
         self.assertEqual(unknown_user.status_code, 401)
 
