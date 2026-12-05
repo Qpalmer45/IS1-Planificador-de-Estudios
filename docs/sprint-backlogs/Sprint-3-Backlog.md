@@ -33,7 +33,7 @@ Pasar de una aplicación de cuentas y To-Dos a un planificador con asignaturas p
 | S3-03 | Construir formulario y lista de asignaturas | S3-02 | Acciones disponibles sin recargar innecesariamente |
 | S3-04 | Crear la vista individual y navegación | S3-02/S3-03 | Solo muestra la asignatura seleccionada |
 | S3-05 | Validar nombres, IDs ausentes y acceso de otra cuenta | S3-02 | Respuestas de error coherentes |
-| S3-06 | Escribir tests de backend para auth, To-Dos y asignaturas | S3-01 a S3-05 | `python -m unittest discover -s tests -p "test_*.py" -v` |
+| S3-06 | Escribir tests de backend para auth, To-Dos y asignaturas | S3-01 a S3-05 | `python tests/run_tests.py` |
 | S3-07 | Incorporar pruebas de DOM y acciones en JavaScript | S3-03/S3-04 | Jest + jsdom sobre frontend |
 | S3-08 | Ejecutar regresión y documentar incidencias | S3-06/S3-07 | Fallos anotados y solución contrastada |
 | S3-09 | Completar criterios, documentación y revisión | Todos | Fichas y rutas actualizadas |

@@ -75,7 +75,7 @@ Los puzzles de reserva permiten usar el tablero cuando falla el proveedor extern
 Pruebas del backend:
 
 ```bash
-python -m unittest discover -s tests -p "test_*.py" -v
+python tests/run_tests.py
 ```
 
 Para el frontend necesitamos tener Node y npm. En Windows:

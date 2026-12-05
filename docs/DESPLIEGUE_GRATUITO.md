@@ -59,7 +59,7 @@ No subir nunca esa clave a GitHub, a capturas o a la documentación. Mantener `S
 **Pruebas previas** (desde la raíz en un entorno con dependencias instaladas):
 
 ```bash
-python -m unittest discover -s tests -p "test_*.py" -v
+python tests/run_tests.py
 ```
 
 Revisar también las pruebas manuales de registro, login, tareas, asignaturas, planificación y cierre de sesión. El despliegue no subsana fallos de la aplicación.

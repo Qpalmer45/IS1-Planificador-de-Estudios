@@ -9,16 +9,50 @@ un servidor Flask ni modifican `todos.db`.
 Desde la raíz del repositorio:
 
 ```bash
-pip install -r requirements.txt
-python -m unittest discover -s tests -p "test_*.py" -v
+pip install -r requirements-dev.txt
+python tests/run_tests.py
 ```
 
-Para ejecutar solo las pruebas generales de Flask, se puede sustituir el patrón por `test_app.py`.
-La suite utiliza la biblioteca estándar `unittest` y el cliente de pruebas de Flask.
-`test_app.py` usa una base SQLite temporal para cada caso. Ten en cuenta que importar
-`app.py` ejecuta `initialize_database()` sobre la ruta predeterminada antes de que
-`test_app.py` cambie `DATABASE`; por tanto, el inicio de la suite puede crear o migrar
-`todos.db`. No ejecutes las pruebas con datos importantes en esa base.
+La suite usa `unittest`, el cliente de pruebas de Flask y SQLite temporal. El ejecutor
+crea una carpeta temporal para la ejecución y establece `PLANIFICADOR_DATABASE` antes
+de descubrir o importar las pruebas. Comprueba que la aplicación usa ese archivo; cada
+caso con estado persistente crea además su propia base temporal. Las conexiones se
+cierran antes de limpiar sus carpetas. Por eso las pruebas no crean ni migran el
+`todos.db` de desarrollo.
+
+La ruta de la base se puede configurar también para una ejecución local mediante la
+variable de entorno `PLANIFICADOR_DATABASE`; sin ella, la aplicación conserva
+`todos.db` junto a `app.py`. Ejecuta las pruebas con `python tests/run_tests.py` o
+`npm run test:all`, no importando `app.py` directamente en una sesión de pruebas.
+
+### Plan y casos de prueba
+
+- **Nivel y requisito:** pruebas de integración de la API Flask con SQLite para
+  autenticación, permisos, aislamiento de datos, planificación y migraciones.
+- **Técnica y datos:** `unittest` y el cliente Flask; cada caso crea datos explícitos
+  en una base temporal, sin depender de datos de desarrollo.
+- **Casos de referencia:** `test_initialize_database_migra_columnas_ausentes`
+  construye un esquema antiguo, verifica que se conserven usuario, To-Do y asignatura
+  tras dos inicializaciones; `test_hu04_fechas_ayer_hoy_y_manana_en_alta_y_edicion`
+  comprueba límites de fechas; `test_permite_clases_adyacentes_o_en_dias_distintos`
+  cubre clases contiguas; y `test_proteccion_rutas_sin_autenticacion` verifica el
+  rechazo de peticiones sin permisos.
+- **Resultado esperado:** todas las pruebas finalizan con `OK`; el esquema antiguo
+  conserva sus datos y recibe las columnas nuevas, y la base de desarrollo permanece
+  intacta.
+
+Para medir cobertura de los módulos principales, con `coverage` instalado desde
+`requirements-dev.txt`:
+
+```bash
+python -m coverage run -m tests.run_tests
+python -m coverage report -m app.py planificador.py
+```
+
+**Verificación de aislamiento (2026-12-05):** `python tests/run_tests.py` pasó dos veces,
+con 216 pruebas en cada ejecución. La ejecución bajo Coverage también pasó las 216
+pruebas; el informe dio 96 % para `app.py` y 97 % para `planificador.py` (97 % conjunto).
+El SHA-256 de `todos.db` fue idéntico antes y después de las tres ejecuciones.
 
 ## Ejecutar las pruebas del frontend
 

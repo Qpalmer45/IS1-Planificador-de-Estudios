@@ -13,10 +13,10 @@ git switch -c fix/rtf-planificador origin/main
 git rev-parse HEAD
 ```
 
-Instalar las dependencias según el [manual del proyecto](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/blob/a281705/docs/tecnica/05-Manual-instalacion-y-uso.md). Ejecutar las suites sobre una copia de trabajo con una base de pruebas. La aplicación inicializa SQLite al importar `app.py`.
+Instalar las dependencias con `pip install -r requirements-dev.txt`. `tests/run_tests.py` configura una base SQLite temporal antes de importar `app.py`.
 
 ```bash
-python -m unittest discover -s tests -p "test_*.py"
+python tests/run_tests.py
 npm run test:frontend
 ```
 

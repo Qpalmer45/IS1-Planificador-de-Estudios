@@ -128,10 +128,10 @@ Si hay trabajo local pendiente, consérvalo antes de actualizar. Con el árbol l
 
 ### M-06 · Aislar la base y escribir un plan de pruebas
 
-1. En `app.py` localiza `DATABASE`, `get_db` e `initialize_database`. Haz configurable la ruta y mueve la inicialización a un punto donde ya esté elegida la configuración. Conserva el arranque normal desde el manual.
-2. En las pruebas crea una carpeta temporal por caso o conjunto aislado. Configura la ruta antes de importar o inicializar la aplicación. Comprueba que cada conexión usa ese fichero y ciérrala antes de limpiar la carpeta.
+1. En `app.py` localiza `DATABASE`, `get_db` e `initialize_database`. Haz configurable la ruta con `PLANIFICADOR_DATABASE`; conserva el valor predeterminado y el arranque normal desde el manual.
+2. Usa `tests/run_tests.py` para crear la carpeta temporal y configurar la ruta antes de descubrir o importar las pruebas. Comprueba que la aplicación usa ese fichero y cierra las conexiones antes de limpiar la carpeta.
 3. Desde una copia limpia, ejecuta la suite dos veces. Si existe `todos.db` de desarrollo, compara su hash antes y después con `Get-FileHash .\todos.db`; si no existe, verifica que las pruebas no lo crean.
-4. En [tests/README.md](../tests/README.md) documenta nivel, requisito, técnica, datos y resultado esperado. Incluye un límite de fecha, una clase contigua y un caso de permisos. Registra cobertura con `python -m coverage run -m unittest discover -s tests -p "test_*.py"` y `python -m coverage report -m app.py planificador.py`, con coverage instalado en el entorno de desarrollo.
+4. En [tests/README.md](../tests/README.md) documenta nivel, requisito, técnica, datos y resultado esperado. Incluye un límite de fecha, una clase contigua y un caso de permisos. Registra cobertura con `python -m coverage run -m tests.run_tests` y `python -m coverage report -m app.py planificador.py`, con coverage instalado en el entorno de desarrollo.
 5. **Cierre:** dos ejecuciones independientes, base de desarrollo intacta y medición fechada. El 91 % del informe corresponde a la versión revisada.
 
 ### M-07 · Hacer verificables los requisitos no funcionales
@@ -196,7 +196,7 @@ Si hay trabajo local pendiente, consérvalo antes de actualizar. Con el árbol l
 1. Actualiza la copia de verificación al commit candidato. Con M-06 ya resuelto, ejecuta desde la raíz:
    
    ```powershell
-   python -m unittest discover -s tests -p "test_*.py"
+   python tests/run_tests.py
    npm run test:frontend
    git status --short
    git rev-parse HEAD

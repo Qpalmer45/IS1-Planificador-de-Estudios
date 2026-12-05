@@ -3,6 +3,7 @@
 Punto de entrada de la aplicación Flask: configura las sesiones, registra los
 blueprints de cada dominio y expone los símbolos compartidos del backend.
 """
+import os
 from pathlib import Path
 
 from flask import Flask, g
@@ -31,7 +32,9 @@ from backend.todos import todo_to_dict, todos_bp
 from backend.utils import ZONA_PLANIFICADOR, hoy_planificador, login_required
 
 BASE_DIR = Path(__file__).resolve().parent
-DATABASE = BASE_DIR / "todos.db"
+DATABASE = Path(
+    os.environ.get("PLANIFICADOR_DATABASE", str(BASE_DIR / "todos.db"))
+)
 
 app = Flask(__name__)
 app.secret_key = "clave_secreta_is1_planificador_estudios_segura"

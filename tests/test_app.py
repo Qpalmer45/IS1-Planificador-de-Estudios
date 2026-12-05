@@ -1,9 +1,9 @@
 """Pruebas unitarias y de integración de las funciones de app.py.
 
 Ejecución desde la raíz del proyecto:
-    python -m unittest discover -s tests -v
+    python tests/run_tests.py
 
-Cada prueba usa una base SQLite temporal para no modificar todos.db.
+El ejecutor configura SQLite temporal antes de importar la aplicación.
 Los comentarios de cada bloque indican la función cubierta y los casos probados.
 """
 from datetime import date, timedelta
@@ -171,23 +171,35 @@ class TestStudyPlannerApp(unittest.TestCase):
                 )"""
             )
             connection.execute(
+                "INSERT INTO usuarios (email, password_hash) VALUES (?, ?)",
+                ("heredado@ucm.es", "hash-heredado"),
+            )
+            usuario_id = connection.execute(
+                "SELECT id FROM usuarios WHERE email = ?",
+                ("heredado@ucm.es",),
+            ).fetchone()[0]
+            connection.execute(
+                "INSERT INTO todos (usuario_id, titulo, completada) VALUES (?, ?, ?)",
+                (usuario_id, "To-Do heredado", 1),
+            )
+            connection.execute(
                 """CREATE TABLE asignaturas (
                     id INTEGER PRIMARY KEY AUTOINCREMENT,
                     usuario_id INTEGER NOT NULL,
                     nombre TEXT NOT NULL,
                     dificultad TEXT NOT NULL DEFAULT 'media',
-                    fecha_creacion DATETIME DEFAULT CURRENT_TIMESTAMP,
                     FOREIGN KEY (usuario_id) REFERENCES usuarios (id)
                 )"""
             )
             connection.execute(
-                "INSERT INTO asignaturas (usuario_id, nombre, dificultad) VALUES (1, ?, ?)",
-                ("Asignatura heredada", "alta"),
+                "INSERT INTO asignaturas (usuario_id, nombre, dificultad) VALUES (?, ?, ?)",
+                (usuario_id, "Asignatura heredada", "alta"),
             )
             connection.commit()
         finally:
             connection.close()
 
+        main_app.initialize_database()
         main_app.initialize_database()
 
         connection = sqlite3.connect(main_app.DATABASE)
@@ -201,16 +213,60 @@ class TestStudyPlannerApp(unittest.TestCase):
             subject_columns = {
                 row[1] for row in connection.execute("PRAGMA table_info(asignaturas)")
             }
-            legacy_subject = connection.execute(
-                "SELECT dificultad, prioridad FROM asignaturas WHERE id = 1"
+            legacy_user = connection.execute(
+                "SELECT email, password_hash, nombre, fecha_creacion FROM usuarios WHERE id = ?",
+                (usuario_id,),
             ).fetchone()
+            legacy_todo = connection.execute(
+                "SELECT usuario_id, titulo, completada, fecha_creacion FROM todos WHERE id = 1"
+            ).fetchone()
+            legacy_subject = connection.execute(
+                "SELECT dificultad, prioridad, fecha_creacion FROM asignaturas WHERE id = 1"
+            ).fetchone()
+
+            connection.execute(
+                "INSERT INTO usuarios (email, password_hash) VALUES (?, ?)",
+                ("nuevo@ucm.es", "hash-nuevo"),
+            )
+            nuevo_usuario_id = connection.execute(
+                "SELECT id FROM usuarios WHERE email = ?",
+                ("nuevo@ucm.es",),
+            ).fetchone()[0]
+            connection.execute(
+                "INSERT INTO todos (usuario_id, titulo) VALUES (?, ?)",
+                (nuevo_usuario_id, "To-Do nuevo"),
+            )
+            connection.execute(
+                "INSERT INTO asignaturas (usuario_id, nombre) VALUES (?, ?)",
+                (nuevo_usuario_id, "Asignatura nueva"),
+            )
+            fechas_nuevas = (
+                connection.execute(
+                    "SELECT fecha_creacion FROM usuarios WHERE id = ?",
+                    (nuevo_usuario_id,),
+                ).fetchone()[0],
+                connection.execute(
+                    "SELECT fecha_creacion FROM todos WHERE usuario_id = ?",
+                    (nuevo_usuario_id,),
+                ).fetchone()[0],
+                connection.execute(
+                    "SELECT fecha_creacion FROM asignaturas WHERE usuario_id = ?",
+                    (nuevo_usuario_id,),
+                ).fetchone()[0],
+            )
         finally:
             connection.close()
 
         self.assertTrue({"nombre", "fecha_creacion"}.issubset(user_columns))
         self.assertIn("fecha_creacion", todo_columns)
         self.assertIn("prioridad", subject_columns)
-        self.assertEqual(legacy_subject, ("alta", "media"))
+        self.assertEqual(legacy_user[:3], ("heredado@ucm.es", "hash-heredado", ""))
+        self.assertTrue(legacy_user[3])
+        self.assertEqual(legacy_todo[:3], (usuario_id, "To-Do heredado", 1))
+        self.assertTrue(legacy_todo[3])
+        self.assertEqual(legacy_subject[:2], ("alta", "media"))
+        self.assertTrue(legacy_subject[2])
+        self.assertTrue(all(fechas_nuevas))
 
     # ------------------------------------------------------------------
     # todo_to_dict convierte una fila de la tabla todos en un diccionario

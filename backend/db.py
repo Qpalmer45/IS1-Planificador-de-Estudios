@@ -82,6 +82,33 @@ def preparar_tabla_actividades(conn):
     )
 
 
+def agregar_fecha_creacion(conn, tabla):
+    """Migra tablas antiguas sin fecha y mantiene el valor por defecto de inserción."""
+    if tabla not in ("usuarios", "todos", "asignaturas"):
+        raise ValueError(f"Tabla no permitida para migrar fecha_creacion: {tabla}")
+
+    columnas = [row[1] for row in conn.execute(f"PRAGMA table_info({tabla})")]
+    if "fecha_creacion" in columnas:
+        return
+
+    # SQLite no permite añadir CURRENT_TIMESTAMP como default a una tabla con filas.
+    conn.execute(f"ALTER TABLE {tabla} ADD COLUMN fecha_creacion DATETIME")
+    conn.execute(
+        f"UPDATE {tabla} SET fecha_creacion = CURRENT_TIMESTAMP "
+        "WHERE fecha_creacion IS NULL"
+    )
+    conn.execute(
+        f"""CREATE TRIGGER IF NOT EXISTS trg_{tabla}_fecha_creacion
+            AFTER INSERT ON {tabla}
+            FOR EACH ROW WHEN NEW.fecha_creacion IS NULL
+            BEGIN
+                UPDATE {tabla}
+                SET fecha_creacion = CURRENT_TIMESTAMP
+                WHERE id = NEW.id;
+            END"""
+    )
+
+
 def initialize_database():
     """Crea las tablas si no existen y aplica migraciones necesarias."""
     # Esta conexión es independiente de la conexión de petición: se utiliza
@@ -110,8 +137,7 @@ def initialize_database():
             cols_usuarios = [row[1] for row in conn.execute("PRAGMA table_info(usuarios)").fetchall()]
             if "nombre" not in cols_usuarios:
                 conn.execute("ALTER TABLE usuarios ADD COLUMN nombre TEXT NOT NULL DEFAULT ''")
-            if "fecha_creacion" not in cols_usuarios:
-                conn.execute("ALTER TABLE usuarios ADD COLUMN fecha_creacion DATETIME DEFAULT CURRENT_TIMESTAMP")
+            agregar_fecha_creacion(conn, "usuarios")
 
             # Tabla de To-Dos (HU27, HU12) asociada estrictamente a cada usuario
             conn.execute(
@@ -129,8 +155,7 @@ def initialize_database():
             # Conserva compatibilidad con bases previas que todavía no guardaban
             # la fecha de creación o la prioridad de las tareas (HU12).
             cols_todos = [row[1] for row in conn.execute("PRAGMA table_info(todos)").fetchall()]
-            if "fecha_creacion" not in cols_todos:
-                conn.execute("ALTER TABLE todos ADD COLUMN fecha_creacion DATETIME DEFAULT CURRENT_TIMESTAMP")
+            agregar_fecha_creacion(conn, "todos")
             if "prioridad" not in cols_todos:
                 conn.execute("ALTER TABLE todos ADD COLUMN prioridad TEXT NOT NULL DEFAULT 'media'")
 
@@ -172,8 +197,7 @@ def initialize_database():
             )
 
             cols_asignaturas = [row[1] for row in conn.execute("PRAGMA table_info(asignaturas)").fetchall()]
-            if "fecha_creacion" not in cols_asignaturas:
-                conn.execute("ALTER TABLE asignaturas ADD COLUMN fecha_creacion DATETIME DEFAULT CURRENT_TIMESTAMP")
+            agregar_fecha_creacion(conn, "asignaturas")
             if "dificultad" not in cols_asignaturas:
                 conn.execute("ALTER TABLE asignaturas ADD COLUMN dificultad TEXT NOT NULL DEFAULT 'media'")
             if "prioridad" not in cols_asignaturas:

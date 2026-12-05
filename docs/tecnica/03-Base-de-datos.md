@@ -128,7 +128,7 @@ Los valores de las consultas SQL se envían como parámetros `?`, evitando conca
 
 ## 5. Datos de desarrollo y pruebas
 
-Las pruebas de `test_app.py` cambian `DATABASE` a una base temporal antes de ejecutar cada caso. Sin embargo, importar `app.py` llama a `initialize_database()` sobre la ruta predeterminada `todos.db`; por ello, iniciar las pruebas puede crear esa base o aplicar migraciones antes de que se configure la base temporal. No conviene ejecutar las pruebas con datos importantes en esa base ni subir copias con datos reales al repositorio.
+La ruta de SQLite se configura con `PLANIFICADOR_DATABASE`; por defecto, la aplicación usa `todos.db` junto a `app.py`. El ejecutor `tests/run_tests.py` establece una ruta temporal antes de descubrir e importar las pruebas, y valida que la aplicación haya seleccionado ese archivo. La inicialización y las migraciones de importación se aplican así a la base temporal, no a la base de desarrollo. Las pruebas de migración verifican que un esquema anterior se actualiza sin perder usuarios, To-Dos ni asignaturas.
 
 ## 6. Datos que no se persisten en SQLite
 
