@@ -11,10 +11,10 @@ Una fila por hallazgo: 19 del Grupo 4 y 31 del Grupo 5. Se conserva la numeraci�
 | Estado | Grupo 4 | Grupo 5 |
 |---|---:|---:|
 | Verificado | 8 | 18 |
-| Justificado con evidencia | 1 | 1 |
+| Justificado con evidencia | 2 | 1 |
 | Corregido pendiente de verificar | 5 | 8 |
 | Por corregir | 2 | 2 |
-| Pendiente de decisión | 3 | 2 |
+| Pendiente de decisión | 2 | 2 |
 | **Total** | **19** | **31** |
 
 ## Grupo 4 · informe del 29/11 sobre `6169443` · acta del 30/11
@@ -23,7 +23,7 @@ Una fila por hallazgo: 19 del Grupo 4 y 31 del Grupo 5. Se conserva la numeraci�
 |---|---|---|---|---|---|---|---|
 | G4-G-01 | Grave | No se puede acreditar la revisión por otro integrante ni reproducir cada entrega. | Justificado | Existen las etiquetas `sprint-1` a `sprint-5` (`sprint-5` creada el 08/12 sobre `4af20f0`, último commit del 01/12) y la PR #30 como ejemplo de revisión. Falta que un integrante distinto del autor revise un cambio del Sprint Final y quede registrado con su SHA, por ejemplo en la ficha de cierre de la [verificación de la release](../entrega-final/Verificacion-de-la-release.md). Relacionado con G5-14. | Equipo | — | Por corregir |
 | G4-G-02 | Grave | Una HU tiene estados distintos en la issue, la ficha y la wiki (p. ej. HU02). | Se modificará | [Índice del backlog](../Indice-backlog.md) y [wiki](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/wiki/Indice-del-backlog) alineados con las fichas, INVEST y las issues. HU02 preparada (#2 reabierta), HU09 absorbida por HU07 (#9 cerrada como duplicada), HU11, HU16, HU45 y HU47 terminadas (#11, #16, #56 y #58 cerradas). HU46 terminada (#57 cerrada y tarjeta en Done) tras verificar el tablero y los controles en Chromium en tamaños de móvil, tableta y escritorio sobre `bb736c4`. Suite sobre `700a84a`: 217 Python y 166 Jest superadas. | Equipo | 08/12 | Verificado |
-| G4-G-03 | Grave | Se hicieron minijuegos y personalización con HU10, HU14 y HU15 pendientes. | Parcialmente justificado | [HU fuera de la entrega](../entrega-final/HU-fuera-de-la-entrega.md) recoge lo que no entra. Falta la decisión del PO sobre la prioridad de HU10, HU14 y HU15 frente a los extras. | PO | — | Pendiente de decisión |
+| G4-G-03 | Grave | Se hicieron minijuegos y personalización con HU10, HU14 y HU15 pendientes. | Parcialmente justificado | La [decisión de alcance del equipo](../Indice-backlog.md#decisión-de-alcance-de-la-entrega-final) explica por qué se mantienen los minijuegos y la personalización y por qué HU10, HU14 y HU15 pasan a un incremento posterior. | Equipo | 08/12 | Justificado con evidencia |
 | G4-M-01 | Moderado | Actas incompletas y duración irregular de los sprints. | Parcialmente justificado | Reviews, retrospectivas y plannings de S1–S5 reunidos en `docs/entrega-final/` (`596e762`, `1f6be7d`, `a6a6c8b`). Falta explicar por qué el Sprint 2 duró 18 días. | Por asignar | — | Corregido pendiente de verificar |
 | G4-M-02 | Moderado | Estimación en días en lugar de puntos. | Justificado | El equipo mantiene los días. La [reflexión sobre estimaciones](../entrega-final/Reflexion-final-estimaciones-Sprints-1-a-5.md) explica la decisión (`65483cf`). | — | Acta 30/11 | Justificado con evidencia |
 | G4-M-03 | Moderado | INVEST marca HU06 como independiente con siete dependencias. | Se mejorará | El [análisis INVEST](../Analisis-INVEST-Historias-de-Usuario.md) marca ahora la *I* de HU06 como △ y su apartado 4.4 separa lo que bloquea (HU01 o HU04) de los datos opcionales, comprobado en `planificador.py`. El [índice](../Indice-backlog.md) recoge lo mismo. Se mantiene una sola HU porque ya está terminada. | Andrés | — | Corregido pendiente de verificar |

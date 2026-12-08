@@ -66,6 +66,14 @@ Primera versión. Tabla de correspondencia entre identificador de HU, número de
 - HU16 coincide como terminada en la ficha y en la issue #16.
 - HU46 cerrada tras verificar tablero y controles en móvil, tableta y escritorio.
 
+## Decisión de alcance de la entrega final
+
+El equipo mantiene en la entrega los minijuegos y la personalización ya integrados. Los minijuegos se incorporaron como una opción de ocio breve durante las pausas de estudio, con la intención de ofrecer una actividad ligera antes de retomar el trabajo. La personalización permite adaptar la interfaz a las preferencias del usuario.
+
+Al revisar el alcance para el cierre, el equipo consideró que HU10 (editar sesiones), HU14 (marcar sesiones como completadas) y HU15 (replanificar sesiones pendientes) requerían cambios más amplios. Editar y hacer seguimiento entre semanas exige guardar las sesiones y sus estados. Además, la replanificación de HU15 depende del seguimiento de HU14 y debe respetar las restricciones del plan original. Por eso las tres historias quedan en el Product Backlog para un incremento posterior. En este cierre se priorizan la estabilidad del planificador semanal y la comprobación de las correcciones de las RTF.
+
+Esta justificación se documenta durante el cierre y recoge la valoración actual del equipo.
+
 ## Issues que no son historias
 
 - #31 — [Aviso] Importante que lean esto(no necesariamente para mañana) para acomodar contradicciones con las historias de usuarios (abierta)
