@@ -4,6 +4,22 @@ El proyecto tiene pruebas del backend Python/Flask y pruebas del frontend JavaSc
 Las pruebas frontend usan un DOM simulado y respuestas HTTP falsas: no requieren
 un servidor Flask ni modifican `todos.db`.
 
+## Resultados registrados
+
+Esta es la tabla de referencia de los recuentos de pruebas (RTF G4 L-03 y G5 20). Si otro documento da una cifra distinta, manda esta. Las cifras de los informes RTF se refieren a la versión que revisó cada grupo y se conservan allí como históricas.
+
+| Fecha | Commit | Comando | Casos | Aprobados | Fallidos |
+|---|---|---|---:|---:|---:|
+| 23/11/2026 | — | `npm.cmd run test:all` (Jest) | 156 | 156 | 0 |
+| 23/11/2026 | — | `npm.cmd run test:all` (Python) | 178 | 178 | 0 |
+| 05/12/2026 | — | `python tests/run_tests.py` (dos veces y con Coverage) | 216 | 216 | 0 |
+| 08/12/2026 | `26baf82` | `python tests/run_tests.py` | 216 | 216 | 0 |
+| 08/12/2026 | `26baf82` | `npm.cmd run test:frontend` (10 suites) | 166 | 166 | 0 |
+| 08/12/2026 | `de23032` | `python tests/run_tests.py` | 217 | 217 | 0 |
+| 08/12/2026 | `de23032` | `npm.cmd run test:frontend` (10 suites) | 166 | 166 | 0 |
+
+La prueba 217 es `test_recordatorios_indican_la_asignatura_si_existe`, añadida en `eb3ecc7` (HU19 CA02).
+
 ## Ejecutar las pruebas del backend
 
 Desde la raíz del repositorio:
@@ -66,9 +82,10 @@ npm.cmd run test:frontend
 ```
 
 El primer comando instala las dependencias de desarrollo declaradas en `package.json`
-(Jest y jsdom). El segundo ejecuta ocho archivos: `app.test.js`, `theme.test.js`,
+(Jest y jsdom). El segundo ejecuta diez archivos: `app.test.js`, `theme.test.js`,
 `plan.test.js`, `objetivos.test.js`, `examenes-form.test.js`,
-`editar-asignaturas.test.js`, `avatar-flags.test.js` y `daily-chess.test.js`.
+`editar-asignaturas.test.js`, `avatar-flags.test.js`, `daily-chess.test.js`,
+`mini-games.test.js` y `preferencias-estudio.test.js`.
 Comprueban lógica JavaScript con un DOM y respuestas simuladas: no inician Flask ni
 contactan con proveedores externos. La opción de Node `--experimental-vm-modules` activa el soporte ESM que
 Jest necesita para los imports del proyecto; por eso puede aparecer una advertencia de
@@ -125,7 +142,7 @@ Las pruebas de asignaturas verifican la identidad y separación de esas entidade
 
 ## Alcance
 
-**Estado:** las pruebas de Python ejercitan el backend con su cliente de pruebas; Jest ejercita ocho suites frontend con un DOM simulado. No son pruebas visuales en un navegador real ni validan en vivo las APIs externas de ajedrez y escudos.
+**Estado:** las pruebas de Python ejercitan el backend con su cliente de pruebas; Jest ejercita diez suites frontend con un DOM simulado. No son pruebas visuales en un navegador real ni validan en vivo las APIs externas de ajedrez y escudos.
 
 ## Metodología
 

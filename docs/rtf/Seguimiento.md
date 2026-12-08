@@ -4,7 +4,7 @@ Una fila por hallazgo: 19 del Grupo 4 y 31 del Grupo 5. Se conserva la numeraci�
 
 **Estados:** pendiente de decisión · por corregir · corregido pendiente de verificar · verificado · justificado con evidencia · aplazado con motivo. «Aceptada» en el acta no significa corregida: la tarea sigue abierta hasta que haya evidencia.
 
-**Última revisión del registro:** 08/12/2026 sobre `main` en `eb3ecc7`. Ese día pasaron 217 pruebas de Python y 166 de Jest (10 suites). Cuando el responsable de una fila no consta en las actas, figura «por asignar».
+**Última revisión del registro:** 08/12/2026 sobre `main` en `de23032`. Ese día pasaron 217 pruebas de Python y 166 de Jest (10 suites). Cuando el responsable de una fila no consta en las actas, figura «por asignar».
 
 ## Resumen
 
@@ -12,8 +12,8 @@ Una fila por hallazgo: 19 del Grupo 4 y 31 del Grupo 5. Se conserva la numeraci�
 |---|---:|---:|
 | Verificado | 7 | 18 |
 | Justificado con evidencia | 1 | 1 |
-| Corregido pendiente de verificar | 4 | 6 |
-| Por corregir | 3 | 4 |
+| Corregido pendiente de verificar | 5 | 8 |
+| Por corregir | 2 | 2 |
 | Pendiente de decisión | 4 | 2 |
 | **Total** | **19** | **31** |
 
@@ -33,7 +33,7 @@ Una fila por hallazgo: 19 del Grupo 4 y 31 del Grupo 5. Se conserva la numeraci�
 | G4-M-07 | Moderado | Requisitos no funcionales sin criterio medible. | Sin actuación acordada | Sin cambios. El equipo debe decidir si fija métrica y umbral o lo deja fuera de la entrega con motivo. | Equipo | — | Pendiente de decisión |
 | G4-L-01 | Leve | Jest no ejecutaba los minijuegos. | Se atenderá | `npm run test:frontend` descubre los 10 archivos `*.test.js`, incluido `mini-games.test.js`. Mismo cambio que G5-19. | — | Andrés · 08/12 | Verificado |
 | G4-L-02 | Leve | Se alternan nombres del producto. | Se atenderá | La interfaz se llama «StudyPlan» (`templates/index.html`, `login.html`) y los documentos «Planificador de Estudios». Falta decidir el nombre oficial. | Equipo | — | Pendiente de decisión |
-| G4-L-03 | Leve | Las cifras de pruebas difieren entre documentos. | Se atenderá | [tests/README.md](../../tests/README.md) es la tabla de referencia. Falta registrar allí la ejecución de la versión candidata final con fecha y SHA. Mismo trabajo que G5-20. | Por asignar | — | Por corregir |
+| G4-L-03 | Leve | Las cifras de pruebas difieren entre documentos. | Se atenderá | [tests/README.md](../../tests/README.md#resultados-registrados) tiene ahora una tabla única con fecha, commit, comando, casos, aprobados y fallidos. Última fila: `de23032`, 08/12, 217 Python y 166 Jest. La memoria (apartado 4) enlaza a ella. Habrá que añadir la fila de la versión que se etiquete. Mismo trabajo que G5-20. | Andrés | — | Corregido pendiente de verificar |
 | G4-L-04 | Leve | Clave de sesión en el código y depuración activada. | Se atenderá | La clave se lee de `FLASK_SECRET_KEY` y la depuración solo se activa con `FLASK_DEBUG=1` (`74b808c`). Mismo cambio que G5-07 y G5-09. | Andrés | Andrés · 08/12 | Verificado |
 | G4-L-05 | Leve | La portada de la wiki no lleva a la documentación. | Se atenderá | Home enlaza sprints, HU, riesgos, pruebas y RTF. Corregidos el enlace al catálogo de HU (movido a `docs/entrega-final/`) y el de la reflexión sobre la estimación. Relacionado con G5-31. | Andrés | — | Corregido pendiente de verificar |
 | G4-L-06 | Leve | Asignaturas duplicadas y nombres largos. | Se atenderá | 409 si el nombre ya existe en la cuenta y máximo de 100 caracteres al crear y renombrar. Pruebas `test_longitud_del_nombre_al_crear_y_renombrar_asignaturas` y `test_renombrar_no_duplica_ni_modifica_otros_campos_si_hay_conflicto`. Mismo cambio que G5-16. | — | Andrés · 08/12 | Verificado |
@@ -64,8 +64,8 @@ Una fila por hallazgo: 19 del Grupo 4 y 31 del Grupo 5. Se conserva la numeraci�
 | G5-17 | Leve | El plan figura como «Próximamente» en Inicio. | Aceptada con matiz | La tarjeta muestra «Disponible» y abre el planificador (`c27d650`). | Andrés | Andrés · 08/12 | Verificado |
 | G5-18 | Leve | HU19 no avisa de sesiones; falta la asignatura en el aviso. | Justificada (alcance) | El alcance vigente de HU19 son actividades, no sesiones. Para CA02, cada aviso muestra ahora su asignatura si la tiene (`eb3ecc7`, prueba `test_recordatorios_indican_la_asignatura_si_existe`). | Andrés | Andrés · 08/12 | Verificado |
 | G5-19 | Leve | El script de Jest omite pruebas. | Aceptada | Ver G4-L-01. | — | Andrés · 08/12 | Verificado |
-| G5-20 | Leve | Recuentos de pruebas desactualizados. | Aceptada | Ver G4-L-03: actualizar tests/README.md con la versión candidata. | Por asignar | — | Por corregir |
-| G5-21 | Leve | Cuesta vincular pruebas con historias. | Aceptada con matiz | El [apartado 4 de la memoria](../entrega-final/04-Codigo-y-pruebas.md) relaciona partes del producto con sus pruebas. Falta la tabla HU / criterio → prueba → resultado que pide la guía. | Por asignar | — | Por corregir |
+| G5-20 | Leve | Recuentos de pruebas desactualizados. | Aceptada | Ver G4-L-03. También se corrige la lista de suites de Jest (eran ocho; ahora diez). | Andrés | — | Corregido pendiente de verificar |
+| G5-21 | Leve | Cuesta vincular pruebas con historias. | Aceptada con matiz | El [apartado 4 de la memoria](../entrega-final/04-Codigo-y-pruebas.md#trazabilidad-entre-historias-y-pruebas) tiene ahora una tabla HU → qué se comprueba → pruebas → resultado para las 21 historias entregadas. HU02 queda fuera hasta decidir su estado. | Andrés | — | Corregido pendiente de verificar |
 | G5-22 | Leve | Tablas SQLite sin documentar. | Aceptada | Añadida `preferencias_estudio` al [manual de la base de datos](../tecnica/03-Base-de-datos.md): están las nueve tablas (`c27d650`). | Andrés | Andrés · 08/12 | Verificado |
 | G5-23 | Leve | Ninguna issue cerrada. | Aceptada | El 08/12 hay 30 issues cerradas, cada una con su motivo. | — | Andrés · 08/12 | Verificado |
 | G5-24 | Leve | El README omite HU03 y HU06. | Aceptada | README cita HU03 (absorbida en HU04) y HU06 (`c27d650`). | Andrés | Andrés · 08/12 | Verificado |
