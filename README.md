@@ -48,7 +48,7 @@ Flujo de trabajo:
 
 ## Product Backlog
 
-El Product Backlog está compuesto por las Historias de Usuario documentadas en el [catálogo de historias](docs/Historias-de-usuario.md) y vinculadas a las Issues de GitHub.
+El Product Backlog está compuesto por las Historias de Usuario documentadas en el [catálogo de historias](docs/entrega-final/Historias-de-usuario.md) y vinculadas a las Issues de GitHub.
 
 ## Equipo
 

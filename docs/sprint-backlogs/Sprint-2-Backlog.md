@@ -8,7 +8,7 @@
 > Las tablas separan el alcance seleccionado, su desglose y la comprobación prevista. Las evidencias de cierre se refieren a los artefactos disponibles, no a una certificación de que cada tarea se ejecutó exactamente en el día indicado.
 
 ## Correspondencia con la Wiki
-**Fuente principal:** [Sprint 2 en la Wiki](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/wiki/Sprint-2%3A). **Referencia de cierre reconstruida:** [`a61cbc3`](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/tree/a61cbc3), correspondiente al estado de `main` al 20/10/2026 según la wiki.
+**Fuente principal:** [Sprint 2 en la Wiki](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/wiki/Sprint-2). **Referencia de cierre reconstruida:** [`a61cbc3`](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/tree/a61cbc3), correspondiente al estado de `main` al 20/10/2026 según la wiki.
 
 El equipo seleccionó cinco historias y estimó una capacidad de **6 días de trabajo repartidos entre 5 integrantes**. La wiki no detalla asignaciones individuales.
 

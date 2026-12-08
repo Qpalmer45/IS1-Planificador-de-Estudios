@@ -3,9 +3,9 @@
 Primera versión. Tabla de correspondencia entre identificador de HU, número de issue, estado y dependencias. Es el Paso 1 de la auditoría de historias de usuario del 23 de noviembre de 2026.
 
 - **Estado en GitHub:** leído de las issues el 25 de noviembre de 2026. Ese día se crearon las issues de HU45–HU47 (#56–#58) y se alinearon con docs los títulos de #14, #20, #54 y #55.
-- **Estado en docs:** el que declara `docs/Historias-de-usuario.md` en su ficha.
-- **Valor y estimación:** copiados de `docs/Historias-de-usuario.md`; no se han modificado.
-- **Prioridad:** la que declara cada ficha de `docs/Historias-de-usuario.md` en «Valor y prioridad», resumida a un nivel (Máxima, Alta, Media-alta, Media, Media-baja, Baja). «Sin definir» = la ficha no indica prioridad de ejecución. No se ha podido contrastar con GitHub Projects: ni el repositorio ni sus miembros consultados tienen un tablero accesible.
+- **Estado en docs:** el que declara `docs/entrega-final/Historias-de-usuario.md` en su ficha.
+- **Valor y estimación:** copiados de `docs/entrega-final/Historias-de-usuario.md`; no se han modificado.
+- **Prioridad:** la que declara cada ficha de `docs/entrega-final/Historias-de-usuario.md` en «Valor y prioridad», resumida a un nivel (Máxima, Alta, Media-alta, Media, Media-baja, Baja). «Sin definir» = la ficha no indica prioridad de ejecución. No se ha podido contrastar con GitHub Projects: ni el repositorio ni sus miembros consultados tienen un tablero accesible.
 - **Sprint:** el Sprint Backlog de las páginas Sprint 1–5 de la Wiki (leídas el 25 de noviembre de 2026). «Sin asignar» = no aparece en ningún Sprint Backlog. La página Sprint 5 aún no tiene historias comprometidas.
 - **Dependencias:** propuesta funcional de la auditoría (no son relaciones `blocked_by` de GitHub). `SP` = sesiones planificadas persistentes; `TR` = registro de tiempo real; `AF` = amistades y consentimiento. Son tareas propuestas, no HU creadas.
 - El identificador HU y el número de issue son distintos (p. ej. HU21 es #22, HU27 es #29, HU28 es #36).

@@ -12,8 +12,8 @@ Una fila por hallazgo: 19 del Grupo 4 y 31 del Grupo 5. Se conserva la numeraci�
 |---|---:|---:|
 | Verificado | 7 | 18 |
 | Justificado con evidencia | 1 | 1 |
-| Corregido pendiente de verificar | 3 | 5 |
-| Por corregir | 4 | 5 |
+| Corregido pendiente de verificar | 4 | 6 |
+| Por corregir | 3 | 4 |
 | Pendiente de decisión | 4 | 2 |
 | **Total** | **19** | **31** |
 
@@ -35,7 +35,7 @@ Una fila por hallazgo: 19 del Grupo 4 y 31 del Grupo 5. Se conserva la numeraci�
 | G4-L-02 | Leve | Se alternan nombres del producto. | Se atenderá | La interfaz se llama «StudyPlan» (`templates/index.html`, `login.html`) y los documentos «Planificador de Estudios». Falta decidir el nombre oficial. | Equipo | — | Pendiente de decisión |
 | G4-L-03 | Leve | Las cifras de pruebas difieren entre documentos. | Se atenderá | [tests/README.md](../../tests/README.md) es la tabla de referencia. Falta registrar allí la ejecución de la versión candidata final con fecha y SHA. Mismo trabajo que G5-20. | Por asignar | — | Por corregir |
 | G4-L-04 | Leve | Clave de sesión en el código y depuración activada. | Se atenderá | La clave se lee de `FLASK_SECRET_KEY` y la depuración solo se activa con `FLASK_DEBUG=1` (`74b808c`). Mismo cambio que G5-07 y G5-09. | Andrés | Andrés · 08/12 | Verificado |
-| G4-L-05 | Leve | La portada de la wiki no lleva a la documentación. | Se atenderá | Home enlaza sprints, HU, riesgos, pruebas y RTF. Falta arreglar el enlace al catálogo de HU, que se movió a `docs/entrega-final/`. Relacionado con G5-31. | Por asignar | — | Por corregir |
+| G4-L-05 | Leve | La portada de la wiki no lleva a la documentación. | Se atenderá | Home enlaza sprints, HU, riesgos, pruebas y RTF. Corregidos el enlace al catálogo de HU (movido a `docs/entrega-final/`) y el de la reflexión sobre la estimación. Relacionado con G5-31. | Andrés | — | Corregido pendiente de verificar |
 | G4-L-06 | Leve | Asignaturas duplicadas y nombres largos. | Se atenderá | 409 si el nombre ya existe en la cuenta y máximo de 100 caracteres al crear y renombrar. Pruebas `test_longitud_del_nombre_al_crear_y_renombrar_asignaturas` y `test_renombrar_no_duplica_ni_modifica_otros_campos_si_hay_conflicto`. Mismo cambio que G5-16. | — | Andrés · 08/12 | Verificado |
 | G4-L-07 | Leve | Se recortaban los espacios de la contraseña. | Se atenderá | `backend/auth.py` usa la contraseña literal. Prueba `test_registro_y_login_respetan_los_espacios_de_la_contrasena`. Mismo cambio que G5-26. | — | Andrés · 08/12 | Verificado |
 | G4-L-08 | Leve | #34 y #35 seguían abiertas. | Ya corregido | Cerradas el 08/12 con el commit y la prueba de cada una en el comentario. | Andrés | Andrés · 08/12 | Verificado |
@@ -75,4 +75,4 @@ Una fila por hallazgo: 19 del Grupo 4 y 31 del Grupo 5. Se conserva la numeraci�
 | G5-28 | Leve | Migraciones al arrancar. | Aceptada con matiz | `test_initialize_database_migra_columnas_ausentes` y `test_hu04_migracion_conserva_actividades_y_admite_examenes` parten de un esquema antiguo y comprueban que se conservan los datos. | — | Andrés · 08/12 | Verificado |
 | G5-29 | Leve | Seguimiento de riesgos incompleto. | Aceptada con matiz | Ver G4-M-04. | Andrés | — | Corregido pendiente de verificar |
 | G5-30 | Leve | Cifras de riesgos incoherentes. | Aceptada | Ver G4-M-04. | Andrés | — | Corregido pendiente de verificar |
-| G5-31 | Leve | Portada y título del Sprint 2. | Aceptada con matiz | La página de la wiki sigue llamándose «Sprint-2:». Ver G4-L-05. | Por asignar | — | Por corregir |
+| G5-31 | Leve | Portada y título del Sprint 2. | Aceptada con matiz | La página de la wiki pasa a llamarse «Sprint-2» y se actualizan los enlaces que apuntaban a «Sprint-2:» en la wiki y el repositorio. Ver G4-L-05. | Andrés | — | Corregido pendiente de verificar |
