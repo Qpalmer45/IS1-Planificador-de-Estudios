@@ -15,7 +15,7 @@ La documentación distingue entre **funcionalidades implementadas**, **implement
 HU02 y HU05 ya cuentan con gestión de períodos libres y horarios de clase. El plan semanal se genera como vista previa y no persiste sesiones en SQLite; ese límite se refleja en los requisitos, el modelo de datos, la API y el manual.
 
 Otros documentos útiles:
-- [Historias de usuario](../Historias-de-usuario.md)
+- [Historias de usuario](../entrega-final/Historias-de-usuario.md)
 - [Análisis INVEST](../Analisis-INVEST-Historias-de-Usuario.md)
 - [Pruebas](../../tests/README.md)
 - [README principal](../../README.md)

@@ -2,7 +2,7 @@
 
 **Proyecto:** Planificador de Estudios · Grupo 6 · Ingeniería del Software I (UCM)  
 **Periodo:** 17/11/2026–01/12/2026 · **Duración:** 2 semanas · **Estado:** Terminado  
-**Fuente:** [Sprint 5 en la Wiki](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/wiki/Sprint-5) · [Historias de usuario](../Historias-de-usuario.md) · [Issues](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/issues)  
+**Fuente:** [Sprint 5 en la Wiki](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/wiki/Sprint-5) · [Historias de usuario](../entrega-final/Historias-de-usuario.md) · [Issues](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/issues)  
 **Seguimiento:** GitHub Projects (To Do → In Progress → In Review → Completed). Las estimaciones se expresan en días orientativos según las fichas, sin inventar horas reales ni asignaciones nominales.
 
 ## Sprint Goal

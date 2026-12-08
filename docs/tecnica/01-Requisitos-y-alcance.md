@@ -32,7 +32,7 @@ Recorrido disponible: crear una cuenta → añadir asignaturas, temas, clases, t
 | RF14 | Importar horarios por imagen y recibir recordatorios | HU17, HU19 | Parcial: hay recordatorios configurables; no hay importación por imagen |
 | RF15 | Buscar y filtrar To-Dos rápidos | HU28, HU29 | Hay búsqueda y filtros en la interfaz; consultar las HU para su aceptación completa |
 
-En las historias originales están las descripciones, el valor, las estimaciones y los criterios de aceptación: [Historias de usuario](../Historias-de-usuario.md). Para el refinamiento INVEST tenemos [este análisis](../Analisis-INVEST-Historias-de-Usuario.md).
+En las historias originales están las descripciones, el valor, las estimaciones y los criterios de aceptación: [Historias de usuario](../entrega-final/Historias-de-usuario.md). Para el refinamiento INVEST tenemos [este análisis](../Analisis-INVEST-Historias-de-Usuario.md).
 
 ## 4. Requisitos no funcionales que debemos cuidar
 

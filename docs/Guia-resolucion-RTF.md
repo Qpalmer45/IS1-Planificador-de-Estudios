@@ -79,7 +79,7 @@ Si hay trabajo local pendiente, consérvalo antes de actualizar. Con el árbol l
 
 ### G-02 · Una historia, un estado verificable
 
-1. Empieza por HU02, HU16, HU11 y HU45–HU47. Abre en paralelo [índice](Indice-backlog.md), [fichas de HU](Historias-de-usuario.md), [INVEST](Analisis-INVEST-Historias-de-Usuario.md), wiki e issue. Registra para cada HU dónde discrepan.
+1. Empieza por HU02, HU16, HU11 y HU45–HU47. Abre en paralelo [índice](Indice-backlog.md), [fichas de HU](entrega-final/Historias-de-usuario.md), [INVEST](Analisis-INVEST-Historias-de-Usuario.md), wiki e issue. Registra para cada HU dónde discrepan.
 2. Acordad una regla: la ficha en `docs/` recoge alcance y criterios, la issue recoge estado y evidencia, y la wiki enlaza. Si el índice conserva estados, asigna quién los actualiza al cerrar o reabrir una historia.
 3. Decide el estado con el PO comprobando criterios y entrega. En HU02, que la issue esté cerrada no resuelve por sí solo la contradicción con «Preparada». Si faltan criterios, registra cuáles. Si están cubiertos, enlaza demostración o pruebas.
 4. Extiende la comprobación al resto del índice y sustituye las copias desactualizadas por enlaces. **Cierre:** desde una HU elegida por otro compañero se llega a su estado, criterios y evidencia sin encontrar dos decisiones incompatibles.

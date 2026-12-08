@@ -2,7 +2,7 @@
 **Proyecto:** Planificador de Estudios · IS1, UCM · **Equipo:** Grupo 6  
 **Repositorio:** [main](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios) · **Tablero:** To Do → In Progress → In Review → Completed  
 **Estimación:** días de esfuerzo orientativos (no puntos de historia). **Responsabilidad:** equipo de desarrollo; la asignación individual se registra en la issue correspondiente.  
-**Fuentes de control:** [Historias de usuario](../Historias-de-usuario.md), [índice de backlog](../Indice-backlog.md), [README](../../README.md) y [GitHub Issues](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/issues).  
+**Fuentes de control:** [Historias de usuario](../entrega-final/Historias-de-usuario.md), [índice de backlog](../Indice-backlog.md), [README](../../README.md) y [GitHub Issues](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/issues).  
 
 > Las tablas separan el alcance seleccionado, su desglose y la comprobación prevista. Las evidencias de cierre se refieren a los artefactos disponibles, no a una certificación de que cada tarea se ejecutó exactamente en el día indicado.
 
