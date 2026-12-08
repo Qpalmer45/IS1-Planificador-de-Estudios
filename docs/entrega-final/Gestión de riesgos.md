@@ -49,7 +49,7 @@ Se ha estimado la probabilidad de que el riesgo se haga real y la gravedad de su
 ---
 
 ## 4. Priorización del Riesgo
-Aplicando el **Principio de Pareto (Regla 80-20)**, deducimos que el 80% del peligro real para el proyecto se concentra en los riesgos de mayor nivel de exposición. Trazamos una línea de corte por debajo del nivel **H (Alto)**, descartando los riesgos Medios, Bajos y Tolerables para la gestión activa y profunda (aunque se monitorizarán).
+El equipo dedica un plan de acción detallado a los riesgos de nivel intolerable (IN) o alto (H). Los riesgos medios, bajos y tolerables se mantienen bajo seguimiento. Con este corte, la matriz, la lista priorizada y el plan de acción coinciden en cinco riesgos: R5, R1, R2, R4 y R9.
 
 **Lista priorizada de riesgos a gestionar (5 riesgos: uno IN y cuatro H):**
 1. **[R5]** Complejidad del algoritmo de priorización (Nivel IN).

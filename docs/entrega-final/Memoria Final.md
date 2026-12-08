@@ -16,14 +16,16 @@
 
 #### Organización del trabajo por sprint
 
-| Sprint | Fechas | Qué se trabajó |
-|---|---|---|
-| [Sprint 1](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/wiki/Sprint-1) | 18 sep. – 2 oct. | Definición del producto, primeras historias de usuario y organización del trabajo en GitHub. |
-| [Sprint 2](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/wiki/Sprint-2) | 2 – 20 oct. | Elección de Flask y SQLite. La revisión recoge el registro, el inicio de sesión y la lista rápida de tareas. La gestión de asignaturas continuó en el siguiente sprint. |
-| [Sprint 3](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/wiki/Sprint-3) | 20 oct. – 3 nov. | Desarrollo de la gestión de asignaturas y sus apartados individuales. Incorporación de pruebas para comprobar funcionalidades de este sprint y de los anteriores. |
-| [Sprint 4](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/wiki/Sprint-4) | 3 – 17 nov. | Gestión de tareas, entregas, horarios y recordatorios. Incorporación de la dificultad y la prioridad de las asignaturas como datos para la planificación. |
-| [Sprint 5](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/wiki/Sprint-5) | 17 nov. – 1 dic. | Generación del plan semanal, reparto de horas y revisión de las historias de usuario a partir de las RTF. |
-| [Sprint Final · guía de trabajo](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/blob/main/docs/Guia_Sprint_Final_IS1.pdf) | Hasta el 15 dic. | Objetivos previstos: verificar las correcciones de las RTF, publicar la aplicación web y preparar la memoria de entrega. |
+| Sprint | Fechas | Duración natural | Qué se trabajó |
+|---|---|---:|---|
+| [Sprint 1](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/wiki/Sprint-1) | 18 sep. – 2 oct. | 14 días | Definición del producto, primeras historias de usuario y organización del trabajo en GitHub. |
+| [Sprint 2](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/wiki/Sprint-2) | 2 – 20 oct. | 18 días | Elección de Flask y SQLite. La revisión recoge el registro, el inicio de sesión y la lista rápida de tareas. La gestión de asignaturas continuó en el siguiente sprint. |
+| [Sprint 3](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/wiki/Sprint-3) | 20 oct. – 3 nov. | 14 días | Desarrollo de la gestión de asignaturas y sus apartados individuales. Incorporación de pruebas para comprobar funcionalidades de este sprint y de los anteriores. |
+| [Sprint 4](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/wiki/Sprint-4) | 3 – 17 nov. | 14 días | Gestión de tareas, entregas, horarios y recordatorios. Incorporación de la dificultad y la prioridad de las asignaturas como datos para la planificación. |
+| [Sprint 5](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/wiki/Sprint-5) | 17 nov. – 1 dic. | 14 días | Generación del plan semanal, reparto de horas y revisión de las historias de usuario a partir de las RTF. |
+| [Sprint Final · guía de trabajo](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/blob/main/docs/Guia_Sprint_Final_IS1.pdf) | Hasta el 15 dic. | — | Objetivos previstos: verificar las correcciones de las RTF, publicar la aplicación web y preparar la memoria de entrega. |
+
+Las duraciones se calcularon a partir de las fechas registradas. El Sprint 2 duró 18 días y los otros cuatro duraron 14. Las actas consultadas recogen las fechas y el resultado del Sprint 2, pero no consta el motivo de esa diferencia. El [resumen de avance por sprint](Reflexion-final-estimaciones-Sprints-1-a-5.md) reúne la selección y el resultado documentados, incluidos los arrastres.
 
 [Wiki](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/wiki/Home)
 
@@ -1790,7 +1792,7 @@ Se ha estimado la probabilidad de que el riesgo se haga real y la gravedad de su
 ---
 
 #### 4. Priorización del Riesgo
-Aplicando el **Principio de Pareto (Regla 80-20)**, deducimos que el 80% del peligro real para el proyecto se concentra en los riesgos de mayor nivel de exposición. Trazamos una línea de corte por debajo del nivel **H (Alto)**, descartando los riesgos Medios, Bajos y Tolerables para la gestión activa y profunda (aunque se monitorizarán).
+El equipo dedica un plan de acción detallado a los riesgos de nivel intolerable (IN) o alto (H). Los riesgos medios, bajos y tolerables se mantienen bajo seguimiento. Con este corte, la matriz, la lista priorizada y el plan de acción coinciden en cinco riesgos: R5, R1, R2, R4 y R9.
 
 **Lista priorizada de riesgos a gestionar (5 riesgos: uno IN y cuatro H):**
 1. **[R5]** Complejidad del algoritmo de priorización (Nivel IN).
