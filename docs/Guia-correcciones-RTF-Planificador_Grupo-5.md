@@ -2,14 +2,15 @@
 
 Esta guía parte del acta de 31 observaciones sobre la revisión del 22/11/2026. Los números que aparecen abajo corresponden a esa acta. La guía de los 19 hallazgos del repositorio sirve de apoyo en los puntos que coinciden. La última base comprobada fue [main en a281705](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/tree/a281705), con 209 pruebas de Python y 166 de Jest en 10 suites.
 
-## 1. Preparar la rama y comprobar la base
+## 1. Actualizar main y comprobar la base
 
-Desde un árbol de trabajo limpio, actualizar las referencias, crear una rama desde el último `main` y anotar el hash de partida.
+Desde un árbol de trabajo limpio, actualizar las referencias, actualizar la rama `main` y anotar el hash de partida.
 
 ```bash
 git status --short --branch
 git fetch origin
-git switch -c fix/rtf-planificador origin/main
+git switch main
+git pull --ff-only origin main
 git rev-parse HEAD
 ```
 
@@ -34,7 +35,7 @@ En el acta, registrar como verificados los puntos **1–3, 11–12, 16 y 23** si
 
 **Regla propuesta para ratificar.** Conservar tareas y entregas como «Sin asignatura». Si la materia tiene exámenes, pedir que se reasignen o eliminen expresamente antes de borrar la materia.
 
-1. Precisar la regla en **HU01/CA03** de `docs/Historias-de-usuario.md` y vincularla con **HU04/CA01–CA02**. HU04 permite tareas y entregas sin materia y exige una materia propia para los exámenes.
+1. Precisar la regla en **HU01/CA03** de `docs/entrega-final/Historias-de-usuario.md` y vincularla con **HU04/CA01–CA02**. HU04 permite tareas y entregas sin materia y exige una materia propia para los exámenes.
 2. En `app.py`, aplicar la comprobación de propiedad, la política de exámenes, la desvinculación y el borrado en una sola transacción. Mostrar en la interfaz de asignaturas el mensaje que permite resolver un borrado bloqueado.
 3. Buscar referencias huérfanas existentes en una copia de la base. Desvincular tareas y entregas y preservar los datos de los exámenes hasta que su dueño pueda reasignarlos. Documentar el procedimiento en los manuales de API y SQLite.
 4. Probar en `tests/test_app.py` el borrado bloqueado sin cambios parciales, el borrado tras reasignar el examen, la conservación de tareas y entregas y el aislamiento entre cuentas. Ejecutar la migración dos veces sobre una base anterior con datos y comprobar que el segundo intento conserva el mismo resultado.
@@ -70,7 +71,7 @@ En el acta, registrar como verificados los puntos **1–3, 11–12, 16 y 23** si
 | `docs/tecnica/04-API.md` | Comparar las rutas de `app.py` con el manual y añadir preferencias de estudio, Sudoku y configuración de juegos. Indicar métodos, datos y respuestas según el código. |
 | `docs/tecnica/03-Base-de-datos.md` | Añadir `preferencias_estudio` y contrastar el esquema documentado con una base nueva. |
 | `tests/README.md` y `docs/guia-revision-rtf.md` | Registrar fecha, versión, comando y resultados de Python y Jest. Mantener una referencia común para las cifras. |
-| `docs/Historias-de-usuario.md` | Enlazar cada criterio revisado con su caso de prueba. Identificar criterios con evidencia pendiente, especialmente si la ficha ya indica que la historia está terminada. |
+| `docs/entrega-final/Historias-de-usuario.md` | Enlazar cada criterio revisado con su caso de prueba. Identificar criterios con evidencia pendiente, especialmente si la ficha ya indica que la historia está terminada. |
 
 Confirmar en el acta la relación HU03–HU04. Añadir la evidencia de nombres duplicados, minijuegos e issues cerradas sin repetir las correcciones ya integradas. Usar dos commits de documentación si ayuda a revisar por separado los manuales y la trazabilidad de pruebas.
 
@@ -82,14 +83,14 @@ Confirmar en el acta la relación HU03–HU04. Añadir la evidencia de nombres d
 - **Riesgos y navegación.** Hacer coincidir la lista priorizada de riesgos con el plan que acuerde el equipo. Anotar cambios por sprint, decisiones y responsables con evidencia. Actualizar la portada y corregir el título de Sprint 2 y sus enlaces.
 - **Organización del backend.** Dejar por escrito qué responsabilidades de `app.py` tendría sentido extraer y qué pruebas protegen esas rutas. El punto 25 del acta pide esta valoración.
 
-La wiki tiene su propio historial Git. Enlazar sus cambios desde el PR del código y conservar en el acta la evidencia de cada punto.
+La wiki tiene su propio historial Git. Enlazar sus cambios desde el registro de seguimiento y conservar en el acta la evidencia de cada punto.
 
-## 9. Verificar y abrir el pull request
+## 9. Verificar e integrar las correcciones
 
 1. Ejecutar de nuevo las suites completas. Probar la migración con datos anteriores y recorrer en Chromium los cambios de Inicio, borrado y acceso que se hayan incluido.
 2. Revisar el diff y el historial contra `origin/main`. Confirmar que el contrato documentado coincide con las respuestas de la API y con la interfaz.
-3. Abrir un PR a `main` con el título **«Corregir hallazgos de la RTF del Planificador de Estudios»**. Indicar qué puntos cubre, la regla acordada para cada caso relevante, sus pruebas y los asuntos pendientes de decisión o evidencia.
-4. Pedir la revisión de otro integrante. Tras la integración, añadir al acta el enlace al PR, el commit integrado y la evidencia de cierre. Registrar el dictamen cuando las personas asistentes lo ratifiquen.
+3. Registrar los cambios en `main` mediante commits descriptivos. Indicar qué puntos cubren, la regla acordada, las pruebas y los asuntos pendientes.
+4. Pedir la revisión de otro integrante y registrar su resultado. Tras la integración, añadir al acta el commit integrado y la evidencia de cierre. Registrar el dictamen cuando las personas asistentes lo ratifiquen.
 
 | Punto del acta | Acuerdo o cambio | Commit o enlace | Prueba y resultado | Estado |
 |---|---|---|---|---|
