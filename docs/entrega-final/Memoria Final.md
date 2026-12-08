@@ -13,12 +13,12 @@ Somos cinco integrantes del Grupo 6. Los roles se mantuvieron durante todo el pr
 | Integrante | Rol | Cuenta en GitHub |
 |---|---|---|
 | Joaquín Palmer Pifarré | Product Owner y desarrollo | `Qpalmer45` |
-| Yong Sheng Zhou Zhou | Scrum Master y desarrollo | `Yong Sheng Zhou` |
+| Yong Sheng Zhou Zhou | Scrum Master y desarrollo | `YongShengZhouZhou` |
 | Antonio Bucciarelli Imbrondone | Desarrollo | `abucci01` |
-| Pablo Hernández Roldán | Desarrollo | `Helios` |
+| Pablo Hernández Roldán | Desarrollo | `HeliosRH` |
 | Andrés Fernández Cordero | Desarrollo | `andrfe40` |
 
-El Product Owner ordenaba el Product Backlog y decidía qué historias entraban en cada sprint. El Scrum Master convocaba las reuniones y vigilaba que el trabajo avanzara. Todos los integrantes, incluidos ellos dos, programaban y documentaban.
+El Product Owner ordenaba las historias por prioridad. En el planning partíamos de ese orden y ajustábamos la selección al tiempo disponible. En el Sprint 3, por ejemplo, retomamos HU01 y HU23, que habían quedado pendientes. El Scrum Master convocaba las reuniones y vigilaba que el trabajo avanzara. Todos los integrantes, incluidos ellos dos, programaban y documentaban.
 
 #### Cómo organizamos el trabajo
 
@@ -31,7 +31,7 @@ Trabajamos en cinco sprints de unas dos semanas y un Sprint Final para preparar 
 | 3 | 20/10 – 03/11 | Asignaturas y primeras pruebas unitarias |
 | 4 | 03/11 – 17/11 | Tareas, horario de clases, recordatorios y temario |
 | 5 | 17/11 – 01/12 | Generación del plan semanal y RTF |
-| Final | 01/12 – 18/12 | Correcciones de las RTF y memoria |
+| Final | Diciembre | Correcciones de las RTF y memoria. Nuestro objetivo interno de cierre es el 15/12 y el plazo oficial de entrega termina el 18/12. |
 
 En cada sprint seguimos los eventos de Scrum:
 
@@ -45,7 +45,7 @@ Una historia se daba por terminada según la [Definition of Done](https://github
 
 | Herramienta | Para qué |
 |---|---|
-| GitHub Issues | Una issue por historia de usuario (55 issues en total) y por error encontrado |
+| GitHub Issues | Fichas de historias y registro de errores. En el catálogo enlazamos cada HU con su issue. |
 | GitHub Projects | Tablero Kanban: *Product Backlog → Sprint Backlog → To Do → In Progress → In Review → Completed* |
 | GitHub Wiki | Reviews, retrospectivas y plannings de cada sprint, riesgos y DoD |
 | Git y etiquetas | Una etiqueta por sprint (`sprint-1` a `sprint-5`) para poder recuperar cada entrega |
@@ -59,9 +59,9 @@ Una historia se daba por terminada según la [Definition of Done](https://github
 - **Sprint 3.** Redujimos el backlog para ajustarlo a los exámenes y añadimos pruebas unitarias. Nos propusimos hacer las historias nuevas con TDD.
 - **Sprint 4.** Repartimos el trabajo en dos bloques paralelos, asignaturas y horario, para no bloquearnos. HU07 no dio tiempo y pasó al Sprint 5.
 - **Sprint 5.** Terminamos el planificador y recibimos dos RTF. Revisamos el backlog con INVEST y juntamos las historias duplicadas.
-- **Sprint Final.** Corregimos lo que señalaron las RTF y llevamos el seguimiento en [Seguimiento de las RTF](../rtf/Seguimiento.md).
+- **Sprint Final.** Estamos corrigiendo los hallazgos de las RTF y llevamos el seguimiento en [Seguimiento de las RTF](../rtf/Seguimiento.md).
 
-Lo que más nos costó fue repartir el trabajo de forma equilibrada: buena parte de los commits salen de una sola cuenta. El apartado 6 detalla qué hizo cada integrante.
+Las actas permiten identificar quién intervino en una revisión. Para explicar el reparto de trabajo en el apartado 6 también usamos las issues y los cambios concretos en el repositorio, porque una misma cuenta puede publicar documentos preparados entre varios.
 
 ### 2.2. Historias de Usuario
 
@@ -75,7 +75,7 @@ Para garantizar la coherencia funcional y el cumplimiento de los criterios **INV
     
 * **Disponibilidad semanal neta:** Tiempo útil real disponible para estudiar en una semana concreta. Se obtiene restando a la disponibilidad bruta recurrente del usuario (`HU02`) tanto su horario fijo de clases (`HU05`) como sus compromisos puntuales bloqueados para esa semana (`HU06`).
 
-* **Formulario:** Un formulario (en el contexto de vuestra aplicación web) es simplemente cualquier pantalla, cuadro o conjunto de campos donde el usuario escribe o selecciona datos y pulsa un botón para guardarlos o enviarlos.
+* **Formulario:** En el planificador usamos formularios para recoger datos, por ejemplo al crear una asignatura o registrar una entrega.
   
 * **Hitos académicos vs. Objetivos de estudio:**
   * Las **asignaturas** (`HU01`) tienen un objetivo semanal de minutos deseados (`HU13`), dificultad y prioridad (`HU12`).
@@ -1168,7 +1168,7 @@ Además, la incorporación de las pruebas unitarias a mitad del Sprint, aunque l
  - Como fue dicho anteriormente, se debe mejorar nuestro manejo del código y las tecnologías utilizadas.
  - Se debe de seguir utilizando el TDD para la implementación de las futuras funcionalidades de la aplicación web.
 
- # Sprint 4 — Gestión académica por asignatura, tareas, recordatorios y planificación horaria
+#### Sprint 4 — Gestión académica por asignatura, tareas, recordatorios y planificación horaria
  **Puntos que salieron bien**
 - **Consolidación del núcleo académico y del horario:** Se completó con éxito todo el bloque funcional asociado a las asignaturas individuales (temario, tareas con entregas, recordatorios, dificultad y prioridad) junto con la creación del horario de clases, dotando a la aplicación de una base sólida para la organización semanal.
 - **Mayor madurez técnica y calidad del código:** A diferencia de sprints anteriores, el equipo integró migraciones seguras en SQLite, validaciones robustas en el backend y una batería de pruebas unitarias para respaldar cada nueva funcionalidad.
@@ -1216,14 +1216,14 @@ Seleccionar la pila tecnológica de la aplicación e implementar/diseñar la est
 #### Sprint 3 — Pruebas unitarias y nuevas funcionalidades
 ##### Objetivo del sprint (Sprint Goal)
 Codificar pruebas unitarias para el código ya hecho en anteriores Sprints y estar seguros de que se pasan estos tests, además de comentarlo para mejor entendimiento y trabajo con este. En caso de encontrar errores con estos tests, modificar el código para que se pasen. También arreglar y completar partes de la documentación según el feedback dado en clase y continuar con el desarrollo de la aplicación web implementando más historias de usuario (HU01 y HU23 sobre la gestión de asignaturas).
-##### Sprint Plannning
+##### Sprint Planning
  - Sprint Goal: las metas mencionadas en el anterior apartado.
  - Sprint backlog completo: HU01, HU23, test unitarios.
  - Plan de ejecución: se intentarán corregir los errores anteriores lo antes posible para poder trabajar correctamente en el desarrollo de nuevo código. Las nuevas historias de usuario a desarrollar se harán con el método de Test Driven Development, usando test unitarios que también se harán para el código ya hecho, repartiendo esta responsabilidad entre todos los integrantes del grupo.
  - Seguimiento: se seguirá usando el seguimiento de las tarjetas en el tablero de GitHub Projects para ver la progresión del trabajo y Daily Scrums cuando sea posible ya sea en persona (en clase) o brevemente por chat grupal. 
 
- # Sprint 4 — Gestión académica por asignatura, tareas, recordatorios y planificación horaria
- ## Objetivo del sprint (Sprint Goal)
+#### Sprint 4 — Gestión académica por asignatura, tareas, recordatorios y planificación horaria
+##### Objetivo del sprint (Sprint Goal)
 Continuar añadiendo funcionalidades a la aplicación, en concreto en relación con la creación de un horario semanal y un calendario, así como completar el apartado de gestión de asignaturas con la gestión individual de cada una de ellas dentro de su pestaña personal (tareas, entregas, temario, recordatorios, dificultad y prioridad).
 ##### Sprint Planning
 - **Sprint Goal:** Completar la gestión académica individual dentro de cada asignatura (tareas, entregas, temario, recordatorios, dificultad y prioridad) e incorporar la creación de horario de clases y calendario semanal.
