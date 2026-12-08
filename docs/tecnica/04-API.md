@@ -149,6 +149,8 @@ Ejemplo de período libre:
 | `GET /api/plan/datos` | Obtener asignaturas, To-Dos y actividades del usuario | 200, objeto JSON |
 | `GET /api/plan/semana` | Generar vista previa con parámetros por query string | 200, plan semanal |
 | `POST /api/plan/semana` | Generar vista previa con un objeto JSON | 200, plan semanal |
+| `GET /api/preferencias-estudio` | Consultar las preferencias de estudio (HU16) | 200; si no hay fila guardada, devuelve 60 minutos y `sin_preferencia` |
+| `PUT /api/preferencias-estudio` | Guardar `{ "duracion_sesion_preferida": 15..240, "franja_concentracion": "sin_preferencia" \| "manana" \| "tarde" \| "noche" }` | 200, preferencias guardadas; 400 si falta un campo o no es válido |
 
 El cuerpo de `POST /api/plan/semana` admite `inicio` (fecha ISO), `desde`, `hasta` (`HH:MM`), `duracion` (25–180 minutos), `descanso` (0–60 minutos) y `bloqueos` (lista de `{fecha, inicio, fin, motivo}`). La ruta devuelve siete días, sesiones, bloqueos, déficits y `vista_previa: true`; no persiste sesiones. Si un examen está asociado a una asignatura, aumenta su prioridad de estudio, pero no crea horas de examen independientes.
 
@@ -164,13 +166,16 @@ Las tareas y entregas tienen fecha límite y minutos estimados. Los exámenes re
 
 La preferencia predeterminada es 7 días. La autenticación se comprueba dentro de las rutas y una petición sin sesión devuelve 401.
 
-## 10. Escudos y ajedrez
+## 10. Escudos y juegos
 
 | Método y ruta | Acción | Respuesta habitual |
 |---|---|---|
 | `GET /api/perfil/escudos?liga=<código>` | Consultar equipos y escudos; códigos: `esp.1`, `esp.2`, `eng.1`, `ger.1`, `ita.1`, `fra.1` | 200; 400 para liga no válida; 503 si falla el proveedor y no hay caché |
 | `GET /api/ajedrez/diario` | Obtener cinco ejercicios del día, sin exponer las soluciones | 200; 503 si no se puede formar un lote |
 | `POST /api/ajedrez/comprobar` | Comprobar `{ "id": "...", "movimiento": "e2e4" }` en el servidor | 200 con `correcto`; 400 si la entrada es inválida; 404 si el ejercicio no está disponible |
+| `GET /api/juegos/sudoku/diario` | Obtener el Sudoku del día (`fecha` y `tablero` 9×9, con 0 en las casillas vacías), sin la solución | 200 |
+| `POST /api/juegos/sudoku/comprobar` | Comprobar `{ "tablero": [[...], ...] }` | 200 con `completo` y `restantes`; 400 si el tablero no es 9×9 o cambia las pistas |
+| `GET /api/juegos/configuracion` | Consultar la configuración de 2048 y Simon | 200 |
 
 El ajedrez consulta Chess Puzzle API y mantiene una caché diaria en memoria. Si el proveedor falla, excede el tiempo de espera o devuelve un lote incompleto, Flask utiliza cinco puzzles locales de reserva. En el funcionamiento normal, un fallo externo por sí solo no implica una respuesta 503. La prueba automatizada cubre este fallback; no verifica el proveedor externo en vivo.
 
@@ -182,7 +187,7 @@ El ajedrez consulta Chess Puzzle API y mantiene una caché diaria en memoria. Si
 - **400**: datos inválidos, en los casos que valida el backend.
 - **401**: sin sesión o credenciales incorrectas.
 - **404**: recurso inexistente o no accesible para esa cuenta.
-- **409**: correo ya registrado.
+- **409**: conflicto con datos existentes: correo ya registrado, asignatura con el mismo nombre o asignatura con exámenes que no se puede borrar.
 - **500**: error interno, por ejemplo durante la consulta de recordatorios.
 - **503**: servicio externo no disponible y sin respuesta de reserva aplicable.
 

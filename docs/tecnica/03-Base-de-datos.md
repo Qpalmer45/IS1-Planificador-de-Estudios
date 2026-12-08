@@ -104,6 +104,14 @@ Los To-Dos rápidos se guardan en `todos`; no son las tareas/entregas/exámenes 
 
 Los recordatorios se calculan a partir de las actividades próximas; no se guarda una fila por recordatorio.
 
+### preferencias_estudio (HU16)
+
+| Columna | Tipo | Para qué sirve |
+|---|---|---|
+| `usuario_id` | INTEGER PRIMARY KEY | Cuenta propietaria; se borra con el usuario |
+| `duracion_sesion_preferida` | INTEGER NOT NULL DEFAULT 60 | Duración preferida de cada bloque de estudio, entre 15 y 240 minutos |
+| `franja_concentracion` | TEXT NOT NULL DEFAULT 'sin_preferencia' | `sin_preferencia`, `manana`, `tarde` o `noche` |
+
 ## 3. Relaciones
 
 ```text

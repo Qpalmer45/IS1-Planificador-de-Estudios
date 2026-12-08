@@ -13,7 +13,7 @@ El objetivo del proyecto es crear un planificador de estudios capaz de generar a
 - Facilitar la organización del estudio.
 - Generar automáticamente planes de estudio personalizados.
 - Tener en cuenta clases, disponibilidad, exámenes y entregas.
-- Priorizar el estudio según fechas e importancia.
+- Priorizar el estudio según las fechas límite, los exámenes y la prioridad y dificultad de cada asignatura.
 - Permitir modificar la planificación cuando sea necesario.
 
 ## Funcionalidades principales
@@ -165,13 +165,13 @@ El [acta del Grupo 5](docs/Acta_RTF_Planificador_de_Estudios_Grupo-5.md) recoge 
   - **HU01 y HU23 - Gestión de asignaturas:** Creación, edición, borrado y apartado individual por materia.
   - **Pruebas unitarias:** Implementación de las suites iniciales de backend (`unittest`) y frontend (`Jest` + `jsdom`).
 - **Sprint 4 (Finalizado):**
-  - **HU04 - Tareas y entregas:** Gestión de actividades con fecha límite, tiempo estimado y validación de fechas.
+  - **HU04 - Tareas, entregas y exámenes:** Gestión de actividades con fecha límite, tiempo estimado y validación de fechas. Incluye el registro de exámenes de HU03, que quedó absorbida en esta historia.
   - **HU05 - Horario de clases:** Cuadrícula semanal sin solapamientos.
-  - **HU12 - Dificultad y prioridad:** Configuración de dificultad y prioridad por asignatura y tarea.
+  - **HU12 - Dificultad y prioridad:** Configuración de dificultad y prioridad de cada asignatura. Las tareas no tienen prioridad propia: el plan las ordena por fecha límite. La prioridad de los To-Dos solo es visual.
   - **HU19 - Recordatorios:** Visualización de próximos eventos y entregas en el panel principal.
   - **HU26 - Temario por asignatura:** Gestión de temas pendientes dentro de cada materia.
   - **HU07 - Calendario semanal:** trasladada al Sprint 5.
-- **[Sprint 5](docs/sprint-backlogs/Sprint-5-Backlog.md) (finalizado, 17 de noviembre–1 de diciembre):** generación del plan semanal y vista de siete días (HU06/HU07), reparto por objetivos de asignatura (HU13), personalización visual y juegos para los descansos.
+- **[Sprint 5](docs/sprint-backlogs/Sprint-5-Backlog.md) (finalizado, 17 de noviembre–1 de diciembre):** generación automática del plan semanal (HU06) y su vista de siete días (HU07), reparto por objetivos de asignatura (HU13), personalización visual y juegos para los descansos.
 - **Sprint Final (en curso):** seguimiento de las correcciones de las RTF, preparación de la memoria y [verificación de la versión candidata](docs/entrega-final/Verificacion-de-la-release.md). La ficha de cierre está pendiente.
 - **Alcance de la entrega:** las estadísticas de horas realmente estudiadas y las historias de accesibilidad excluidas se detallan en [HU fuera de la entrega](docs/entrega-final/HU-fuera-de-la-entrega.md).
 
