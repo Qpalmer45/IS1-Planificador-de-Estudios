@@ -1,0 +1,203 @@
+## 1. Introducción
+El presente documento define la **estrategia proactiva** de gestión de riesgos para el proyecto "Planificador de Estudios". Basándonos en las directrices de Boehm y la taxonomía del SEI, el objetivo es evitar desastres en el desarrollo mediante la identificación, análisis, priorización y control de los riesgos antes de que los trabajos técnicos estén demasiado avanzados. 
+
+Dado que el proyecto utiliza Scrum, la monitorización de estos riesgos se integrará de forma natural en los eventos propios del marco de trabajo (Sprint Planning, Daily Scrum y Sprint Retrospective).
+
+---
+
+## 2. Identificación del Riesgo
+Se han identificado los siguientes elementos de riesgo específicos que podrían comprometer el éxito del proyecto. Se han clasificado según su naturaleza (Proyecto, Técnicos, Negocio/Académico):
+
+### Riesgos del Proyecto
+*   **[R1] Subestimación del tiempo de desarrollo:** Al tener Sprints de solo 2 semana y no tener experiencia previa, es altamente probable que las historias de usuario elegidas para desarrollar en un Sprint no puedan terminarse o las planificaciones y estimaciones de tiempo sean erróneas.
+*   **[R2] Falta de disponibilidad del equipo:** Bajas por enfermedad o solapamiento con épocas de exámenes parciales en la UCM, reduciendo la capacidad del equipo (5 personas).
+*   **[R3] Conflictos de control de versiones:** Pérdida de trabajo o retrasos severos debido a una mala gestión de ramas y *merges* en GitHub por falta de coordinación.
+
+### Riesgos Técnicos
+*   **[R4] Inexperiencia con el stack tecnológico / Cambio de tecnologías:** El proyecto inicialmente proponía React/Node.js, pero se ha migrado hacia Flask, Python y SQLite. La falta de fluidez del equipo con este nuevo entorno puede generar código ineficiente o retrasos.
+*   **[R5] Complejidad del algoritmo de priorización:** El algoritmo que debe calcular los horarios de estudio automáticos teniendo en cuenta clases, entregas y disponibilidad puede ser más difícil de construir y verificar de lo esperado.
+*   **[R6] Integración inestable:** Dificultades al conectar de manera fluida el frontend (HTML/CSS/JS) con el backend (Flask) y la persistencia de datos (SQLite).
+*   **[R7] Corriente continua de cambios en requisitos:** Ajustes continuos en la definición de qué debe tener el planificador por falta de claridad inicial o por cambios indicados por la docencia.
+*   **[R8] Rendimiento de la aplicación:** La base de datos no es capaz de procesar la recarga del calendario semanal con suficiente velocidad si el usuario realiza múltiples modificaciones seguidas.
+
+### Riesgos de Negocio (Contexto Académico)
+*   **[R9] Producto no acorde a la rúbrica (Riesgo de estrategia):** Entregar un producto que funciona, pero que no cumple con los criterios obligatorios de evaluación de la asignatura de Ingeniería del Software I.
+*   **[R10] Abandono de un miembro clave:** Que uno de los estudiantes del grupo abandone la asignatura y, por tanto, el proyecto, descompensando el esfuerzo del resto.
+
+---
+
+## 3. Análisis del Riesgo
+Se ha estimado la probabilidad de que el riesgo se haga real y la gravedad de sus consecuencias (impacto en tiempo, nota o funcionalidad) utilizando la matriz y los niveles de riesgo de SQAS-SEI.
+
+| ID | Riesgo | Probabilidad | Gravedad (Consecuencia) | Nivel de Riesgo |
+|:---|:---|:---|:---|:---:|
+| **R5** | Complejidad del algoritmo | Probable | Crítico | **IN** (Intolerable) |
+| **R1** | Subestimación de tiempos (Sprints cortos) | Frecuente | Serio | **H** (Alto) |
+| **R2** | Falta disponibilidad por exámenes | Probable | Serio | **H** (Alto) |
+| **R4** | Cambio a Flask / Inexperiencia técnica | Probable | Serio | **H** (Alto) |
+| **R9** | Producto no acorde a rúbrica de evaluación | Remoto | Catastrófico | **H** (Alto) |
+| **R7** | Cambios continuos en requisitos | Ocasional | Serio | **M** (Medio) |
+| **R6** | Dificultades integración Front/Back | Ocasional | Menor | **L** (Bajo) |
+| **R3** | Conflictos en GitHub | Ocasional | Menor | **L** (Bajo) |
+| **R10**| Abandono de miembro del equipo | Remoto | Crítico | **L** (Bajo) |
+| **R8** | Bajo rendimiento del calendario | Remoto | Insignificante | **T** (Tolerable) |
+
+*(Leyenda de Probabilidad: Frecuente, Probable, Ocasional, Remoto, Improbable. Gravedad: Catastrófico, Crítico, Serio, Menor, Insignificante).*
+
+---
+
+## 4. Priorización del Riesgo
+Aplicando el **Principio de Pareto (Regla 80-20)**, deducimos que el 80% del peligro real para el proyecto se concentra en los riesgos de mayor nivel de exposición. Trazamos una línea de corte por debajo del nivel **H (Alto)**, descartando los riesgos Medios, Bajos y Tolerables para la gestión activa y profunda (aunque se monitorizarán).
+
+**Lista priorizada de riesgos a gestionar (Top 5):**
+1. **[R5]** Complejidad del algoritmo de priorización (Nivel IN).
+2. **[R1]** Subestimación de tiempos en Sprints (Nivel H).
+3. **[R4]** Inexperiencia técnica por cambio a Flask (Nivel H).
+4. **[R2]** Falta de disponibilidad del equipo (Nivel H).
+5. **[R9]** Producto no acorde a la rúbrica (Nivel H).
+
+---
+
+## 5. Plan de Reducción, Supervisión y Gestión del Riesgo (RSGR)
+A continuación, se detalla el plan de acción táctico para los riesgos técnicos y de proyecto más graves detectados. Se ha optado por una estrategia de **Control/Mitigación**.
+
+### 3.1 Riesgo 1: [R5] Complejidad del algoritmo de priorización (IN)
+*   **3.1.1 Reducción:** Prototipado iterativo. Se comenzará en el Sprint 2 con un algoritmo "ficticio" o de reglas extremadamente simples. Solo se añadirá complejidad matemática en los últimos sprints cuando la base de la app esté estable. Aplicación de desarrollo incremental extremo.
+*   **3.1.2 Supervisión:** El *Product Owner* verificará en cada *Sprint Review* si los resultados arrojados por el algoritmo son válidos. En la *Daily Scrum* se preguntará explícitamente si hay bloqueos en esta lógica.
+*   **3.1.3 Gestión (Contingencia):** Si para el penúltimo Sprint el algoritmo sigue sin funcionar correctamente, se "asumirá y degradará" el riesgo: el sistema pasará a permitir únicamente que el usuario asigne sus horas manualmente en bloques predefinidos, eliminando la automatización pero asegurando un producto entregable y funcional.
+
+### 3.2 Riesgo 2: [R1] Subestimación de tiempos en Sprints cortos (H)
+*   **3.2.1 Reducción:** *Fregado de requisitos*. Aplicación estricta del concepto de Producto Mínimo Viable (MVP). Las Historias de Usuario (ej. *Como estudiante, quiero ingresar mis clases...*) se dividirán en subtareas de máximo 1-2 días de esfuerzo.
+*   **3.2.2 Supervisión:** Monitoreo activo del trabajo en curso usando el tablero de GitHub Projects (Kanban integrado). El Scrum Master velará por limitar el *Work In Progress (WIP)* para evitar cuellos de botella diarios.
+*   **3.2.3 Gestión (Contingencia):** Si al cierre del Sprint 3 se constata que la velocidad del equipo es muy inferior a la estimada, el *Product Owner* reordenará y eliminará Historias de Usuario del *Product Backlog* que aporten menor valor, negociando el alcance final.
+
+### 3.3 Riesgo 3: [R4] Inexperiencia técnica con Flask/Python (H)
+C Sesiones de "Programación en pareja" (Pair Programming, técnica extrema) entre el miembro con más conocimientos de Python y los que tengan menos. Inversión del Sprint 1 para realizar tutoriales y un "Hello World" con Base de Datos en lugar de desarrollar *features* complejas.
+*   **3.3.2 Supervisión:** En las revisiones de código previas a aprobar *Pull Requests* en GitHub. El Scrum Master verificará en las *Sprint Retrospectives* el nivel de confort del equipo con las herramientas.
+*   **3.3.3 Gestión (Contingencia):** Si Flask resulta inabarcable en el marco de tiempo, se transferirá el riesgo simplificando la arquitectura técnica: se eliminará el backend complejo y se utilizará *LocalStorage* en el navegador o un backend genérico "BaaS" muy básico solo para poder pasar la evaluación.
+
+### 3.4 Riesgo 4: [R2] Falta de disponibilidad del equipo (H).
+* **3.4.1 Mantener un **Calendario Global del Equipo** donde cada miembro registre con 2 semanas de antelación las fechas clave de exámenes o entregas universitarias y reducir la capacidad planificada en las reuniones de *Sprint Planning* de aquellas semanas de alta carga académica externa.
+* **3.4.2 Supervisión (Métricas y alertas):**
+  * Preguntar explícitamente en el *Sprint Planning*: *"¿Cuál es la disponibilidad real de cada miembro en horas para esta semana?"*.
+  * Detectar impedimentos de disponibilidad personal durante las reuniones diarias (*Daily Scrum*).
+* **3.4.3 Gestión (Plan de contingencia):**
+  * Redistribuir las tareas pendientes del miembro afectado entre el resto del equipo o cambiar la carga de un sprint a otro momento con mayor tiempo libre para todos los miembros.
+
+---
+
+## 6. Monitorización de Riesgos dentro del Marco Scrum
+Para asegurar que este documento no quede en el olvido, la monitorización y actualización continua se intentarán aplicar según la metodología ágil:
+
+*   **Sprint Planning:** Antes de comprometer el *Sprint Backlog*, el equipo revisará brevemente la tabla de riesgos para asegurar que no se están asumiendo tareas que detonen de golpe los riesgos IN o H.
+*   **Daily Scrum:** Se utilizarán las reuniones para comprobar que no existen problemas relacionados a los riesgos mencionados y en su caso, aplicar o buscar soluciones.
+*   **Sprint Retrospective:** Se reservarán los últimos 10 minutos para evaluar si la probabilidad o las consecuencias de los riesgos documentados han subido o bajado. Si se detectan nuevos, se actualizará el Plan RSGR.
+
+## 7. Seguimiento de los Riesgos por Sprint
+### Sprint 1 (18/09/2026 - 02/10/2026)  
+
+#### Identificación y seguimiento de riesgos
+
+- **R1 - Subestimación del tiempo:** Se observó un ritmo de trabajo inicialmente lento, concentrándose parte de las tareas en la segunda mitad del Sprint.
+- **R3 - Control de versiones:** Se detectaron dificultades iniciales en el manejo de las herramientas de GitHub
+- **R7 - Cambios en requisitos:** Se identificaron dependencias y solapamientos entre distintas historias de usuario.
+- **R9 - Adecuación a la evaluación:** Se identificó la necesidad de adaptar la documentación y la organización del proyecto a la metodología Scrum.
+
+#### Medidas de mitigación y evolución
+
+- Se estableció el Product Backlog inicial mediante Issues de GitHub.
+- Se configuró el tablero de seguimiento del trabajo.
+- Se definieron criterios de aceptación para las historias de usuario.
+- Se identificó la necesidad de distribuir mejor las tareas durante los siguientes Sprints.
+
+**Evaluación al cierre:** Se alcanzaron los objetivos de planificación inicial. Los riesgos R1 y R7 permanecen activos, mientras que R3 comienza a mitigarse mediante la familiarización con GitHub.
+
+### Sprint 2 (02/10/2026 - 20/10/2026)
+
+#### Identificación y seguimiento de riesgos
+
+- **R1 - Subestimación del tiempo:** El tiempo necesario para desarrollar las historias de usuario fue superior al estimado inicialmente. HU01 y HU23 quedaron pendientes de finalizar.
+- **R4 - Inexperiencia tecnológica:** La falta de experiencia con Python, Flask, JavaScript y SQLite dificultó el desarrollo inicial.
+- **R6 - Integración Frontend/Backend:** La comunicación entre las interfaces, el servidor y la base de datos supuso una dificultad técnica durante la puesta en marcha.
+- **R7 - Cambios en requisitos:** Se concretó el alcance de las funcionalidades iniciales conforme avanzaba el desarrollo.
+
+#### Medidas de mitigación y evolución
+
+- Se consolidó la elección de Flask, Python, SQLite, HTML, CSS y JavaScript como tecnologías del proyecto.
+- Se completó la integración inicial entre el frontend, el backend y la base de datos.
+- Se finalizaron las historias HU20, HU21 y HU27.
+- Se trasladaron las historias HU01 y HU23 al siguiente Sprint.
+- Se propuso mejorar las estimaciones y la comprensión del código desarrollado con asistencia de IA.
+
+**Evaluación al cierre:** R1 y R4 se materializaron parcialmente, provocando retrasos en el desarrollo. R6 se mitigó mediante la integración funcional de los componentes. Se mantiene la supervisión de estos riesgos en el siguiente Sprint.
+
+### Sprint 3 (20/10/2026 - 03/11/2026)
+
+#### Identificación y seguimiento de riesgos
+
+- **R1 - Subestimación del tiempo:** La incorporación de pruebas unitarias aumentó la carga de trabajo inicialmente prevista.
+- **R2 - Disponibilidad del equipo:** La proximidad de los exámenes universitarios condicionó la capacidad del equipo.
+- **R4 - Inexperiencia tecnológica:** Fue necesario adquirir conocimientos sobre unittest, Jest y Test Driven Development (TDD).
+- **R9 - Adecuación a la evaluación:** Se identificó la necesidad de mejorar las pruebas automatizadas y completar documentación conforme al feedback recibido en clase. 
+
+#### Medidas de mitigación y evolución
+
+- Se redujo el Sprint Backlog para ajustarlo a la disponibilidad real del equipo.
+- Se finalizaron las historias HU01 y HU23, pendientes del Sprint anterior.
+- Se incorporaron pruebas unitarias tanto para el frontend como para el backend.
+- Se mejoraron los comentarios del código y la documentación existente.
+- Se planteó continuar utilizando TDD en las siguientes funcionalidades.
+
+**Evaluación al cierre:** Los riesgos R1, R2 y R4 fueron mitigados parcialmente mediante una planificación más realista y la reducción del alcance. R9 disminuyó gracias a la incorporación de pruebas y mejoras documentales. Se completaron los objetivos del Sprint.
+
+### Sprint 4 (03/11/2026 - 17/11/2026)
+
+#### Identificación y seguimiento de riesgos
+
+- **R1 - Subestimación del tiempo:** Las tareas relacionadas con la implementación del horario de clases consumieron más tiempo del previsto, quedando HU07 pendiente.
+- **R5 - Complejidad del algoritmo de priorización:** Se identificó la necesidad de consolidar las funcionalidades de gestión académica antes de desarrollar la generación automática del plan.
+- **R6 - Integración Frontend/Backend:** La incorporación de nuevas funcionalidades requirió cambios coordinados en la interfaz, la API y la base de datos.
+- **R7 - Cambios en requisitos:** Se detectaron dependencias entre la gestión del horario de clases y la implementación del calendario semanal.
+#### Medidas de mitigación y evolución
+
+- Se priorizó la finalización del horario de clases (HU05) frente al desarrollo simultáneo del calendario semanal.
+- Se completaron HU04, HU05, HU12, HU19 y HU26.
+- Se incorporaron validaciones de datos y pruebas unitarias para las nuevas funcionalidades.
+- Se corrigió la incidencia #48, relacionada con la introducción de fechas límite anteriores al día actual.
+- Se trasladó HU07 al Sprint 5 para completar las funcionalidades necesarias antes de generar automáticamente el plan de estudio.
+
+**Evaluación al cierre:** R1 volvió a materializarse parcialmente, provocando el aplazamiento de una historia de usuario. R6 se mitigó mediante las validaciones y pruebas incorporadas. R5 permanece como riesgo prioritario de cara al siguiente Sprint.
+
+### Sprint 5 (17/11/2026 - 01/12/2026)  
+
+- **R5 - Complejidad del algoritmo de priorización:** Se materializaron dificultades para distribuir las horas disponibles considerando objetivos semanales, prioridades, dificultad, exámenes y entregas.
+- **R6 - Integración Frontend/Backend:** Se detectaron inconsistencias visuales y problemas de integración de determinadas funcionalidades con el modo oscuro.
+- **R7 - Cambios en requisitos:** La revisión de las historias de usuario permitió detectar solapamientos, dependencias y criterios de aceptación mejorables.
+- **R9 - Adecuación a la evaluación:** Las Revisiones Técnicas Formales pusieron de manifiesto aspectos del código, documentación y gestión que debían corregirse.
+- **R1 - Subestimación del tiempo:** Las tareas derivadas de las RTF añadieron carga de trabajo y dificultaron la coordinación con otros grupos.
+
+#### Medidas de mitigación y evolución
+
+- Se implementó el algoritmo de generación automática del plan de estudio mediante un desarrollo incremental.
+- Se ampliaron las pruebas unitarias para comprobar la distribución de horas, prioridades, objetivos semanales y restricciones horarias.
+- Se completó HU07, pendiente del Sprint anterior.
+- Se revisaron las historias de usuario conforme a los criterios INVEST, identificando duplicidades y dependencias innecesarias.
+- Se realizaron Revisiones Técnicas Formales y se documentaron sus hallazgos y propuestas de corrección.
+- Se incrementó la frecuencia de los commits para facilitar el seguimiento de los cambios.
+
+**Evaluación al cierre:** R5 se considera mitigado parcialmente tras la implementación del planificador y sus pruebas, aunque requiere supervisión ante futuras modificaciones. R7 y R9 disminuyen gracias a la revisión documental y las RTF. R1 permanece bajo seguimiento hasta la entrega final.
+
+#### Estado general de los riesgos tras el Sprint 5
+
+| Riesgo | Estado | Observaciones |
+|---|---|---|
+| R1 | Parcialmente mitigado | Mejora de las estimaciones y de la planificación. |
+| R2 | Bajo seguimiento | Adaptación de la carga de trabajo a los exámenes. |
+| R3 | Parcialmente mitigado | Mayor familiaridad con GitHub y frecuencia de commits. |
+| R4 | Parcialmente mitigado | Mayor dominio de las tecnologías seleccionadas. |
+| R5 | Parcialmente mitigado | Algoritmo implementado y respaldado por pruebas. |
+| R6 | Parcialmente mitigado | Integración funcional y corrección de incidencias. |
+| R7 | Parcialmente mitigado | Revisión del backlog mediante criterios INVEST. |
+| R8 | Bajo seguimiento | Pendiente de una evaluación específica de rendimiento. |
+| R9 | Parcialmente mitigado | RTF, pruebas y mejoras de la documentación. |
+| R10 | No materializado según los registros | Se mantiene la supervisión de la disponibilidad del equipo. |
