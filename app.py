@@ -4,6 +4,7 @@ Punto de entrada de la aplicación Flask: configura las sesiones, registra los
 blueprints de cada dominio y expone los símbolos compartidos del backend.
 """
 import os
+import secrets
 from pathlib import Path
 
 from flask import Flask, g
@@ -37,7 +38,10 @@ DATABASE = Path(
 )
 
 app = Flask(__name__)
-app.secret_key = "clave_secreta_is1_planificador_estudios_segura"
+# La clave de sesión se lee del entorno (RTF: G4 L-04 y G5 n.º 7). Si no está
+# definida, se genera una aleatoria por proceso: el arranque local funciona sin
+# configuración, pero las sesiones no sobreviven a un reinicio del servidor.
+app.secret_key = os.environ.get("FLASK_SECRET_KEY") or secrets.token_hex(32)
 app.config["SESSION_COOKIE_HTTPONLY"] = True
 app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
 
@@ -88,4 +92,6 @@ __all__ = [
 
 if __name__ == "__main__":
     # Permite ejecutar este módulo directamente para desarrollo local.
-    app.run(debug=True)
+    # La depuración queda desactivada salvo que se pida con FLASK_DEBUG=1
+    # (RTF: G4 L-04 y G5 n.º 9).
+    app.run(debug=os.environ.get("FLASK_DEBUG") == "1")

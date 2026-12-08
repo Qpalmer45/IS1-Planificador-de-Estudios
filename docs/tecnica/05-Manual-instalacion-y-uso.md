@@ -111,6 +111,6 @@ Hay información más detallada en [tests/README.md](../../tests/README.md).
 
 ## 8. Aviso para el equipo
 
-`app.py` arranca con `debug=True` y tiene una clave de sesión escrita en el propio código. Está planteado para desarrollo, **no para publicar la aplicación tal cual en Internet**. Antes de un despliegue hay que gestionar el secreto fuera del repositorio, desactivar debug, revisar la seguridad de las peticiones y preparar copias de seguridad.
+`app.py` lee la clave de sesión de la variable de entorno `FLASK_SECRET_KEY`; si no existe, genera una aleatoria en cada arranque, de modo que al reiniciar el servidor local hay que volver a iniciar sesión. La depuración está desactivada por defecto; para activarla en local, definir `FLASK_DEBUG=1` antes de ejecutar `python app.py`. Para publicar la aplicación hay que definir `FLASK_SECRET_KEY` en el servidor y seguir [la guía de despliegue](../DESPLIEGUE_GRATUITO.md).
 
 Cuando cambiemos la interfaz o añadamos funciones, actualizaremos este manual con los pasos que realmente se pueden seguir.

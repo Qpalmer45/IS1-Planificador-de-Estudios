@@ -26,27 +26,14 @@ Fuentes oficiales:
 - `backend/db.py` utiliza la base `todos.db` dentro del directorio del repositorio.
 - `templates/` contiene las páginas, `static/` el CSS y JavaScript.
 - `requirements.txt` incluye Flask 3.x y `tzdata`.
-- El bloque `if __name__ == "__main__": app.run(debug=True)` es para desarrollo local y **no** debe ser el proceso público. PythonAnywhere usará WSGI.
+- El bloque `if __name__ == "__main__": app.run(...)` es para desarrollo local y **no** debe ser el proceso público. La depuración está desactivada por defecto y solo se activa con `FLASK_DEBUG=1`. PythonAnywhere usará WSGI.
 - El sistema tiene rutas que consultan servicios externos para puzzles de ajedrez y escudos de equipos. Las restricciones de salida a Internet del plan gratuito pueden impedir esas consultas.
 
 No se necesita React, Node.js ni despliegue separado del frontend para servir las páginas existentes. La opción propuesta pretende reutilizar la aplicación actual y su SQLite.
 
 ## 3. Preparación antes de publicar
 
-**No publicar datos reales sin corregir la seguridad.** En el `app.py` actual la clave de firma de sesión está escrita en el repositorio. Antes de registrar usuarios reales, sustituir:
-
-```python
-app.secret_key = "clave_secreta_is1_planificador_estudios_segura"
-```
-
-por:
-
-```python
-import os
-app.secret_key = os.environ["FLASK_SECRET_KEY"]
-```
-
-Esto requiere configurar `FLASK_SECRET_KEY` en el servidor, con una clave aleatoria larga, y también en cualquier entorno local que utilice el código modificado. Una forma de generarla desde una consola Python es:
+**Clave de sesión.** `app.py` lee la clave de firma de sesión de la variable de entorno `FLASK_SECRET_KEY` (corrección de las RTF: Grupo 4 L-04 y Grupo 5 n.º 7). Si no está definida, genera una clave aleatoria en cada arranque: sirve para desarrollo local, pero las sesiones se pierden al reiniciar. En el servidor hay que definir `FLASK_SECRET_KEY` con una clave aleatoria larga **antes** de importar `app`. La antigua clave fija que estuvo en el repositorio es pública y no debe reutilizarse. Una forma de generar una clave nueva desde una consola Python es:
 
 ```bash
 python -c "import secrets; print(secrets.token_hex(32))"
@@ -110,15 +97,15 @@ project_path = "/home/TU_USUARIO/IS1-Planificador-de-Estudios"
 if project_path not in sys.path:
     sys.path.insert(0, project_path)
 
-# Solo después de que app.py lea la clave desde una variable de entorno.
-# Para evitar meter secretos en GitHub, se puede definir aquí la variable
-# en un archivo WSGI privado del servidor (NO copiar una clave real al repo).
+# app.py lee la clave desde FLASK_SECRET_KEY. Para evitar meter secretos en
+# GitHub, se puede definir aquí la variable en el archivo WSGI privado del
+# servidor (NO copiar una clave real al repo).
 os.environ["FLASK_SECRET_KEY"] = "SUSTITUIR_EN_SERVIDOR_POR_SECRETO_ALEATORIO"
 
 from app import app as application
 ```
 
-**Atención:** la línea de ejemplo con `SUSTITUIR...` no es una clave segura. Hay que reemplazarla en el archivo WSGI privado del servidor. Mejor aún, configurar el secreto por el mecanismo de variables de entorno que proporcione el hosting. No cambiar el nombre `application`: PythonAnywhere busca ese objeto WSGI. Si aún no se ha aplicado el cambio de seguridad indicado en el apartado 3, no dar por finalizado el despliegue público.
+**Atención:** la línea de ejemplo con `SUSTITUIR...` no es una clave segura. Hay que reemplazarla en el archivo WSGI privado del servidor. Mejor aún, configurar el secreto por el mecanismo de variables de entorno que proporcione el hosting. No cambiar el nombre `application`: PythonAnywhere busca ese objeto WSGI. Sin `FLASK_SECRET_KEY` definida en el servidor, cada recarga de la aplicación cerraría las sesiones abiertas: no dar por finalizado el despliegue público hasta configurarla.
 
 5. En **Web**, comprobar que el virtualenv es correcto. En el apartado **Static files** se puede mapear `/static/` a `/home/TU_USUARIO/IS1-Planificador-de-Estudios/static/`, si el panel lo requiere; Flask sigue generando las rutas mediante `url_for('static', ...)`.
 6. Pulsar **Reload** en la pestaña **Web**.

@@ -180,7 +180,7 @@ El [acta del Grupo 5](docs/Acta_RTF_Planificador_de_Estudios_Grupo-5.md) recoge 
 - Los parámetros, bloqueos y la vista previa del plan se conservan en `localStorage` del navegador; no se sincronizan entre dispositivos.
 - Todavía no se pueden completar sesiones, editar una sesión generada individualmente ni replanificar sesiones no realizadas.
 - Chess Puzzle API es la fuente principal del reto diario. Si falla o no devuelve cinco ejercicios válidos, Flask utiliza cinco puzzles locales de reserva. La prueba automatizada simula esta caída; no valida el proveedor en vivo.
-- `app.py` está configurado para desarrollo local (`debug=True` y clave de sesión en el código); no desplegar públicamente sin cambiar esa configuración.
+- `app.py` lee la clave de sesión de `FLASK_SECRET_KEY` (si falta, usa una aleatoria por arranque) y solo activa la depuración con `FLASK_DEBUG=1`. Para publicarla, seguir la [guía de despliegue](docs/DESPLIEGUE_GRATUITO.md).
 
 ## Contexto académico
 
