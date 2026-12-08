@@ -1205,6 +1205,22 @@ Se han producido problemas sobre todo con las RTF (tanto las redactadas como las
 **A tener en cuenta para futuros Sprints**  
 Acercándonos ya al final del proyecto, nos queda pulir completamente nuestra metodología de trabajo y revisar que todo lo que tenemos está hecho de manera correcta con ayuda de las RTFs que nos hicieron los demás grupos.
 
+#### Cómo evolucionó nuestra forma de trabajar
+
+Si leemos las retrospectivas seguidas, se repiten los mismos temas. Algunos los fuimos corrigiendo y otros no:
+
+| Tema | Al principio | Al final |
+|---|---|---|
+| Estimar la capacidad | En el Sprint 2 nos comprometimos a más de lo que podíamos hacer | Desde el Sprint 3 elegimos backlogs a nuestra medida y en el Sprint 5 no quedó nada pendiente |
+| Coordinación | En el Sprint 2 faltó comunicación entre nosotros | En el Sprint 4 propusimos asignar responsables desde el planning y en el Sprint 5 cada uno contaba mejor lo que había hecho |
+| Uso de la IA | En el Sprint 2 no entendíamos bien el código que generaba | Comentamos el código en el Sprint 3 y en el Sprint 4 ya sabíamos guiarla y revisar lo que generaba |
+| Prácticas técnicas | Sin pruebas ni costumbre de subir cambios a menudo | Pruebas desde el Sprint 3 y commits pequeños y frecuentes en el Sprint 5 |
+| Reparto del tiempo | En el Sprint 1 dejamos el trabajo para la segunda semana | En el Sprint 3 seguimos arrancando lento y en el Sprint 4 HU07 se quedó fuera |
+
+Lo que mejor funcionó fue ajustar el backlog a lo que realmente podíamos hacer: es la razón de que pasáramos de dejar historias a medias a terminarlas todas. También ganamos soltura con las herramientas, tanto técnicas como la IA.
+
+Lo que no conseguimos resolver del todo fue el reparto del trabajo a lo largo del sprint: casi siempre arrancábamos despacio y acumulábamos tareas al final. Tampoco llegamos a aplicar la revisión del código por otro compañero que pedía nuestra Definition of Done. Y las RTF del Sprint 5 nos costaron más de lo esperado, tanto hacerlas como coordinarnos con los otros grupos.
+
 ### 2.5. Sprint Plannings
 
 #### Sprint 1 - Diseño y Definición del Backlog. Historias de usuario.
