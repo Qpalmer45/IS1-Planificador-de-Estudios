@@ -1,5 +1,7 @@
 # IS1 - Planificador de Estudios
 
+**Estado al 8 de diciembre de 2026.** El Sprint 5 terminó el 1 de diciembre. El equipo prepara la entrega del 15 de diciembre durante el [Sprint Final](docs/Guia_Sprint_Final_IS1.pdf). El [índice de evidencias](docs/entrega-final/Indice-de-evidencias.md) reúne la documentación para la entrega.
+
 ## Descripción
 
 Aplicación web desarrollada para la asignatura **Ingeniería del Software I**.
@@ -22,7 +24,7 @@ El objetivo del proyecto es crear un planificador de estudios capaz de generar a
 - Generación automática del plan de estudio semanal.
 - Panel de recordatorios con antelación configurable por usuario.
 - Lista de To-Dos rápidos.
-- Reto diario de ajedrez con cinco puzzles externos y reserva local.
+- Juegos para los descansos: ajedrez diario con reserva local, Sudoku, 2048 y Simon.
 
 ## Tecnologías
 
@@ -38,7 +40,7 @@ Pila tecnológica utilizada para la aplicación web:
 
 ## Metodología
 
-El proyecto se desarrolla utilizando **Scrum** con Sprints de **dos semanas**, organizando el trabajo mediante **GitHub Issues** y **GitHub Projects**.
+El proyecto se desarrolla utilizando **Scrum** con objetivos y fechas recogidos en los [backlogs de cada sprint](docs/sprint-backlogs/), organizando el trabajo mediante **GitHub Issues** y **GitHub Projects**.
 
 Flujo de trabajo:
 
@@ -46,7 +48,7 @@ Flujo de trabajo:
 
 ## Product Backlog
 
-El Product Backlog está compuesto por las Historias de Usuario documentadas en `docs/Historias-de-usuario.md` y vinculadas a las Issues de GitHub.
+El Product Backlog está compuesto por las Historias de Usuario documentadas en el [catálogo de historias](docs/Historias-de-usuario.md) y vinculadas a las Issues de GitHub.
 
 ## Equipo
 
@@ -112,7 +114,8 @@ También puedes lanzar ambas suites con `npm.cmd run test:all` una vez instalada
 
 ```text
 IS1-Planificador-de-Estudios/
-├── app.py                # Servidor web Flask, rutas, autenticación y APIs REST
+├── app.py                # Punto de entrada Flask y registro de blueprints
+├── backend/              # Rutas por dominio, autenticación y acceso a SQLite
 ├── planificador.py       # Motor de generación automática del plan de estudio semanal
 ├── requirements.txt      # Dependencias de Python (Flask)
 ├── package.json          # Dependencias y comandos Jest del frontend
@@ -167,7 +170,10 @@ El [acta del Grupo 5](docs/Acta_RTF_Planificador_de_Estudios_Grupo-5.md) recoge 
   - **HU12 - Dificultad y prioridad:** Configuración de dificultad y prioridad por asignatura y tarea.
   - **HU19 - Recordatorios:** Visualización de próximos eventos y entregas en el panel principal.
   - **HU26 - Temario por asignatura:** Gestión de temas pendientes dentro de cada materia.
-  - **HU07 - Calendario semanal:** implementada posteriormente como vista previa de siete días; las sesiones generadas no se guardan en la base de datos.
+  - **HU07 - Calendario semanal:** trasladada al Sprint 5.
+- **[Sprint 5](docs/sprint-backlogs/Sprint-5-Backlog.md) (finalizado, 17 de noviembre–1 de diciembre):** generación del plan semanal y vista de siete días (HU06/HU07), reparto por objetivos de asignatura (HU13), personalización visual y juegos para los descansos.
+- **Sprint Final (en curso):** seguimiento de las correcciones de las RTF, preparación de la memoria y [verificación de la versión candidata](docs/entrega-final/Verificacion-de-la-release.md). La ficha de cierre está pendiente.
+- **Alcance de la entrega:** las estadísticas de horas realmente estudiadas y las historias de accesibilidad excluidas se detallan en [HU fuera de la entrega](docs/entrega-final/HU-fuera-de-la-entrega.md).
 
 ## Estado actual y límites
 
