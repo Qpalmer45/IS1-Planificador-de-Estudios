@@ -27,29 +27,31 @@ Se han identificado los siguientes elementos de riesgo específicos que podrían
 ---
 
 ## 3. Análisis del Riesgo
-Se ha estimado la probabilidad de que el riesgo se haga real y la gravedad de sus consecuencias (impacto en tiempo, nota o funcionalidad) utilizando la matriz y los niveles de riesgo de SQAS-SEI.
+Se ha estimado la probabilidad de que el riesgo se haga real y la gravedad de sus consecuencias (impacto en tiempo, nota o funcionalidad) utilizando la matriz y los niveles de riesgo de SQAS-SEI. Junto al nivel cualitativo se indica la exposición P × C con una escala de 1 a 5 para cada eje.
 
-| ID | Riesgo | Probabilidad | Gravedad (Consecuencia) | Nivel de Riesgo |
-|:---|:---|:---|:---|:---:|
-| **R5** | Complejidad del algoritmo | Probable | Crítico | **IN** (Intolerable) |
-| **R1** | Subestimación de tiempos (Sprints cortos) | Frecuente | Serio | **H** (Alto) |
-| **R2** | Falta disponibilidad por exámenes | Probable | Serio | **H** (Alto) |
-| **R4** | Cambio a Flask / Inexperiencia técnica | Probable | Serio | **H** (Alto) |
-| **R9** | Producto no acorde a rúbrica de evaluación | Remoto | Catastrófico | **H** (Alto) |
-| **R7** | Cambios continuos en requisitos | Ocasional | Serio | **M** (Medio) |
-| **R6** | Dificultades integración Front/Back | Ocasional | Menor | **L** (Bajo) |
-| **R3** | Conflictos en GitHub | Ocasional | Menor | **L** (Bajo) |
-| **R10**| Abandono de miembro del equipo | Remoto | Crítico | **L** (Bajo) |
-| **R8** | Bajo rendimiento del calendario | Remoto | Insignificante | **T** (Tolerable) |
+| ID | Riesgo | Probabilidad (P) | Gravedad (C) | P × C | Nivel de Riesgo |
+|:---|:---|:---|:---|:---:|:---:|
+| **R5** | Complejidad del algoritmo | Probable (4) | Crítico (4) | 16 | **IN** (Intolerable) |
+| **R1** | Subestimación de tiempos (Sprints cortos) | Frecuente (5) | Serio (3) | 15 | **H** (Alto) |
+| **R2** | Falta disponibilidad por exámenes | Probable (4) | Serio (3) | 12 | **H** (Alto) |
+| **R4** | Cambio a Flask / Inexperiencia técnica | Probable (4) | Serio (3) | 12 | **H** (Alto) |
+| **R9** | Producto no acorde a rúbrica de evaluación | Remoto (2) | Catastrófico (5) | 10 | **H** (Alto) |
+| **R7** | Cambios continuos en requisitos | Ocasional (3) | Serio (3) | 9 | **M** (Medio) |
+| **R10**| Abandono de miembro del equipo | Remoto (2) | Crítico (4) | 8 | **M** (Medio) |
+| **R6** | Dificultades integración Front/Back | Ocasional (3) | Menor (2) | 6 | **L** (Bajo) |
+| **R3** | Conflictos en GitHub | Ocasional (3) | Menor (2) | 6 | **L** (Bajo) |
+| **R8** | Bajo rendimiento del calendario | Remoto (2) | Insignificante (1) | 2 | **T** (Tolerable) |
 
-*(Leyenda de Probabilidad: Frecuente, Probable, Ocasional, Remoto, Improbable. Gravedad: Catastrófico, Crítico, Serio, Menor, Insignificante).*
+*(Probabilidad: Frecuente 5, Probable 4, Ocasional 3, Remoto 2, Improbable 1. Gravedad: Catastrófico 5, Crítico 4, Serio 3, Menor 2, Insignificante 1. El nivel cualitativo sale de la matriz SQAS-SEI; la cifra P × C solo sirve para ordenar dentro de cada nivel.)*
+
+*Corrección tras las RTF (G4 M-04, G5 29 y 30): R10 aparecía como L; con su fila (Remoto) y columna (Crítico) de la matriz le corresponde M.*
 
 ---
 
 ## 4. Priorización del Riesgo
 Aplicando el **Principio de Pareto (Regla 80-20)**, deducimos que el 80% del peligro real para el proyecto se concentra en los riesgos de mayor nivel de exposición. Trazamos una línea de corte por debajo del nivel **H (Alto)**, descartando los riesgos Medios, Bajos y Tolerables para la gestión activa y profunda (aunque se monitorizarán).
 
-**Lista priorizada de riesgos a gestionar (Top 5):**
+**Lista priorizada de riesgos a gestionar (5 riesgos: uno IN y cuatro H):**
 1. **[R5]** Complejidad del algoritmo de priorización (Nivel IN).
 2. **[R1]** Subestimación de tiempos en Sprints (Nivel H).
 3. **[R4]** Inexperiencia técnica por cambio a Flask (Nivel H).
@@ -59,30 +61,37 @@ Aplicando el **Principio de Pareto (Regla 80-20)**, deducimos que el 80% del pel
 ---
 
 ## 5. Plan de Reducción, Supervisión y Gestión del Riesgo (RSGR)
-A continuación, se detalla el plan de acción táctico para los riesgos técnicos y de proyecto más graves detectados. Se ha optado por una estrategia de **Control/Mitigación**.
+A continuación, se detalla el plan de acción para los cinco riesgos priorizados en la sección 4. Se ha optado por una estrategia de **Control/Mitigación**.
 
-### 3.1 Riesgo 1: [R5] Complejidad del algoritmo de priorización (IN)
-*   **3.1.1 Reducción:** Prototipado iterativo. Se comenzará en el Sprint 2 con un algoritmo "ficticio" o de reglas extremadamente simples. Solo se añadirá complejidad matemática en los últimos sprints cuando la base de la app esté estable. Aplicación de desarrollo incremental extremo.
-*   **3.1.2 Supervisión:** El *Product Owner* verificará en cada *Sprint Review* si los resultados arrojados por el algoritmo son válidos. En la *Daily Scrum* se preguntará explícitamente si hay bloqueos en esta lógica.
-*   **3.1.3 Gestión (Contingencia):** Si para el penúltimo Sprint el algoritmo sigue sin funcionar correctamente, se "asumirá y degradará" el riesgo: el sistema pasará a permitir únicamente que el usuario asigne sus horas manualmente en bloques predefinidos, eliminando la automatización pero asegurando un producto entregable y funcional.
+### 5.1 Riesgo 1: [R5] Complejidad del algoritmo de priorización (IN)
+*   **5.1.1 Reducción:** Prototipado iterativo. Se comenzará en el Sprint 2 con un algoritmo "ficticio" o de reglas extremadamente simples. Solo se añadirá complejidad matemática en los últimos sprints cuando la base de la app esté estable. Aplicación de desarrollo incremental extremo.
+*   **5.1.2 Supervisión:** El *Product Owner* verificará en cada *Sprint Review* si los resultados arrojados por el algoritmo son válidos. En la *Daily Scrum* se preguntará explícitamente si hay bloqueos en esta lógica.
+*   **5.1.3 Gestión (Contingencia):** Si para el penúltimo Sprint el algoritmo sigue sin funcionar correctamente, se "asumirá y degradará" el riesgo: el sistema pasará a permitir únicamente que el usuario asigne sus horas manualmente en bloques predefinidos, eliminando la automatización pero asegurando un producto entregable y funcional.
 
-### 3.2 Riesgo 2: [R1] Subestimación de tiempos en Sprints cortos (H)
-*   **3.2.1 Reducción:** *Fregado de requisitos*. Aplicación estricta del concepto de Producto Mínimo Viable (MVP). Las Historias de Usuario (ej. *Como estudiante, quiero ingresar mis clases...*) se dividirán en subtareas de máximo 1-2 días de esfuerzo.
-*   **3.2.2 Supervisión:** Monitoreo activo del trabajo en curso usando el tablero de GitHub Projects (Kanban integrado). El Scrum Master velará por limitar el *Work In Progress (WIP)* para evitar cuellos de botella diarios.
-*   **3.2.3 Gestión (Contingencia):** Si al cierre del Sprint 3 se constata que la velocidad del equipo es muy inferior a la estimada, el *Product Owner* reordenará y eliminará Historias de Usuario del *Product Backlog* que aporten menor valor, negociando el alcance final.
+### 5.2 Riesgo 2: [R1] Subestimación de tiempos en Sprints cortos (H)
+*   **5.2.1 Reducción:** *Fregado de requisitos*. Aplicación estricta del concepto de Producto Mínimo Viable (MVP). Las Historias de Usuario (ej. *Como estudiante, quiero ingresar mis clases...*) se dividirán en subtareas de máximo 1-2 días de esfuerzo.
+*   **5.2.2 Supervisión:** Monitoreo activo del trabajo en curso usando el tablero de GitHub Projects (Kanban integrado). El Scrum Master velará por limitar el *Work In Progress (WIP)* para evitar cuellos de botella diarios.
+*   **5.2.3 Gestión (Contingencia):** Si al cierre del Sprint 3 se constata que la velocidad del equipo es muy inferior a la estimada, el *Product Owner* reordenará y eliminará Historias de Usuario del *Product Backlog* que aporten menor valor, negociando el alcance final.
 
-### 3.3 Riesgo 3: [R4] Inexperiencia técnica con Flask/Python (H)
-C Sesiones de "Programación en pareja" (Pair Programming, técnica extrema) entre el miembro con más conocimientos de Python y los que tengan menos. Inversión del Sprint 1 para realizar tutoriales y un "Hello World" con Base de Datos en lugar de desarrollar *features* complejas.
-*   **3.3.2 Supervisión:** En las revisiones de código previas a aprobar *Pull Requests* en GitHub. El Scrum Master verificará en las *Sprint Retrospectives* el nivel de confort del equipo con las herramientas.
-*   **3.3.3 Gestión (Contingencia):** Si Flask resulta inabarcable en el marco de tiempo, se transferirá el riesgo simplificando la arquitectura técnica: se eliminará el backend complejo y se utilizará *LocalStorage* en el navegador o un backend genérico "BaaS" muy básico solo para poder pasar la evaluación.
+### 5.3 Riesgo 3: [R4] Inexperiencia técnica con Flask/Python (H)
+*   **5.3.1 Reducción:** Sesiones de "Programación en pareja" (Pair Programming, técnica extrema) entre el miembro con más conocimientos de Python y los que tengan menos. Inversión del Sprint 1 para realizar tutoriales y un "Hello World" con Base de Datos en lugar de desarrollar *features* complejas.
+*   **5.3.2 Supervisión:** En las revisiones de código previas a aprobar *Pull Requests* en GitHub. El Scrum Master verificará en las *Sprint Retrospectives* el nivel de confort del equipo con las herramientas.
+*   **5.3.3 Gestión (Contingencia):** Si Flask resulta inabarcable en el marco de tiempo, se evitará el riesgo simplificando la arquitectura técnica: se eliminará el backend complejo y se utilizará *LocalStorage* en el navegador o un backend genérico "BaaS" muy básico solo para poder pasar la evaluación.
 
-### 3.4 Riesgo 4: [R2] Falta de disponibilidad del equipo (H).
-* **3.4.1 Mantener un **Calendario Global del Equipo** donde cada miembro registre con 2 semanas de antelación las fechas clave de exámenes o entregas universitarias y reducir la capacidad planificada en las reuniones de *Sprint Planning* de aquellas semanas de alta carga académica externa.
-* **3.4.2 Supervisión (Métricas y alertas):**
+### 5.4 Riesgo 4: [R2] Falta de disponibilidad del equipo (H).
+* **5.4.1 Reducción:** Mantener un **Calendario Global del Equipo** donde cada miembro registre con 2 semanas de antelación las fechas clave de exámenes o entregas universitarias y reducir la capacidad planificada en las reuniones de *Sprint Planning* de aquellas semanas de alta carga académica externa.
+* **5.4.2 Supervisión (Métricas y alertas):**
   * Preguntar explícitamente en el *Sprint Planning*: *"¿Cuál es la disponibilidad real de cada miembro en horas para esta semana?"*.
   * Detectar impedimentos de disponibilidad personal durante las reuniones diarias (*Daily Scrum*).
-* **3.4.3 Gestión (Plan de contingencia):**
+* **5.4.3 Gestión (Plan de contingencia):**
   * Redistribuir las tareas pendientes del miembro afectado entre el resto del equipo o cambiar la carga de un sprint a otro momento con mayor tiempo libre para todos los miembros.
+
+### 5.5 Riesgo 5: [R9] Producto no acorde a la rúbrica (H)
+*   **5.5.1 Señal de alerta:** una RTF, la corrección de un sprint o el feedback en clase indica que falta algo que pide la guía de entrega.
+*   **5.5.2 Reducción:** en cada *Sprint Review* se repasa la guía de entrega del sprint y se comprueba que cada punto tiene su documento o su enlace. Los hallazgos de las RTF se registran en [Seguimiento de las RTF](../rtf/Seguimiento.md) con responsable y evidencia.
+*   **5.5.3 Supervisión:** el *Scrum Master* revisa en la *Sprint Retrospective* qué hallazgos siguen abiertos.
+*   **5.5.4 Responsable:** *Scrum Master*, con el apoyo del *Product Owner* para lo que afecte al backlog.
+*   **5.5.5 Gestión (Contingencia):** si a una semana de la entrega quedan puntos sin cubrir, el siguiente sprint prioriza esas correcciones sobre funcionalidad nueva; lo que no dé tiempo a corregir se justifica en la memoria con su motivo.
 
 ---
 
@@ -169,6 +178,8 @@ Para asegurar que este documento no quede en el olvido, la monitorización y act
 **Evaluación al cierre:** R1 volvió a materializarse parcialmente, provocando el aplazamiento de una historia de usuario. R6 se mitigó mediante las validaciones y pruebas incorporadas. R5 permanece como riesgo prioritario de cara al siguiente Sprint.
 
 ### Sprint 5 (17/11/2026 - 01/12/2026)  
+
+#### Identificación y seguimiento de riesgos
 
 - **R5 - Complejidad del algoritmo de priorización:** Se materializaron dificultades para distribuir las horas disponibles considerando objetivos semanales, prioridades, dificultad, exámenes y entregas.
 - **R6 - Integración Frontend/Backend:** Se detectaron inconsistencias visuales y problemas de integración de determinadas funcionalidades con el modo oscuro.

@@ -12,8 +12,8 @@ Una fila por hallazgo: 19 del Grupo 4 y 31 del Grupo 5. Se conserva la numeraci�
 |---|---:|---:|
 | Verificado | 7 | 18 |
 | Justificado con evidencia | 1 | 1 |
-| Corregido pendiente de verificar | 1 | 3 |
-| Por corregir | 6 | 7 |
+| Corregido pendiente de verificar | 3 | 5 |
+| Por corregir | 4 | 5 |
 | Pendiente de decisión | 4 | 2 |
 | **Total** | **19** | **31** |
 
@@ -26,8 +26,8 @@ Una fila por hallazgo: 19 del Grupo 4 y 31 del Grupo 5. Se conserva la numeraci�
 | G4-G-03 | Grave | Se hicieron minijuegos y personalización con HU10, HU14 y HU15 pendientes. | Parcialmente justificado | [HU fuera de la entrega](../entrega-final/HU-fuera-de-la-entrega.md) recoge lo que no entra. Falta la decisión del PO sobre la prioridad de HU10, HU14 y HU15 frente a los extras. | PO | — | Pendiente de decisión |
 | G4-M-01 | Moderado | Actas incompletas y duración irregular de los sprints. | Parcialmente justificado | Reviews, retrospectivas y plannings de S1–S5 reunidos en `docs/entrega-final/` (`596e762`, `1f6be7d`, `a6a6c8b`). Falta explicar por qué el Sprint 2 duró 18 días. | Por asignar | — | Corregido pendiente de verificar |
 | G4-M-02 | Moderado | Estimación en días en lugar de puntos. | Justificado | El equipo mantiene los días. La [reflexión sobre estimaciones](../entrega-final/Reflexion-final-estimaciones-Sprints-1-a-5.md) explica la decisión (`65483cf`). | — | Acta 30/11 | Justificado con evidencia |
-| G4-M-03 | Moderado | INVEST marca HU06 como independiente con siete dependencias. | Se mejorará | El [análisis INVEST](../Analisis-INVEST-Historias-de-Usuario.md) sigue marcando HU06 con todo ✅ (última edición `6169443`). Hay que separar dependencias que bloquean de datos opcionales. | Por asignar | — | Por corregir |
-| G4-M-04 | Moderado | R10 mal clasificado, recuento de riesgos prioritarios incoherente, R9 sin plan. | Se mejorará | En [Gestión de riesgos](../entrega-final/Gestión%20de%20riesgos.md) R10 sigue como «L» (Remoto × Crítico). Falta recalcularlo con la matriz, unificar el recuento y completar R9. Mismo trabajo que G5-29 y G5-30. | Por asignar | — | Por corregir |
+| G4-M-03 | Moderado | INVEST marca HU06 como independiente con siete dependencias. | Se mejorará | El [análisis INVEST](../Analisis-INVEST-Historias-de-Usuario.md) marca ahora la *I* de HU06 como △ y su apartado 4.4 separa lo que bloquea (HU01 o HU04) de los datos opcionales, comprobado en `planificador.py`. El [índice](../Indice-backlog.md) recoge lo mismo. Se mantiene una sola HU porque ya está terminada. | Andrés | — | Corregido pendiente de verificar |
+| G4-M-04 | Moderado | R10 mal clasificado, recuento de riesgos prioritarios incoherente, R9 sin plan. | Se mejorará | En [Gestión de riesgos](../entrega-final/Gestión%20de%20riesgos.md): R10 pasa a M, se añade P × C con escala 1–5, el plan cubre los cinco riesgos priorizados (nuevo 5.5 para R9 con señal, responsable y contingencia), la contingencia de R4 pasa a «evitar» y se corrige la numeración. Mismo cambio que G5-29 y G5-30. | Andrés | — | Corregido pendiente de verificar |
 | G4-M-05 | Moderado | Lógica concentrada en `app.py` y consulta obsoleta en recordatorios. | Sin actuación acordada | Se hizo después: rutas repartidas en `backend/` y la consulta obsoleta eliminada. `test_recordatorios_sin_duplicados_y_aislados` comprueba un solo aviso, dentro del plazo y de la propia cuenta. Relacionado con G5-25. | — | Andrés · 08/12 | Verificado |
 | G4-M-06 | Moderado | Importar la aplicación podía tocar la base de desarrollo. | Se mejorará | `tests/run_tests.py` crea una SQLite temporal antes de importar (`f45cf9d`). [tests/README.md](../../tests/README.md) registra el mismo SHA-256 de `todos.db` antes y después de tres ejecuciones. | — | Según tests/README | Verificado |
 | G4-M-07 | Moderado | Requisitos no funcionales sin criterio medible. | Sin actuación acordada | Sin cambios. El equipo debe decidir si fija métrica y umbral o lo deja fuera de la entrega con motivo. | Equipo | — | Pendiente de decisión |
@@ -73,6 +73,6 @@ Una fila por hallazgo: 19 del Grupo 4 y 31 del Grupo 5. Se conserva la numeraci�
 | G5-26 | Leve | Se recortan espacios de las contraseñas. | Aceptada | Ver G4-L-07. | — | Andrés · 08/12 | Verificado |
 | G5-27 | Leve | Escudos de ESPN sin historia. | Aceptada | La función tiene documentación y pruebas, pero ninguna HU. El equipo debe decidir si se vincula al avatar (personalización visual) o se registra como mejora sin HU. | Equipo | — | Pendiente de decisión |
 | G5-28 | Leve | Migraciones al arrancar. | Aceptada con matiz | `test_initialize_database_migra_columnas_ausentes` y `test_hu04_migracion_conserva_actividades_y_admite_examenes` parten de un esquema antiguo y comprueban que se conservan los datos. | — | Andrés · 08/12 | Verificado |
-| G5-29 | Leve | Seguimiento de riesgos incompleto. | Aceptada con matiz | Ver G4-M-04. | Por asignar | — | Por corregir |
-| G5-30 | Leve | Cifras de riesgos incoherentes. | Aceptada | Ver G4-M-04. | Por asignar | — | Por corregir |
+| G5-29 | Leve | Seguimiento de riesgos incompleto. | Aceptada con matiz | Ver G4-M-04. | Andrés | — | Corregido pendiente de verificar |
+| G5-30 | Leve | Cifras de riesgos incoherentes. | Aceptada | Ver G4-M-04. | Andrés | — | Corregido pendiente de verificar |
 | G5-31 | Leve | Portada y título del Sprint 2. | Aceptada con matiz | La página de la wiki sigue llamándose «Sprint-2:». Ver G4-L-05. | Por asignar | — | Por corregir |

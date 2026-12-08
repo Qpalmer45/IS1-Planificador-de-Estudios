@@ -25,7 +25,7 @@
 | [HU03 Registro de exámenes](../issues/3) | — | — | — | — | — | — | **Absorbida en HU04.** Consolidada para evitar duplicidad de entidades y reglas de importancia manual. |
 | [HU04 Tareas, entregas y exámenes](../issues/4) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | **Terminada.** Delimitada frente a To-Dos rápidos (`HU27`); incluye validación de fechas (`#48`) y vinculación opcional/obligatoria según tipo. |
 | [HU05 Horario de clases](../issues/5) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | **Terminada.** Registro autónomo de clases semanales y días no lectivos con control de solapamientos. |
-| [HU06 Generación automática](../issues/6) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | **Terminada.** Motor semanal de 7 días con reglas deterministas de reparto, bloqueos puntuales y control de déficit. |
+| [HU06 Generación automática](../issues/6) | △ | ✅ | ✅ | ✅ | ✅ | ✅ | **Terminada.** Motor semanal de 7 días con reglas deterministas de reparto, bloqueos puntuales y control de déficit. Solo la bloquea tener asignaturas (`HU01`) o actividades (`HU04`); el resto son datos opcionales (ver 4.4). |
 | [HU07 Calendario semanal](../issues/7) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | **Terminada.** Vista semanal cronológica que absorbe `HU09` e incluye estado vacío y resumen en *Inicio*. |
 | [HU08 Priorización automática](../issues/8) | — | — | — | — | — | — | **Absorbida en HU06.** Regla interna de ordenación consolidada dentro del motor de planificación. |
 | [HU09 Horas de las sesiones](../issues/9) | — | — | — | — | — | — | **Absorbida en HU07.** Integrada como criterio de aceptación (`CA02`) de las tarjetas del calendario semanal. |
@@ -94,4 +94,20 @@ La propuesta `HU48` (*Ranking privado de horas reales de estudio con amigos*) ag
   1. **Gestión de amistades entre usuarios:** Envío, aceptación y rechazo de solicitudes de amistad entre cuentas registradas (1,5 días).
   2. **Registro cronometrado de sesiones reales de estudio:** Cronómetro con control de pausas que persiste el tiempo efectivo estudiado en SQLite, aportando valor individual al estudiante con independencia de la red social (2 días).
   3. **Ranking privado entre amigos:** Clasificación semanal, mensual y acumulada calculada en servidor exclusivamente entre amistades aceptadas con consentimiento activo de privacidad (1,5 días).
+
+### 4.4. HU06: dependencias que bloquean y datos opcionales
+
+*Revisión tras las RTF (G4 M-03).* Antes se marcaba HU06 como independiente aunque el índice le asigna siete dependencias. Revisado contra `planificador.py`:
+
+| Historia | ¿Bloquea HU06? | Qué pasa si no existe |
+|---|---|---|
+| `HU01` Asignaturas | Sí (o `HU04`) | Sin asignaturas ni actividades no hay nada que repartir. |
+| `HU04` Tareas, entregas y exámenes | Sí (o `HU01`) | Igual que `HU01`: hace falta al menos una de las dos. |
+| `HU02` Disponibilidad | No | Se usa la franja por defecto (16:00–21:00). |
+| `HU05` Horario de clases | No | No se resta ninguna clase de la franja. |
+| `HU11` Descansos | No | Descanso por defecto de 15 minutos. |
+| `HU12` Dificultad y prioridad | No | Se cuentan como «media». |
+| `HU13` Horas deseadas | No | Objetivo `0`: reparto automático. |
+
+Por eso la *I* queda como `△`. Se mantiene como una sola HU porque ya está terminada y se construyó por partes en el Sprint 5: primero el motor semanal que respeta las clases (`61843cd`, 21/11) y después objetivos semanales, prioridades, bloqueos y franja de concentración (`582ec91`–`f8981dc`, 21–24/11).
 
