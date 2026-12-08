@@ -174,7 +174,7 @@ Para garantizar la coherencia funcional y el cumplimiento de los criterios **INV
   
 - **Historia:** Como usuario, quiero generar automáticamente un plan de estudio semanal de 7 días que respete mis restricciones y reparta mis objetivos según prioridad, dificultad y plazos.
   
-- **Alcance:** Incluye el cálculo automático de sesiones para una ventana de 7 días desde la fecha de inicio elegida, respetando el rango horario configurado (`Desde`/`Hasta`), duración de sesión, descansos (`HU11`), clases y festivos (`HU05`), y bloqueos puntuales por fecha guardados en `localStorage` del navegador. Genera una vista previa semanal persistida en `localStorage` por cuenta (no guarda sesiones individuales en SQLite).
+- **Descripción:** El estudiante puede generar una vista previa de su plan de estudio para siete días a partir de sus asignaturas o de sus tareas y entregas planificables. El plan respeta el rango horario, la duración de sesión y los descansos, así como las clases, los días libres y los bloqueos puntuales que estén registrados. Si los objetivos superan el tiempo disponible, muestra el déficit. El último plan se guarda en el navegador por cuenta, sin guardar sesiones individuales en SQLite.
   
 - **Valor y prioridad:** Muy alto. Es el núcleo funcional de la aplicación; prioridad máxima.
   
@@ -182,12 +182,12 @@ Para garantizar la coherencia funcional y el cumplimiento de los criterios **INV
   
 - **Criterios de aceptación:**
   - **CA01:** El generador asigna primero los objetivos semanales explícitos de asignaturas (`HU13`) y tareas/entregas (`HU04`), evitando clases, días libres (`HU05`), bloqueos puntuales y solapamientos.
-  - **CA02:** Los exámenes vinculados (`HU04`) no añaden minutos propios, pero su proximidad adelanta la preparación de su asignatura; el tiempo libre sobrante se reparte alternando materias y actividades según prioridad/dificultad de asignatura (`HU12`) y urgencia de fecha límite.
-  - **CA03:** Antes de generar, el usuario puede añadir o eliminar franjas ocupadas puntuales (con fecha dentro de los 7 días, inicio, fin y motivo), conservándose en `localStorage` por usuario y mostrándose identificadas en el horario resultante.
+  - **CA02:** Los exámenes vinculados (`HU04`) no añaden minutos propios, pero su proximidad adelanta la preparación de su asignatura; el motor puede asignar sesiones adicionales en huecos libres, ponderando la carga según prioridad y dificultad (`HU12`) y la urgencia de las actividades planificables.
+  - **CA03:** Antes de generar, el usuario puede añadir o eliminar franjas ocupadas puntuales (con fecha dentro de los 7 días, inicio, fin y motivo), conservándose en `localStorage` por usuario y mostrándose identificadas en el horario resultante. Se rechazan intervalos inválidos, fechas fuera de la semana y motivos vacíos.
   - **CA04:** Se respetan la duración de sesión y el descanso entre bloques (`HU11`), mostrando un aviso de déficit de minutos cuando los objetivos superan el tiempo disponible.
   - **CA05:** Al volver a abrir la aplicación en el mismo navegador con la misma cuenta, el usuario recupera su último plan generado y los parámetros con los que lo generó. Al cambiar de cuenta, la aplicación muestra únicamente el plan guardado en ese navegador para la cuenta activa, si lo hay.
     
-- **Evidencias:** Implementado en `main` (`app.py`, `planificador.py`, `static/plan.js`, `templates/index.html`) y verificado en `tests/test_planificador.py`, `tests/test_reparto_horas.py`, `tests/test_objetivos_semanales.py` y `tests/plan.test.js`.
+- **Evidencias:** Implementado en `main` (`backend/planificacion.py`, `planificador.py`, `static/plan.js`, `templates/index.html`) y verificado en `tests/test_planificador.py`, `tests/test_reparto_horas.py`, `tests/test_objetivos_semanales.py` y `tests/plan.test.js`.
 
 #### HU07 — Calendario semanal
 

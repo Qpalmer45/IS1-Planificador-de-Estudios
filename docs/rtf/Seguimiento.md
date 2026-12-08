@@ -10,9 +10,9 @@ Una fila por hallazgo: 19 del Grupo 4 y 31 del Grupo 5. Se conserva la numeraci�
 
 | Estado | Grupo 4 | Grupo 5 |
 |---|---:|---:|
-| Verificado | 8 | 18 |
+| Verificado | 9 | 18 |
 | Justificado con evidencia | 2 | 1 |
-| Corregido pendiente de verificar | 5 | 8 |
+| Corregido pendiente de verificar | 4 | 8 |
 | Por corregir | 2 | 2 |
 | Pendiente de decisión | 2 | 2 |
 | **Total** | **19** | **31** |
@@ -26,7 +26,7 @@ Una fila por hallazgo: 19 del Grupo 4 y 31 del Grupo 5. Se conserva la numeraci�
 | G4-G-03 | Grave | Se hicieron minijuegos y personalización con HU10, HU14 y HU15 pendientes. | Parcialmente justificado | La [decisión de alcance del equipo](../Indice-backlog.md#decisión-de-alcance-de-la-entrega-final) explica por qué se mantienen los minijuegos y la personalización y por qué HU10, HU14 y HU15 pasan a un incremento posterior. | Equipo | 08/12 | Justificado con evidencia |
 | G4-M-01 | Moderado | Actas incompletas y duración irregular de los sprints. | Parcialmente justificado | Reviews, retrospectivas y plannings de S1–S5 reunidos en `docs/entrega-final/` (`596e762`, `1f6be7d`, `a6a6c8b`). Falta explicar por qué el Sprint 2 duró 18 días. | Por asignar | — | Corregido pendiente de verificar |
 | G4-M-02 | Moderado | Estimación en días en lugar de puntos. | Justificado | El equipo mantiene los días. La [reflexión sobre estimaciones](../entrega-final/Reflexion-final-estimaciones-Sprints-1-a-5.md) explica la decisión (`65483cf`). | — | Acta 30/11 | Justificado con evidencia |
-| G4-M-03 | Moderado | INVEST marca HU06 como independiente con siete dependencias. | Se mejorará | El [análisis INVEST](../Analisis-INVEST-Historias-de-Usuario.md) marca ahora la *I* de HU06 como △ y su apartado 4.4 separa lo que bloquea (HU01 o HU04) de los datos opcionales, comprobado en `planificador.py`. El [índice](../Indice-backlog.md) recoge lo mismo. Se mantiene una sola HU porque ya está terminada. | Andrés | — | Corregido pendiente de verificar |
+| G4-M-03 | Moderado | INVEST marca HU06 como independiente con siete dependencias. | Se mejorará | La I de HU06 queda como △. El [apartado 4.4 de INVEST](../Analisis-INVEST-Historias-de-Usuario.md#44-hu06-justificación-de-invest) distingue los datos necesarios para producir sesiones de la configuración opcional. En `73873c5` se comprobó que una asignatura o una tarea sin asignatura generan sesiones, y que sin datos o con solo un examen la semana queda sin sesiones. Pasaron 217 pruebas de Python. | Andrés | 09/12 | Verificado |
 | G4-M-04 | Moderado | R10 mal clasificado, recuento de riesgos prioritarios incoherente, R9 sin plan. | Se mejorará | En [Gestión de riesgos](../entrega-final/Gestión%20de%20riesgos.md): R10 pasa a M, se añade P × C con escala 1–5, el plan cubre los cinco riesgos priorizados (nuevo 5.5 para R9 con señal, responsable y contingencia), la contingencia de R4 pasa a «evitar» y se corrige la numeración. Mismo cambio que G5-29 y G5-30. | Andrés | — | Corregido pendiente de verificar |
 | G4-M-05 | Moderado | Lógica concentrada en `app.py` y consulta obsoleta en recordatorios. | Sin actuación acordada | Se hizo después: rutas repartidas en `backend/` y la consulta obsoleta eliminada. `test_recordatorios_sin_duplicados_y_aislados` comprueba un solo aviso, dentro del plazo y de la propia cuenta. Relacionado con G5-25. | — | Andrés · 08/12 | Verificado |
 | G4-M-06 | Moderado | Importar la aplicación podía tocar la base de desarrollo. | Se mejorará | `tests/run_tests.py` crea una SQLite temporal antes de importar (`f45cf9d`). [tests/README.md](../../tests/README.md) registra el mismo SHA-256 de `todos.db` antes y después de tres ejecuciones. | — | Según tests/README | Verificado |
