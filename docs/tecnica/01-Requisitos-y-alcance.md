@@ -30,7 +30,7 @@ Recorrido disponible: crear una cuenta → añadir asignaturas, temas, clases, t
 | RF12 | Consultar estadísticas de estudio y seguimiento semanal | HU18, HU22, HU24, HU25 | Parcial: hay métricas del panel, no un historial de sesiones estudiadas |
 | RF13 | Gestionar temario y preferencias por asignatura | HU16, HU26 | Implementado: temas, dificultad, prioridad y objetivo semanal |
 | RF14 | Importar horarios por imagen y recibir recordatorios | HU17, HU19 | Parcial: hay recordatorios configurables; no hay importación por imagen |
-| RF15 | Buscar y filtrar To-Dos rápidos | HU28, HU29 | Hay búsqueda y filtros en la interfaz; consultar las HU para su aceptación completa |
+| RF15 | Buscar y filtrar To-Dos rápidos | HU28, HU29 | Parcial: se puede filtrar por estado (Todas, Pendientes y Completadas). La [búsqueda por título (HU29)](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/issues/37) no está implementada. |
 
 En las historias originales están las descripciones, el valor, las estimaciones y los criterios de aceptación: [Historias de usuario](../entrega-final/Historias-de-usuario.md). Para el refinamiento INVEST tenemos [este análisis](../Analisis-INVEST-Historias-de-Usuario.md).
 
