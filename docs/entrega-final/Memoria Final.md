@@ -840,7 +840,7 @@ Para garantizar la coherencia funcional y el cumplimiento de los criterios **INV
 
 - **Issue:** [Issue #51](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/issues/51).
 
-- **Estado:** En revisión (Abierta — estilos aplicados en `main`, pendiente de verificación responsiva completa).
+- **Estado:** En revisión. A 768 px, las métricas se muestran en tres columnas y el criterio de la issue pide dos.
 
 - **Historia:** Como usuario, quiero que el panel principal aproveche el espacio libre a la derecha del menú lateral para consultar las métricas, calendario y herramientas sin grandes franjas vacías.
 
@@ -854,7 +854,7 @@ Para garantizar la coherencia funcional y el cumplimiento de los criterios **INV
   - **CA01:** En pantallas de escritorio, el contenido principal ocupa el ancho disponible a la derecha del menú lateral con márgenes uniformes y sin límites artificiales estrechos.
   - **CA02:** Las tarjetas y módulos del panel se reorganizan de forma adaptable (varias columnas en escritorio, dos en anchuras intermedias y una en móvil) sin solapamientos ni recortes.
   - **CA03:** El diseño mantiene coherencia visual tanto en modo claro como en modo oscuro (`HU40`) y conserva la barra lateral fija en escritorio
-- **Evidencias:** Estilos base integrados en `main` (`static/style.css`); pendiente de completar pruebas automatizadas de distribución y verificación visual en múltiples resoluciones.
+- **Evidencias:** Chromium 158 sobre `bb736c4`. Los módulos se distribuyen sin solaparse a 375, 430, 768, 1366 y 1920 px, en claro y oscuro. A 768 px las métricas quedan en tres columnas. Falta ajustarlas a dos y repetir la prueba.
 
 #### HU42 — Generar y visualizar el horario semanal de estudio automático
 
@@ -935,7 +935,7 @@ Para garantizar la coherencia funcional y el cumplimiento de los criterios **INV
 
 - **Issue:** [Issue #57](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/issues/57) (implementado en `main` el 23/11/2026)
 
-- **Estado:** En revisión. Implementada. Falta comprobar la adaptación a móvil y escritorio (CA03).
+- **Estado:** Terminada. Issue cerrada como completada y tarjeta en Done.
 
 - **Historia:** Como usuario, quiero jugar partidas rápidas de 2048 desde la sección de juegos mentales para despejar la mente entre bloques de estudio.
 
@@ -950,7 +950,7 @@ Para garantizar la coherencia funcional y el cumplimiento de los criterios **INV
   - **CA02:** El marcador actualiza la puntuación actual y conserva la mejor puntuación y el estado de la partida en `localStorage` por usuario.
   - **CA03:** El usuario puede iniciar una nueva partida en cualquier momento y la interfaz se adapta correctamente a escritorio y móvil.
 
-- **Evidencias:** Implementado en `main` (`app.py`, `templates/index.html`, `static/mini-games.js`, `static/style.css`) con pruebas en `tests/test_mini_games.py` y `tests/mini-games.test.js`.
+- **Evidencias:** Implementado en `main` (`backend/juegos.py`, `templates/index.html`, `static/mini-games.js`, `static/style.css`) con pruebas en `tests/test_mini_games.py` y `tests/mini-games.test.js`. Chromium 158 sobre `bb736c4`. Tablero, controles táctiles y teclado, fusión, persistencia, reinicio y récord comprobados en tamaños de móvil, tableta y escritorio.
 
 #### HU47 — Jugar reto de memoria secuencial (Simon)
 
