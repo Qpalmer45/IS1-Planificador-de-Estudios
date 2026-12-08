@@ -1658,6 +1658,12 @@ npm run test:frontend
 
 Para ejecutar solo el backend sin medir cobertura basta con `python tests/run_tests.py`. Cuando se etiquete la versión de entrega, los resultados de esa revisión se recogerán en la [verificación de la release](Verificacion-de-la-release.md).
 
+### 4.5. Qué pasa con los datos al actualizar
+
+Una instalación nueva empieza con las tablas vacías. Para probar una actualización preparamos una base antigua con un usuario, un To-Do ya marcado como completado y una asigntura de dificultad alta. Ejecutamos dos veces la inicialización, igual que si el alumno volviera a arrancar la aplicación después de actualizarla. El caso comprueba que la tarea sigue completada y que la asignatura conserva su dificultad.
+
+Después se guarda un usuario nuevo con su propia tarea y asignatura y se compruban sus fechas de creación. Así cubrimos los dos usos de la misma base: recuperar lo que el alumno ya tenía y seguir guardando datos tras la actualización. [Prueba de migración en SQLite](../../tests/test_app.py)
+
 ## 5. Uso de IA Generativa
 
 ## 6. Descripción del trabajo realizado por cada miembro del grupo
