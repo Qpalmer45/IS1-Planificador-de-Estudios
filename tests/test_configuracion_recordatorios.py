@@ -118,5 +118,22 @@ class ConfiguracionRecordatoriosTests(unittest.TestCase):
         self.assertEqual(datos["recordatorios"][0]["tipo"], "Examen")
         self.assertEqual(datos["recordatorios"][0]["titulo"], "Parcial Cálculo")
 
+    def test_recordatorios_indican_la_asignatura_si_existe(self):
+        """HU19 CA02 (RTF Grupo 5, n.º 18): el aviso muestra la asignatura o null si no tiene."""
+        hoy = backend.hoy_planificador()
+        asig = self.client.post("/api/asignaturas", json={"nombre": "Álgebra"}).get_json()
+        for titulo, extra in (("Hoja 3", {"asignatura_id": asig["id"]}), ("Trámite beca", {})):
+            self.assertEqual(self.client.post("/api/tareas", json={
+                "titulo": titulo, "tipo": "entrega",
+                "fecha_limite": (hoy + timedelta(days=1)).isoformat(),
+                "minutos_estimados": 30, **extra,
+            }).status_code, 201)
+
+        avisos = self.client.get("/api/recordatorios").get_json()["recordatorios"]
+        self.assertEqual(
+            sorted((a["titulo"], a["asignatura"]) for a in avisos),
+            [("Hoja 3", "Álgebra"), ("Trámite beca", None)],
+        )
+
 if __name__ == "__main__":
     unittest.main()

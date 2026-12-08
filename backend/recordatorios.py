@@ -53,10 +53,15 @@ def obtener_recordatorios():
     recordatorios = []
 
     try:
+        # HU19 CA02: cada aviso indica su asignatura si la tiene. El JOIN exige
+        # que la asignatura sea del mismo usuario para no mostrar datos ajenos.
         proximas = db.execute(
-            """SELECT id, tipo, titulo, fecha_limite FROM tareas_planificadas
-               WHERE usuario_id = ? AND fecha_limite BETWEEN ? AND ?
-               ORDER BY fecha_limite, id""",
+            """SELECT t.id, t.tipo, t.titulo, t.fecha_limite, a.nombre AS asignatura
+               FROM tareas_planificadas t
+               LEFT JOIN asignaturas a
+                 ON a.id = t.asignatura_id AND a.usuario_id = t.usuario_id
+               WHERE t.usuario_id = ? AND t.fecha_limite BETWEEN ? AND ?
+               ORDER BY t.fecha_limite, t.id""",
             (usuario_id, hoy.isoformat(), limite_dias.isoformat()),
         )
         for fila in proximas:
@@ -69,6 +74,7 @@ def obtener_recordatorios():
                 "id": f"hu04-{fila['id']}",
                 "tipo": fila["tipo"].capitalize(),
                 "titulo": fila["titulo"],
+                "asignatura": fila["asignatura"],
                 "fecha": fila["fecha_limite"],
                 "dias_restantes": dias,
                 "mensaje": mensaje,

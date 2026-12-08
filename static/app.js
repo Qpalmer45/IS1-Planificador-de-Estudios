@@ -1443,13 +1443,15 @@ async function cargarRecordatorios() {
         contenedor.innerHTML = listaRecordatorios.map(item => {
             const tiempoTexto = item.dias_restantes === 0 ? '¡Hoy!' : `${item.dias_restantes} d`;
             const urgencia = item.urgencia === 'alta' ? 'alta' : item.urgencia === 'media' ? 'media' : 'normal';
+            // HU19 CA02: se muestra la asignatura solo si la actividad tiene una.
+            const asignaturaTexto = item.asignatura ? ` · ${escaparHTML(item.asignatura)}` : '';
 
             return `
                 <div class="recordatorio-item recordatorio-item--${urgencia}">
                     <div>
                         <span class="recordatorio-tipo recordatorio-tipo--${urgencia}">${item.tipo}</span>
                         <h4 class="recordatorio-titulo">${escaparHTML(item.titulo)}</h4>
-                        <small class="recordatorio-detalle">${item.mensaje} — Fecha: ${item.fecha}</small>
+                        <small class="recordatorio-detalle">${item.mensaje} — Fecha: ${item.fecha}${asignaturaTexto}</small>
                     </div>
                     <div>
                         <span class="recordatorio-plazo">${tiempoTexto}</span>
