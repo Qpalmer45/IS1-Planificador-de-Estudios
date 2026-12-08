@@ -61,7 +61,8 @@ La planificación de la Wiki señala mayor número de historias gracias a la exp
 ## Sprint Review y alcance alcanzado
 Según la Wiki, el sprint logró implementar el núcleo de generación y visualización del plan semanal y varias historias de personalización y juegos, con pruebas y ajustes a funcionalidades anteriores. También se trabajó en documentación y resolución de problemas de HU y RTF.
 
-- HU02/HU06/HU07: bloqueo visual de horarios, reparto según objetivos y circunstancias, déficit horario y vista semanal.
+- HU06/HU07: bloqueo visual de horarios, reparto según objetivos y circunstancias, déficit horario y vista semanal.
+- HU02: disponibilidad recurrente por día pendiente. Los bloqueos disponibles son por fecha.
 - HU12/HU13: objetivos semanales, dificultad y prioridad integrados en el reparto.
 - HU16: preferencias de aprendizaje y personalización de perfil/avatar.
 - HU40/HU41: tema visual y aprovechamiento del espacio.

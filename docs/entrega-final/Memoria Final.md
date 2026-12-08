@@ -93,7 +93,7 @@ Para garantizar la coherencia funcional y el cumplimiento de los criterios **INV
 
 - **Issue:** [Issue #2](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/issues/2)
   
-- **Estado:** Preparada (Abierta — pendiente de implementar disponibilidad recurrente por día de la semana)
+- **Estado:** Preparada. Issue abierta. Pendiente de implementar la disponibilidad recurrente por día de la semana.
  
 - **Historia:** Como usuario, quiero definir mi disponibilidad semanal recurrente mediante franjas horarias por día de la semana para que la aplicación sepa cuándo puedo estudiar habitualmente.
  
@@ -261,7 +261,7 @@ Para garantizar la coherencia funcional y el cumplimiento de los criterios **INV
 
 - **Issue:** [Issue #11](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/issues/11)
   
-- **Estado:** Terminada (Implementada y verificada en `main`; actualizar estado en GitHub)
+- **Estado:** Terminada. Issue cerrada como completada tras verificar sus criterios.
   
 - **Historia:** Como usuario, quiero configurar la duración de los descansos entre sesiones de estudio para adaptar el plan a mi ritmo.
   
@@ -914,7 +914,7 @@ Para garantizar la coherencia funcional y el cumplimiento de los criterios **INV
 
 - **Issue:** [Issue #56](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/issues/56) (implementado en `main` el 23/11/2026)
 
-- **Estado:** Terminada (Implementada en `main`; pendiente verificar integración en `npm run test:frontend`)
+- **Estado:** Terminada. Issue cerrada como completada tras verificar sus criterios.
 
 - **Historia:** Como usuario, quiero resolver un Sudoku diario desde la sección de juegos mentales para ejercitar el razonamiento lógico en mis descansos de estudio.
 
@@ -935,7 +935,7 @@ Para garantizar la coherencia funcional y el cumplimiento de los criterios **INV
 
 - **Issue:** [Issue #57](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/issues/57) (implementado en `main` el 23/11/2026)
 
-- **Estado:** Terminada (Implementada en `main`; pendiente verificar integración en `npm run test:frontend`)
+- **Estado:** En revisión. Implementada. Falta comprobar la adaptación a móvil y escritorio (CA03).
 
 - **Historia:** Como usuario, quiero jugar partidas rápidas de 2048 desde la sección de juegos mentales para despejar la mente entre bloques de estudio.
 
@@ -956,7 +956,7 @@ Para garantizar la coherencia funcional y el cumplimiento de los criterios **INV
 
 - **Issue:** [Issue #58](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/issues/58) (implementado en `main` el 23/11/2026)
 
-- **Estado:** Terminada (Implementada en `main`; pendiente verificar integración en `npm run test:frontend`)
+- **Estado:** Terminada. Issue cerrada como completada tras verificar sus criterios.
 
 - **Historia:** Como usuario, quiero entrenar mi memoria a corto plazo mediante secuencias progresivas de colores (Simon) en la sección de juegos mentales.
 
@@ -1097,7 +1097,8 @@ Durante este Sprint se han implementado las historias de usuario HU01 y HU23 sob
 
 * **Logros alcanzados:** se consiguieron implementar distintas funcionalidades a la aplicación web a partir de lo planeado al principio del Sprint, incluyendo una que podría verse cómo una de gran importancia (generación de un plan de estudio), y adaptar algunas pasadas para que no hubiese problemas, todo cono sus respectivas pruebas unitarias. También se avanzó en la documentación, sobre todo en la resolución de problemas en las historias de usuario y el RTF propuesto por otro grupo:
   * **Revisión de antiguas HU implementadas:** se corrigieron algunos errores encontrados de algunas funcionalidades implementadas anteriormente para que funcionasen correctamente con las nuevas.
-  * **HU02 / HU06 / HU07 (Disponibilidad semanal, generación automática del plan y calendario semanal):** Implementado el selector visual de bloqueos horarios semanales, el reparto automático de horas según objetivos por asignatura, prioridad, dificultad y proximidad de exámenes/entregas, el cálculo de déficits de tiempo y la visualización del plan semanal en el panel de **Inicio** con persistencia en `localStorage` (se guarda tras salir de la aplicación).
+  * **HU06 / HU07 (Generación automática del plan y calendario semanal):** Implementado el selector visual de bloqueos horarios semanales, el reparto automático de horas según objetivos por asignatura, prioridad, dificultad y proximidad de exámenes/entregas, el cálculo de déficits de tiempo y la visualización del plan semanal en el panel de **Inicio** con persistencia en `localStorage` (se guarda tras salir de la aplicación).
+  * **HU02 (Disponibilidad semanal):** Sigue pendiente la configuración de franjas recurrentes por día. Los bloqueos de esta versión corresponden a fechas concretas.
   * **HU12 / HU13 (Dificultad, prioridad y horas deseadas por asignatura):** Integración de los objetivos semanales por asignatura (en minutos) como prioridad en el reparto de horas antes de distribuir los huecos sobrantes según dificultad y prioridad.
   * **HU16 (Perfil y preferencias de aprendizaje):** Añadido el selector de avatar con banderas de países/territorios y escudos de ligas de fútbol mediante.
   * **HU19 (Recordatorios):** Incorporada la configuración personalizada de antelación de avisos (0, 1, 3, 7, 14, 30 o 60 días).
@@ -1700,7 +1701,8 @@ La planificación de la Wiki señala mayor número de historias gracias a la exp
 ##### Sprint Review y alcance alcanzado
 Según la Wiki, el sprint logró implementar el núcleo de generación y visualización del plan semanal y varias historias de personalización y juegos, con pruebas y ajustes a funcionalidades anteriores. También se trabajó en documentación y resolución de problemas de HU y RTF.
 
-- HU02/HU06/HU07: bloqueo visual de horarios, reparto según objetivos y circunstancias, déficit horario y vista semanal.
+- HU06/HU07: bloqueo visual de horarios, reparto según objetivos y circunstancias, déficit horario y vista semanal.
+- HU02: disponibilidad recurrente por día pendiente. Los bloqueos disponibles son por fecha.
 - HU12/HU13: objetivos semanales, dificultad y prioridad integrados en el reparto.
 - HU16: preferencias de aprendizaje y personalización de perfil/avatar.
 - HU40/HU41: tema visual y aprovechamiento del espacio.

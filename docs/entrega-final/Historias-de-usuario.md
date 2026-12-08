@@ -46,7 +46,7 @@ Para garantizar la coherencia funcional y el cumplimiento de los criterios **INV
 
 - **Issue:** [Issue #2](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/issues/2)
   
-- **Estado:** Preparada. Pendiente de implementar la disponibilidad recurrente por día de la semana.
+- **Estado:** Preparada. Issue abierta. Pendiente de implementar la disponibilidad recurrente por día de la semana.
  
 - **Historia:** Como usuario, quiero definir mi disponibilidad semanal recurrente mediante franjas horarias por día de la semana para que la aplicación sepa cuándo puedo estudiar habitualmente.
  
@@ -214,7 +214,7 @@ Para garantizar la coherencia funcional y el cumplimiento de los criterios **INV
 
 - **Issue:** [Issue #11](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/issues/11)
   
-- **Estado:** Terminada (Implementada y verificada en `main`; actualizar estado en GitHub)
+- **Estado:** Terminada. Issue cerrada como completada tras verificar sus criterios.
   
 - **Historia:** Como usuario, quiero configurar la duración de los descansos entre sesiones de estudio para adaptar el plan a mi ritmo.
   
@@ -867,7 +867,7 @@ Para garantizar la coherencia funcional y el cumplimiento de los criterios **INV
 
 - **Issue:** [Issue #56](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/issues/56) (implementado en `main` el 23/11/2026)
 
-- **Estado:** Terminada (Implementada en `main`; pendiente verificar integración en `npm run test:frontend`)
+- **Estado:** Terminada. Issue cerrada como completada tras verificar sus criterios.
 
 - **Historia:** Como usuario, quiero resolver un Sudoku diario desde la sección de juegos mentales para ejercitar el razonamiento lógico en mis descansos de estudio.
 
@@ -888,7 +888,7 @@ Para garantizar la coherencia funcional y el cumplimiento de los criterios **INV
 
 - **Issue:** [Issue #57](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/issues/57) (implementado en `main` el 23/11/2026)
 
-- **Estado:** Terminada (Implementada en `main`; pendiente verificar integración en `npm run test:frontend`)
+- **Estado:** En revisión. Implementada. Falta comprobar la adaptación a móvil y escritorio (CA03).
 
 - **Historia:** Como usuario, quiero jugar partidas rápidas de 2048 desde la sección de juegos mentales para despejar la mente entre bloques de estudio.
 
@@ -909,7 +909,7 @@ Para garantizar la coherencia funcional y el cumplimiento de los criterios **INV
 
 - **Issue:** [Issue #58](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/issues/58) (implementado en `main` el 23/11/2026)
 
-- **Estado:** Terminada (Implementada en `main`; pendiente verificar integración en `npm run test:frontend`)
+- **Estado:** Terminada. Issue cerrada como completada tras verificar sus criterios.
 
 - **Historia:** Como usuario, quiero entrenar mi memoria a corto plazo mediante secuencias progresivas de colores (Simon) en la sección de juegos mentales.
 
