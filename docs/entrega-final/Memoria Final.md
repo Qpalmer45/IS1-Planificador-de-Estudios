@@ -1954,11 +1954,21 @@ Para asegurar que este documento no quede en el olvido, la monitorización y act
 
 ### 3.2. Revisiones técnicas formales
 
-## 4. Código
+## 4. Reflexión sobre las estimaciones
+
+Al inicio del proyecto estimamos las historias en días, con un único valor y sin distinguir claramente entre días de calendario y esfuerzo efectivo de una persona. Como todavía no teníamos datos históricos del equipo, aquellas cifras fueron aproximaciones intuitivas. Además, tendimos a centrarnos en la implementación y a infravalorar el tiempo de análisis, integración, pruebas, depuración y documentación.
+
+La experiencia de los sprints mostró las consecuencias de estas limitaciones. En el Sprint 2 se completaron tres de las cinco historias seleccionadas y HU01 y HU23 se trasladaron al Sprint 3. En el Sprint 3, con un alcance más reducido de dos historias, se terminaron ambas. En el Sprint 4 se completaron cinco de las seis historias y HU07 pasó al Sprint 5. Para el Sprint 5 se seleccionaron diez historias con una estimación conjunta de 15 días de esfuerzo; ese total no equivale a días de calendario ni permite calcular por sí solo el error de estimación.
+
+La complejidad del planificador y las dependencias entre funcionalidades también resultaron difíciles de anticipar. El refinamiento posterior de las historias con INVEST ayudó a identificar solapamientos, acotar el alcance y hacer más visibles las dependencias. Aun así, no registramos sistemáticamente las horas reales dedicadas a cada historia, por lo que no podemos calcular con precisión cuánto se desvió cada estimación ni atribuir las diferencias únicamente al tamaño de las historias.
+
+Para futuros proyectos, estimaríamos después de refinar las historias y descomponerlas en tareas de análisis, diseño, implementación, pruebas e integración. Usaríamos una unidad de esfuerzo acordada, registraríamos la estimación y el tiempo real con esa misma unidad, y revisaríamos las diferencias en cada retrospectiva. También incorporaríamos explícitamente la capacidad disponible del equipo y un margen para incertidumbre e integración. La reflexión detallada, con el análisis de cada sprint y las propuestas metodológicas, está en [Reflexión final sobre las estimaciones de los Sprints 1–5](Reflexion-final-estimaciones-Sprints-1-a-5.md).
+
+## 5. Código
 
 Al probar el planificador nos interesaba comprobar tres cosas: cómo reparte las horas, qué datos guarda la aplicación y qué horario acaba viendo el usuario. Un fallo en cualquiera de las tres puede dejar un plan que a primera vista parece correcto. Por eso usamos pruebas distintas para cada parte.
 
-### 4.1. Cómo elegimos los casos de prueba
+### 5.1. Cómo elegimos los casos de prueba
 
 Para el **reparto de horas** escogimos ejemplos cuyo resultado pudiéramos calcular a mano. En uno de ellos una asignatura necesita 600 minutos y solo hay una hora libre al día durante una semana. Al llamar al generador comprobamos dos cantidades con `unittest`: que asigna 420 minutos y que deja 180 pendientes. Si solo mirásemos que ha generado siete días, se nos podría pasar un error en la suma. [Pruebas del reparto](../../tests/test_reparto_horas.py)
 
@@ -1966,13 +1976,13 @@ Para las **rutas de Flask** usamos su cliente de pruebas y una base SQLite tempo
 
 Para la **interfaz** usamos Jest y jsdom. Podemos preparar las respuestas que recibiría el navegador y comprobar qué ocurre al interactuar con la página. Por ejemplo, si el alumno ya tiene un horario y falla la petición para generar otro, debe seguir viendo el anterior. Otro caso comprueba que al recargar la página recupera tanto el horario como los parámetros que eligió. La tabla de trazabilidad recoge las HU que revisamos y el nombre del test donde se puede comprobar cada caso. [Pruebas de la interfaz](../../tests/plan.test.js) · [Tabla de HU y pruebas](04-Codigo-y-pruebas.md#trazabilidad-entre-historias-y-pruebas)
 
-### 4.2. Cómo usamos las pruebas durante el proyecto
+### 5.2. Cómo usamos las pruebas durante el proyecto
 
 Al añadir los descansos al calendario tuvimos que distinguir dos situaciones que se parecen en pantalla. Si hay dos sesiones seguidas, debe aparecer el descanso entre ellas. Si después de la primera sesión hay un bloqueo, mostrar ahí otro descanso daría una idea equivocada del horario. Dejamos un caso para cada situación. Más adelante, al incorporar el color automático de las asignaturas, ajustamos las pruebas de edición para comprobar también el valor del color que el formulario enviaba al servidor. [Descansos](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/f055f10) · [Edición de asignaturas](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/4e996cb)
 
 La revisión técnica también nos llevó a cambiar la forma de arrancar las pruebas. Como Flask puede inicializar la base de datos al importar la aplicación, la ruta de SQLite debe estar configurada **antes** de cargar los tests. El ejecutor crea una carpeta temporal, configura la ruta y comprueba que Flask está usando ese archivo. Así podemos repetir la suite sin tocar la base de desarrollo. [Corrección del aislamiento](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/f45cf9d) · [Ejecutor de pruebas](../../tests/run_tests.py)
 
-### 4.3. Resultados y límites
+### 5.3. Resultados y límites
 
 El 8 de diciembre quedaron registradas dos ejecuciones. Indicamos el commit en cada fila para que se pueda localizar el código exacto que se probó. [Registro de ejecuciones](../../tests/README.md#resultados-registrados)
 
@@ -1985,7 +1995,7 @@ La medición incluye `app.py`, `planificador.py` y los módulos de `backend/`. E
 
 Al revisar los tests encontramos un ejemplo de por qué conviene leer también las comprobaciones. En el reto de ajedrez hay un caso llamado «fallo de la API se muestra al usuario». Prepara una respuesta fallida y termina sin comprobar qué mensaje aparece. Aunque Jest lo cuenta entre los aprobados, queda pendiente verificar ese mensaje. Ademas, jsdom simula la página: para comprobar cómo se ve en un navegador real hace falta abrir la aplicación. [Prueba del reto de ajedrez](../../tests/daily-chess.test.js)
 
-### 4.4. Cómo repetir las pruebas
+### 5.4. Cómo repetir las pruebas
 
 Desde la raíz del proyecto, con el entorno virtual de Python activado y Node.js 20 o posterior:
 
@@ -1999,12 +2009,12 @@ npm run test:frontend
 
 Para ejecutar solo el backend sin medir cobertura basta con `python tests/run_tests.py`. Cuando se etiquete la versión de entrega, los resultados de esa revisión se recogerán en la [verificación de la release](Verificacion-de-la-release.md).
 
-### 4.5. Qué pasa con los datos al actualizar
+### 5.5. Qué pasa con los datos al actualizar
 
 Una instalación nueva empieza con las tablas vacías. Para probar una actualización preparamos una base antigua con un usuario, un To-Do ya marcado como completado y una asigntura de dificultad alta. Ejecutamos dos veces la inicialización, igual que si el alumno volviera a arrancar la aplicación después de actualizarla. El caso comprueba que la tarea sigue completada y que la asignatura conserva su dificultad.
 
 Después se guarda un usuario nuevo con su propia tarea y asignatura y se compruban sus fechas de creación. Así cubrimos los dos usos de la misma base: recuperar lo que el alumno ya tenía y seguir guardando datos tras la actualización. [Prueba de migración en SQLite](../../tests/test_app.py)
 
-## 5. Uso de IA Generativa
+## 6. Uso de IA Generativa
 
-## 6. Descripción del trabajo realizado por cada miembro del grupo
+## 7. Descripción del trabajo realizado por cada miembro del grupo
