@@ -1,0 +1,1 @@
+Documento a rellenar como memoria final a entregar juntando todos los apartados individuales que se están desarrollando por separado (HU, sprint reviews, uso de IA, etc).
