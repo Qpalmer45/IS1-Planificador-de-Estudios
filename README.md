@@ -98,7 +98,7 @@ Abre la carpeta `IS1-Planificador-de-Estudios` en VS Code, abre la terminal y ej
 Las pruebas del backend usan `unittest` y no requieren instalar Node.js:
 
 ```powershell
-.\.venv\Scripts\python.exe -m unittest discover -s tests -p "test_*.py" -v
+.\.venv\Scripts\python.exe tests/run_tests.py
 ```
 
 Para las pruebas del frontend sí necesitas **Node.js 20 o posterior**. Desde la raíz del repositorio:

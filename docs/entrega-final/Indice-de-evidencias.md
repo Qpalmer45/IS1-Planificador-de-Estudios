@@ -1,6 +1,6 @@
 # Índice de evidencias de la entrega final
 
-**Ingeniería del Software I · DGMAT · Grupo 6 · 2026–27.** Ruta de lectura para montar y comprobar la memoria. Sigue los apartados del documento «Instrucciones para la Entrega del Proyecto de Ingeniería del Software I - DGMAT» (1 de diciembre de 2026). No sustituye a la memoria final.
+**Ingeniería del Software I · DGMAT · Grupo 6 · 2026–27.** Ruta de lectura para montar y comprobar la memoria. Sigue los apartados del documento «Instrucciones para la Entrega del Proyecto de Ingeniería del Software I - DGMAT» (1 de diciembre de 2026). La [memoria final](Memoria%20Final.md) reúne los apartados de entrega.
 
 | Apartado | Evidencias de partida | Qué debe quedar en la memoria |
 |---|---|---|
@@ -14,6 +14,8 @@
 | 4 Código y pruebas | [Apartado de la memoria: diseño, uso y resultados de pruebas](04-Codigo-y-pruebas.md), [Documentación técnica](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/tree/71afe39b8b328c2b9cf9e389a8bb32c5b976f55f/docs/tecnica), [verificación de release](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/blob/main/docs/entrega-final/Verificacion-de-la-release.md) | Identificar etiqueta y SHA. Describir las herramientas de pruebas, su diseño, cobertura, uso y limitaciones, con el resultado de la candidata. |
 | 5 IA | [Uso de IA documentado en el Sprint 2](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/wiki/Sprint-2#sprint-review) | Incluir usos de código y gestión, decisiones de revisión y extractos anonimizados si corresponde. |
 | 6 Contribución individual | [Equipo](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/blob/71afe39b8b328c2b9cf9e389a8bb32c5b976f55f/README.md#equipo), [commits](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commits/main/), issues, wiki y actas | Añadir una ficha específica por integrante con actividad, aporte concreto, resultado y evidencia. |
+
+La numeración de la tabla sigue el enunciado. En la memoria, la reflexión sobre estimaciones ocupa el apartado 4, el código el 5, el uso de IA el 6 y las contribuciones individuales el 7.
 
 ## Cómo acreditar las aportaciones individuales
 

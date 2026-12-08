@@ -70,7 +70,7 @@ Para verificar la integridad del código mediante las baterías de pruebas unita
 
 ### Pruebas del Backend (`unittest`)
 ```powershell
-.\.venv\Scripts\python.exe -m unittest discover -s tests -p "test_*.py" -v
+.\.venv\Scripts\python.exe tests/run_tests.py
 ```
 **Resultado esperado:** Ejecución de todos los módulos `test_*.py`, incluidos planificación, recordatorios, escudos y ajedrez, con estado final `OK`.
 
@@ -79,12 +79,12 @@ Para verificar la integridad del código mediante las baterías de pruebas unita
 npm.cmd install --no-package-lock
 npm.cmd run test:frontend
 ```
-**Resultado esperado:** Ocho suites Jest superadas (`PASS`). Las respuestas del frontend están simuladas; esto no comprueba proveedores externos en vivo.
+**Resultado esperado:** Todas las suites descubiertas por Jest deben pasar. Consulta los [resultados por versión](../tests/README.md#resultados-registrados). Las respuestas del frontend están simuladas; esto no comprueba proveedores externos en vivo.
 
 ---
 
 ## 6. Documentación adicional del repositorio
 
 - `README.md`: Visión general del proyecto, pila tecnológica y estado por Sprints.
-- `docs/Historias-de-usuario.md`: Definición y criterios de aceptación del Product Backlog.
+- [Catálogo de historias](entrega-final/Historias-de-usuario.md): Definición y criterios de aceptación del Product Backlog.
 - `docs/tecnica/README.md`: Documentación técnica detallada (arquitectura, modelo de datos SQLite y endpoints REST).
