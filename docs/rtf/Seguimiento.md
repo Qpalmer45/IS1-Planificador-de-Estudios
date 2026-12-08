@@ -1,0 +1,78 @@
+# Seguimiento de las RTF recibidas
+
+Una fila por hallazgo: 19 del Grupo 4 y 31 del Grupo 5. Se conserva la numeración de cada informe. Cuando un mismo cambio resuelve dos entradas, ambas se enlazan entre sí. Los originales y las actas están en el [índice de RTF](README.md).
+
+**Estados:** pendiente de decisión · por corregir · corregido pendiente de verificar · verificado · justificado con evidencia · aplazado con motivo. «Aceptada» en el acta no significa corregida: la tarea sigue abierta hasta que haya evidencia.
+
+**Última revisión del registro:** 08/12/2026 sobre `main` en `eb3ecc7`. Ese día pasaron 217 pruebas de Python y 166 de Jest (10 suites). Cuando el responsable de una fila no consta en las actas, figura «por asignar».
+
+## Resumen
+
+| Estado | Grupo 4 | Grupo 5 |
+|---|---:|---:|
+| Verificado | 7 | 18 |
+| Justificado con evidencia | 1 | 1 |
+| Corregido pendiente de verificar | 1 | 3 |
+| Por corregir | 6 | 7 |
+| Pendiente de decisión | 4 | 2 |
+| **Total** | **19** | **31** |
+
+## Grupo 4 · informe del 29/11 sobre `6169443` · acta del 30/11
+
+| ID | Gravedad | Síntoma | Postura en el acta | Acción y evidencia | Responsable | Verificado | Estado |
+|---|---|---|---|---|---|---|---|
+| G4-G-01 | Grave | No se puede acreditar la revisión por otro integrante ni reproducir cada entrega. | Justificado | Existen las etiquetas `sprint-1` a `sprint-4` y la PR #30 como ejemplo de revisión. Falta la etiqueta del Sprint 5 y registrar en el Sprint Final una revisión por compañero con su SHA. Relacionado con G5-14. | Por asignar | — | Por corregir |
+| G4-G-02 | Grave | Una HU tiene estados distintos en la issue, la ficha y la wiki (p. ej. HU02). | Se modificará | Índice único del backlog (`a470f33`); HU09 cerrada como duplicada de HU07 (#9, 08/12). Falta que el PO decida el estado de HU02, HU11, HU16 y HU45–HU47. | PO | — | Pendiente de decisión |
+| G4-G-03 | Grave | Se hicieron minijuegos y personalización con HU10, HU14 y HU15 pendientes. | Parcialmente justificado | [HU fuera de la entrega](../entrega-final/HU-fuera-de-la-entrega.md) recoge lo que no entra. Falta la decisión del PO sobre la prioridad de HU10, HU14 y HU15 frente a los extras. | PO | — | Pendiente de decisión |
+| G4-M-01 | Moderado | Actas incompletas y duración irregular de los sprints. | Parcialmente justificado | Reviews, retrospectivas y plannings de S1–S5 reunidos en `docs/entrega-final/` (`596e762`, `1f6be7d`, `a6a6c8b`). Falta explicar por qué el Sprint 2 duró 18 días. | Por asignar | — | Corregido pendiente de verificar |
+| G4-M-02 | Moderado | Estimación en días en lugar de puntos. | Justificado | El equipo mantiene los días. La [reflexión sobre estimaciones](../entrega-final/Reflexion-final-estimaciones-Sprints-1-a-5.md) explica la decisión (`65483cf`). | — | Acta 30/11 | Justificado con evidencia |
+| G4-M-03 | Moderado | INVEST marca HU06 como independiente con siete dependencias. | Se mejorará | El [análisis INVEST](../Analisis-INVEST-Historias-de-Usuario.md) sigue marcando HU06 con todo ✅ (última edición `6169443`). Hay que separar dependencias que bloquean de datos opcionales. | Por asignar | — | Por corregir |
+| G4-M-04 | Moderado | R10 mal clasificado, recuento de riesgos prioritarios incoherente, R9 sin plan. | Se mejorará | En [Gestión de riesgos](../entrega-final/Gestión%20de%20riesgos.md) R10 sigue como «L» (Remoto × Crítico). Falta recalcularlo con la matriz, unificar el recuento y completar R9. Mismo trabajo que G5-29 y G5-30. | Por asignar | — | Por corregir |
+| G4-M-05 | Moderado | Lógica concentrada en `app.py` y consulta obsoleta en recordatorios. | Sin actuación acordada | Se hizo después: rutas repartidas en `backend/` y la consulta obsoleta eliminada. `test_recordatorios_sin_duplicados_y_aislados` comprueba un solo aviso, dentro del plazo y de la propia cuenta. Relacionado con G5-25. | — | Andrés · 08/12 | Verificado |
+| G4-M-06 | Moderado | Importar la aplicación podía tocar la base de desarrollo. | Se mejorará | `tests/run_tests.py` crea una SQLite temporal antes de importar (`f45cf9d`). [tests/README.md](../../tests/README.md) registra el mismo SHA-256 de `todos.db` antes y después de tres ejecuciones. | — | Según tests/README | Verificado |
+| G4-M-07 | Moderado | Requisitos no funcionales sin criterio medible. | Sin actuación acordada | Sin cambios. El equipo debe decidir si fija métrica y umbral o lo deja fuera de la entrega con motivo. | Equipo | — | Pendiente de decisión |
+| G4-L-01 | Leve | Jest no ejecutaba los minijuegos. | Se atenderá | `npm run test:frontend` descubre los 10 archivos `*.test.js`, incluido `mini-games.test.js`. Mismo cambio que G5-19. | — | Andrés · 08/12 | Verificado |
+| G4-L-02 | Leve | Se alternan nombres del producto. | Se atenderá | La interfaz se llama «StudyPlan» (`templates/index.html`, `login.html`) y los documentos «Planificador de Estudios». Falta decidir el nombre oficial. | Equipo | — | Pendiente de decisión |
+| G4-L-03 | Leve | Las cifras de pruebas difieren entre documentos. | Se atenderá | [tests/README.md](../../tests/README.md) es la tabla de referencia. Falta registrar allí la ejecución de la versión candidata final con fecha y SHA. Mismo trabajo que G5-20. | Por asignar | — | Por corregir |
+| G4-L-04 | Leve | Clave de sesión en el código y depuración activada. | Se atenderá | La clave se lee de `FLASK_SECRET_KEY` y la depuración solo se activa con `FLASK_DEBUG=1` (`74b808c`). Mismo cambio que G5-07 y G5-09. | Andrés | Andrés · 08/12 | Verificado |
+| G4-L-05 | Leve | La portada de la wiki no lleva a la documentación. | Se atenderá | Home enlaza sprints, HU, riesgos, pruebas y RTF. Falta arreglar el enlace al catálogo de HU, que se movió a `docs/entrega-final/`. Relacionado con G5-31. | Por asignar | — | Por corregir |
+| G4-L-06 | Leve | Asignaturas duplicadas y nombres largos. | Se atenderá | 409 si el nombre ya existe en la cuenta y máximo de 100 caracteres al crear y renombrar. Pruebas `test_longitud_del_nombre_al_crear_y_renombrar_asignaturas` y `test_renombrar_no_duplica_ni_modifica_otros_campos_si_hay_conflicto`. Mismo cambio que G5-16. | — | Andrés · 08/12 | Verificado |
+| G4-L-07 | Leve | Se recortaban los espacios de la contraseña. | Se atenderá | `backend/auth.py` usa la contraseña literal. Prueba `test_registro_y_login_respetan_los_espacios_de_la_contrasena`. Mismo cambio que G5-26. | — | Andrés · 08/12 | Verificado |
+| G4-L-08 | Leve | #34 y #35 seguían abiertas. | Ya corregido | Cerradas el 08/12 con el commit y la prueba de cada una en el comentario. | Andrés | Andrés · 08/12 | Verificado |
+| G4-L-09 | Leve | Muchos commits en una sola cuenta y en pocos días. | Se atenderá | Se resolverá con las fichas individuales del apartado 6 de la memoria. Mismo trabajo que G5-15. | Cada integrante | — | Por corregir |
+
+## Grupo 5 · informe del 22/11 sobre `4e14f3a` · acta del 30/11 sobre `1654226`
+
+| N.º | Gravedad | Síntoma | Postura en el acta | Acción y evidencia | Responsable | Verificado | Estado |
+|---|---|---|---|---|---|---|---|
+| G5-01 | Crítica | La sección de actividades falla. | Aceptada | Error de JavaScript corregido en `c3de7ba`; altas, ediciones y bajas comprobadas en Chromium según el acta. Falta repetir la prueba en el navegador sobre la versión candidata. | Por asignar | Acta 30/11 | Corregido pendiente de verificar |
+| G5-02 | Importante | Fallan pruebas del backend. | Aceptada | Pasan las 217 pruebas de Python. | — | Andrés · 08/12 | Verificado |
+| G5-03 | Importante | La prueba de tareas no ejecuta el módulo. | Aceptada | La prueba actual ejecuta el módulo y comprueba el alta y el cambio de asignatura. Pasan las 166 pruebas de Jest. | — | Andrés · 08/12 | Verificado |
+| G5-04 | Importante | Borrar una asignatura deja referencias huérfanas. | Aceptada | El borrado devuelve 409 si la asignatura tiene exámenes (`test_borrar_asignatura_con_examen_devuelve_409_sin_cambios`) y conserva las tareas sin asignatura. Falta probarlo sobre una copia de una base antigua. | Por asignar | — | Corregido pendiente de verificar |
+| G5-05 | Importante | HU12 pide prioridad en tareas. | Aceptada con matiz | README alineado: la prioridad es de las asignaturas, las tareas se ordenan por fecha y la de los To-Dos es solo visual (`c27d650`). | Andrés | Andrés · 08/12 | Verificado |
+| G5-06 | Importante | HU03 pide la importancia del examen. | Justificada | HU04 absorbió HU03; el examen usa el objetivo semanal de su asignatura y la proximidad de la fecha (ficha de HU03). | — | Acta 30/11 | Justificado con evidencia |
+| G5-07 | Importante | Clave de sesión pública. | Aceptada | Ver G4-L-04 (`74b808c`). La clave antigua no debe usarse en ningún servidor. | Andrés | Andrés · 08/12 | Verificado |
+| G5-08 | Importante | El plan supera el objetivo de 95 min. | Aceptada con matiz | El PO debe decidir si el objetivo semanal es un mínimo o un tope. Después hay que repetir el ejemplo (7 días de 16:00 a 21:00, bloques de 60, descansos de 15) y un caso con déficit. | PO | — | Pendiente de decisión |
+| G5-09 | Importante | Depuración activa al arrancar. | Aceptada con matiz | Ver G4-L-04 (`74b808c`). | Andrés | Andrés · 08/12 | Verificado |
+| G5-10 | Importante | Rutas de la API sin documentar. | Aceptada | Añadidas preferencias, Sudoku y configuración de juegos al [manual de la API](../tecnica/04-API.md) (`c27d650`). Todas las rutas de `backend/` están documentadas. | Andrés | Andrés · 08/12 | Verificado |
+| G5-11 | Importante | Retrospectiva del Sprint 3 vacía. | Aceptada | Completada el 29/11 y recogida en [Sprint retrospectives](../entrega-final/Sprint%20retrospectives.md). | — | Andrés · 08/12 | Verificado |
+| G5-12 | Importante | Sprint 5 sin planificación ni backlog. | Aceptada | [Backlog del Sprint 5](../sprint-backlogs/Sprint-5-Backlog.md) y [Sprint plannings](../entrega-final/Sprint%20plannings.md). | — | Andrés · 08/12 | Verificado |
+| G5-13 | Importante | La review del Sprint 4 mezcla entregas. | Aceptada con matiz | La memoria identifica qué parte de HU07 pasó del Sprint 4 al 5 (`eda82fc`). Falta que otro integrante compruebe la review del Sprint 4 contra la etiqueta `sprint-4`. | Por asignar | — | Corregido pendiente de verificar |
+| G5-14 | Importante | Falta evidencia de la definición de terminado. | Aceptada con matiz | Ver G4-G-01: falta una revisión previa a integrar, acreditada en el Sprint Final. | Por asignar | — | Por corregir |
+| G5-15 | Importante | Una cuenta concentra el 88 % de los commits. | Aceptada con matiz | Ver G4-L-09: fichas individuales en la memoria. | Cada integrante | — | Por corregir |
+| G5-16 | Leve | Asignaturas duplicadas. | Aceptada con matiz | Ver G4-L-06. | — | Andrés · 08/12 | Verificado |
+| G5-17 | Leve | El plan figura como «Próximamente» en Inicio. | Aceptada con matiz | La tarjeta muestra «Disponible» y abre el planificador (`c27d650`). | Andrés | Andrés · 08/12 | Verificado |
+| G5-18 | Leve | HU19 no avisa de sesiones; falta la asignatura en el aviso. | Justificada (alcance) | El alcance vigente de HU19 son actividades, no sesiones. Para CA02, cada aviso muestra ahora su asignatura si la tiene (`eb3ecc7`, prueba `test_recordatorios_indican_la_asignatura_si_existe`). | Andrés | Andrés · 08/12 | Verificado |
+| G5-19 | Leve | El script de Jest omite pruebas. | Aceptada | Ver G4-L-01. | — | Andrés · 08/12 | Verificado |
+| G5-20 | Leve | Recuentos de pruebas desactualizados. | Aceptada | Ver G4-L-03: actualizar tests/README.md con la versión candidata. | Por asignar | — | Por corregir |
+| G5-21 | Leve | Cuesta vincular pruebas con historias. | Aceptada con matiz | El [apartado 4 de la memoria](../entrega-final/04-Codigo-y-pruebas.md) relaciona partes del producto con sus pruebas. Falta la tabla HU / criterio → prueba → resultado que pide la guía. | Por asignar | — | Por corregir |
+| G5-22 | Leve | Tablas SQLite sin documentar. | Aceptada | Añadida `preferencias_estudio` al [manual de la base de datos](../tecnica/03-Base-de-datos.md): están las nueve tablas (`c27d650`). | Andrés | Andrés · 08/12 | Verificado |
+| G5-23 | Leve | Ninguna issue cerrada. | Aceptada | El 08/12 hay 30 issues cerradas, cada una con su motivo. | — | Andrés · 08/12 | Verificado |
+| G5-24 | Leve | El README omite HU03 y HU06. | Aceptada | README cita HU03 (absorbida en HU04) y HU06 (`c27d650`). | Andrés | Andrés · 08/12 | Verificado |
+| G5-25 | Leve | Backend concentrado en un archivo. | Aceptada con matiz | Ver G4-M-05: blueprints en `backend/`. | — | Andrés · 08/12 | Verificado |
+| G5-26 | Leve | Se recortan espacios de las contraseñas. | Aceptada | Ver G4-L-07. | — | Andrés · 08/12 | Verificado |
+| G5-27 | Leve | Escudos de ESPN sin historia. | Aceptada | La función tiene documentación y pruebas, pero ninguna HU. El equipo debe decidir si se vincula al avatar (personalización visual) o se registra como mejora sin HU. | Equipo | — | Pendiente de decisión |
+| G5-28 | Leve | Migraciones al arrancar. | Aceptada con matiz | `test_initialize_database_migra_columnas_ausentes` y `test_hu04_migracion_conserva_actividades_y_admite_examenes` parten de un esquema antiguo y comprueban que se conservan los datos. | — | Andrés · 08/12 | Verificado |
+| G5-29 | Leve | Seguimiento de riesgos incompleto. | Aceptada con matiz | Ver G4-M-04. | Por asignar | — | Por corregir |
+| G5-30 | Leve | Cifras de riesgos incoherentes. | Aceptada | Ver G4-M-04. | Por asignar | — | Por corregir |
+| G5-31 | Leve | Portada y título del Sprint 2. | Aceptada con matiz | La página de la wiki sigue llamándose «Sprint-2:». Ver G4-L-05. | Por asignar | — | Por corregir |

@@ -20,7 +20,7 @@ Primera versión. Tabla de correspondencia entre identificador de HU, número de
 | HU06 | [#6](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/issues/6) | Generación automática del plan de estudio | Cerrada (completed) | Terminada | Muy alto | Máxima | 3 días | Sin asignar | HU01, HU02, HU04, HU05, HU11, HU12, HU13 | |
 | HU07 | [#7](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/issues/7) | Calendario semanal | Cerrada (completed) | Terminada | Muy alto | Máxima | 2 días | Sprint 4 | HU06 (sesiones) | |
 | HU08 | [#8](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/issues/8) | Priorización automática | Cerrada (duplicada) | Absorbida | — | — | — | — | Absorbida por [HU06 (#6)](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/issues/6) | |
-| HU09 | [#9](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/issues/9) | Horas de inicio y fin de las sesiones | Abierta | Absorbida | — | — | — | — | Absorbida por HU07 | Docs dicen absorbida pero la issue está abierta |
+| HU09 | [#9](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/issues/9) | Horas de inicio y fin de las sesiones | Cerrada (duplicada) | Absorbida | — | — | — | — | Absorbida por HU07 | |
 | HU10 | [#10](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/issues/10) | Edición manual de sesiones | Abierta | Propuesta | Alto | Media-alta | 2 días | Sin asignar | SP, HU06, HU07 | |
 | HU11 | [#11](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/issues/11) | Descansos entre sesiones | Abierta | Terminada | Alto | Sin definir | 1 día | Sin asignar | HU06 (consumo) | Docs dicen terminada pero la issue está abierta |
 | HU12 | [#12](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/issues/12) | Dificultad y prioridad de asignaturas | Cerrada (completed) | Terminada | Alto | Sin definir | 1 día | Sprint 4 | HU01; HU04 | |
@@ -64,7 +64,6 @@ Primera versión. Tabla de correspondencia entre identificador de HU, número de
 ## Discrepancias entre GitHub y docs
 
 - HU02 (#2): Docs dicen preparada pero la issue está cerrada.
-- HU09 (#9): Docs dicen absorbida pero la issue está abierta.
 - HU11 (#11): Docs dicen terminada pero la issue está abierta.
 - HU45–HU47 (#56–#58): Docs dicen terminadas pero las issues están abiertas hasta verificar `npm run test:frontend`.
 
@@ -73,12 +72,12 @@ Primera versión. Tabla de correspondencia entre identificador de HU, número de
 - #31 — [Aviso] Importante que lean esto(no necesariamente para mañana) para acomodar contradicciones con las historias de usuarios (abierta)
 - #32 — [Bug][Backend] Impedir editar tareas de otro usuario (cerrada)
 - #33 — [Bug][Backend] Impedir eliminar tareas de otro usuario (cerrada)
-- #34 — [Bug][Backend] Devolver 404 al actualizar una tarea inexistente (abierta)
-- #35 — [Bug][Backend] Validar que el campo completada sea booleano (abierta)
+- #34 — [Bug][Backend] Devolver 404 al actualizar una tarea inexistente (cerrada el 08/12/2026)
+- #35 — [Bug][Backend] Validar que el campo completada sea booleano (cerrada el 08/12/2026)
 - #48 — [Bug][HU04] Se permiten fechas límite anteriores al día actual al crear o editar tareas (cerrada)
 - #49 — el clanedario se ve muy feo (abierta)
 
 ## Pendiente para cerrar el Paso 1
 
 - Contrastar prioridad y sprint con el tablero de GitHub Projects, si existe (requiere acceso del propietario).
-- Resolver las discrepancias de estado (HU02, HU09, HU11, HU45–HU47); corresponden sobre todo a los Pasos 2 y 9.
+- Resolver las discrepancias de estado (HU02, HU11, HU45–HU47); corresponden sobre todo a los Pasos 2 y 9.
