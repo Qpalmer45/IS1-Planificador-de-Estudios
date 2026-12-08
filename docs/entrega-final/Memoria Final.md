@@ -1111,6 +1111,22 @@ Durante este Sprint se han implementado las historias de usuario HU01 y HU23 sob
   * **Problemas con las Historias de Usuario (definición, *overlap* y dependencias):** Durante la revisión del backlog y la RTF se detectaron historias con definiciones ambiguas, solapamientos funcionales (*overlap*, como HU03 absorbida por HU04, HU08/HU42 absorbidas por HU06/HU07 o HU22/HU24/HU25 absorbidas por HU18) y dependencias cruzadas que vulneraban el criterio *Independent* de INVEST, exigiendo reestructurar y depurar el catálogo.
 * **Próximos pasos:** continuar con el desarrollo de la aplicación web, revisar la documentación de la wiki, y solucionar los problemas propuestos en la RTF.
 
+#### Cómo evolucionó el resultado de los sprints
+
+| Sprint | HU terminadas | HU que pasaron al siguiente | Pruebas al cierre |
+|---|---|---|---|
+| 1 | Ninguna (solo planificación) | — | — |
+| 2 | HU20, HU21, HU27 | HU01, HU23 | — |
+| 3 | HU01, HU23 | — | Primeras baterías en Python y Jest |
+| 4 | HU04, HU05, HU12, HU19, HU26 | HU07 | Ampliadas con cada HU |
+| 5 | HU06, HU07, HU13, HU16, HU40, HU44–HU47; avances en HU02, HU12, HU19 y HU41 | — | 178 Python y 157 Jest |
+
+Los dos primeros sprints fueron los más flojos. En el Sprint 1 no programamos nada porque todo era nuevo: Scrum, GitHub y redactar historias. En el Sprint 2 empezamos a programar con Flask, SQLite y JavaScript sin experiencia previa y calculamos mal el tiempo, así que dos de las cinco historias quedaron a medias.
+
+En el Sprint 3 aprendimos de eso y elegimos menos trabajo: terminamos lo pendiente y añadimos las primeras pruebas unitarias. Entregamos pocas funciones nuevas, pero a partir de ahí cada historia llevaba sus pruebas y el código era más fácil de cambiar sin romper nada.
+
+En los Sprints 4 y 5 se nota el cambio: cinco historias en el Sprint 4 y la parte más difícil del proyecto, el plan semanal automático, en el Sprint 5. No todo mejoró: en el Sprint 4 todavía se nos quedó HU07 sin terminar por dedicar más tiempo del previsto al horario de clases. En el Sprint 5, además, las RTF nos hicieron ver que algunas historias estaban duplicadas o mal definidas, algo que en las reviews anteriores no habíamos detectado.
+
 ### 2.4. Sprint Retrospectives
 
 #### Sprint 1 - Diseño y Definición del Backlog. Historias de usuario.
