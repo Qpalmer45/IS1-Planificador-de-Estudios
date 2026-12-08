@@ -13,7 +13,6 @@ Planificador de Estudios · Ingeniería del Software I
 | Asistente | Grupo | Papel en la reunión |
 | --- | --- | --- |
 | Joaquín Palmer Pifarré | Grupo 6 | Representante del equipo revisado |
-| Yong Sheng Zhou Zhou | Grupo 6 | Representante del equipo revisado |
 | David Peñaranda Ortega | Grupo 4 | Jefe de revisión y registrador |
 | Jaime Martin Berges | Grupo 4 | Revisor |
 
