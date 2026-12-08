@@ -46,7 +46,7 @@ Para garantizar la coherencia funcional y el cumplimiento de los criterios **INV
 
 - **Issue:** [Issue #2](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/issues/2)
   
-- **Estado:** Preparada (Abierta — pendiente de implementar disponibilidad recurrente por día de la semana)
+- **Estado:** Preparada. Pendiente de implementar la disponibilidad recurrente por día de la semana.
  
 - **Historia:** Como usuario, quiero definir mi disponibilidad semanal recurrente mediante franjas horarias por día de la semana para que la aplicación sepa cuándo puedo estudiar habitualmente.
  
