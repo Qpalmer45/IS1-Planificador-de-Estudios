@@ -16,6 +16,7 @@
 | Proyecto revisado | Fecha | Revisores | Documentos |
 |---|---|---|---|
 | **Buscador de Sombras** (`jolara04-svg/Buscador_Sombras`, wiki `8aa0a71`, main `88f5234`) | 27/11/2026 | Antonio Bucciarelli (registrador), Pablo Hernández y Andrés Fernández | [Informe](Informe_RTF_Buscador_de_Sombras.pdf): 1 hallazgo crítico, 10 moderados y 1 leve. Dictamen propuesto: aceptar con modificaciones. |
-| **UniMovil** (`cf29c17`) | 30/11/2026 | Joaquín Palmer Pifarré (jefe de revisión y registrador) y Yong Sheng Zhou Zhou (revisor) | [Informe entregado: revisión documental de los sprints 1–9](RTF_UniMovil_Revision_Documental.pdf). Seis hallazgos. Dictamen propuesto: aceptar con modificaciones. |
+| **UniMovil: inspección inicial y reunión** (`244cab3`) | 30/11/2026 (reunión) | Joaquín Palmer Pifarré (jefe de revisión y registrador) y Yong Sheng Zhou Zhou (revisor) | [Acta de la reunión](Acta_RTF_UniMovil_Grupo-6.md): siete hallazgos del informe de partida (2 graves, 4 moderados y 1 leve), acuerdos y decisión de aceptación con cambios. |
+| **UniMovil: revisión documental de los sprints 1–9** (`cf29c17`) | 30/11/2026 (informe) | Joaquín Palmer Pifarré (jefe de revisión y registrador) y Yong Sheng Zhou Zhou (revisor) | [Informe entregado](RTF_UniMovil_Revision_Documental.pdf): seis hallazgos; dictamen propuesto de aceptación con modificaciones. |
 
-El [acta de UniMovil del 30/11](https://github.com/ddavid07/UniMovil/blob/cf29c17f42d6c19ee3a99e9db1dd67dd9e320b46/docs/meetings/2026-11-30-rtf-unimovil-grupo-6.md) corresponde a la revisión anterior de siete hallazgos sobre `244cab3`, no al informe documental de seis hallazgos enlazado arriba. No consta acta de Buscador de Sombras en este índice.
+El acta de UniMovil documenta la reunión sobre los siete hallazgos de la inspección inicial; el informe documental posterior tiene un alcance distinto y recoge seis. No consta un acta de Buscador de Sombras en este índice.
