@@ -10,9 +10,9 @@ Una fila por hallazgo: 19 del Grupo 4 y 31 del Grupo 5. Se conserva la numeraci�
 
 | Estado | Grupo 4 | Grupo 5 |
 |---|---:|---:|
-| Verificado | 10 | 19 |
+| Verificado | 10 | 20 |
 | Justificado con evidencia | 3 | 1 |
-| Corregido pendiente de verificar | 2 | 7 |
+| Corregido pendiente de verificar | 2 | 6 |
 | Por corregir | 2 | 2 |
 | Pendiente de decisión | 2 | 2 |
 | **Total** | **19** | **31** |
@@ -45,7 +45,7 @@ Una fila por hallazgo: 19 del Grupo 4 y 31 del Grupo 5. Se conserva la numeraci�
 
 | N.º | Gravedad | Síntoma | Postura en el acta | Acción y evidencia | Responsable | Verificado | Estado |
 |---|---|---|---|---|---|---|---|
-| G5-01 | Crítica | La sección de actividades falla. | Aceptada | Error de JavaScript corregido en `c3de7ba`; altas, ediciones y bajas comprobadas en Chromium según el acta. Falta repetir la prueba en el navegador sobre la versión candidata. | Por asignar | Acta 30/11 | Corregido pendiente de verificar |
+| G5-01 | Crítica | La sección de actividades falla. | Aceptada | El [commit `c3de7ba`](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/c3de7ba) corrigió el error de JavaScript. El [acta del 30/11](../Acta_RTF_Planificador_de_Estudios_Grupo-5.md) registra que las altas, ediciones y bajas de actividades se comprobaron en Chromium sobre la [versión revisada `1654226`](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/tree/1654226). La comprobación de la candidata se recoge por separado en la [guía de verificación de la release](../entrega-final/Verificacion-de-la-release.md). | Por asignar | Acta 30/11 | Verificado |
 | G5-02 | Importante | Fallan pruebas del backend. | Aceptada | Pasan las 217 pruebas de Python. | — | Andrés · 08/12 | Verificado |
 | G5-03 | Importante | La prueba de tareas no ejecuta el módulo. | Aceptada | La prueba actual ejecuta el módulo y comprueba el alta y el cambio de asignatura. Pasan las 166 pruebas de Jest. | — | Andrés · 08/12 | Verificado |
 | G5-04 | Importante | Borrar una asignatura deja referencias huérfanas. | Aceptada | El borrado devuelve 409 si la asignatura tiene exámenes (`test_borrar_asignatura_con_examen_devuelve_409_sin_cambios`) y conserva las tareas sin asignatura. Falta probarlo sobre una copia de una base antigua. | Por asignar | — | Corregido pendiente de verificar |
