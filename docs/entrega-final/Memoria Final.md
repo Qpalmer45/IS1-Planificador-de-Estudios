@@ -1958,6 +1958,10 @@ Para asegurar que este documento no quede en el olvido, la monitorización y act
 
 ### 3.2. Revisiones técnicas formales
 
+**Cómo preparamos las RTF que realizamos.** Para [Buscador de Sombras](../rtf/Informe_RTF_Buscador_de_Sombras.pdf) fijamos las versiones de la wiki (`8aa0a71`) y del repositorio (`88f5234`). Cruzamos las historias, las issues y los cierres de sprint con el código relacionado para comprobar si las evidencias respaldaban lo que se daba por terminado. En [UniMovil](../rtf/RTF_UniMovil_Revision_Documental.pdf) revisamos los sprints 1–9 sobre `cf29c17`: contrastamos los planes y los cierres con la matriz de trazabilidad y el registro de riesgos. En ambas revisiones distinguimos lo que podíamos comprobar por lectura de lo que quedaba pendiente de probar. El [índice de RTF](../rtf/README.md#rtf-realizadas-por-el-grupo-6) recoge los informes, quién participó y qué versión se revisó.
+
+**Qué hicimos con las RTF que recibimos.** El [índice](../rtf/README.md#rtf-recibidas) enlaza los informes y actas disponibles de los grupos 4 y 5. En el [registro de seguimiento](../rtf/Seguimiento.md) anotamos las correcciones y cómo se verificaron. Por ejemplo, cerramos las incidencias [#34](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/issues/34) y [#35](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/issues/35) con el commit y la prueba de cada una. También verificamos en una copia de SQLite que, al borrar una asignatura, no se pierden sus tareas y entregas (G5-04). Sigue pendiente dejar constancia de la revisión por otro integrante antes de integrar un cambio del Sprint Final (G4-G-01/G5-14).
+
 ## 4. Reflexión sobre las estimaciones
 
 Al inicio del proyecto estimamos las historias en días, con un único valor y sin distinguir claramente entre días de calendario y esfuerzo efectivo de una persona. Como todavía no teníamos datos históricos del equipo, aquellas cifras fueron aproximaciones intuitivas. Además, tendimos a centrarnos en la implementación y a infravalorar el tiempo de análisis, integración, pruebas, depuración y documentación.

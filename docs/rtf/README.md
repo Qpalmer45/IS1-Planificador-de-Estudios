@@ -16,6 +16,6 @@
 | Proyecto revisado | Fecha | Revisores | Documentos |
 |---|---|---|---|
 | **Buscador de Sombras** (`jolara04-svg/Buscador_Sombras`, wiki `8aa0a71`, main `88f5234`) | 27/11/2026 | Antonio Bucciarelli (registrador), Pablo Hernández y Andrés Fernández | [Informe](Informe_RTF_Buscador_de_Sombras.pdf): 1 hallazgo crítico, 10 moderados y 1 leve. Dictamen propuesto: aceptar con modificaciones. |
-| **UniMovil** | Por confirmar | Por confirmar | **Falta.** La review del Sprint 5 la menciona y existe una revisión documental con seis hallazgos, pero no está en el repositorio. Hay que confirmar cuál se entregó y añadirla. |
+| **UniMovil** (`cf29c17`) | 30/11/2026 | Joaquín Palmer Pifarré (jefe de revisión y registrador) y Yong Sheng Zhou Zhou (revisor) | [Informe entregado: revisión documental de los sprints 1–9](RTF_UniMovil_Revision_Documental.pdf). Seis hallazgos. Dictamen propuesto: aceptar con modificaciones. |
 
-No consta acta de reunión de ninguna de las dos. Si se celebraron, añadirlas aquí.
+El [acta de UniMovil del 30/11](https://github.com/ddavid07/UniMovil/blob/cf29c17f42d6c19ee3a99e9db1dd67dd9e320b46/docs/meetings/2026-11-30-rtf-unimovil-grupo-6.md) corresponde a la revisión anterior de siete hallazgos sobre `244cab3`, no al informe documental de seis hallazgos enlazado arriba. No consta acta de Buscador de Sombras en este índice.
