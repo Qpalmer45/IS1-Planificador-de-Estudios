@@ -25,7 +25,7 @@
 | [Sprint 5](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/wiki/Sprint-5) | 17 nov. – 1 dic. | 14 días | Generación del plan semanal, reparto de horas y revisión de las historias de usuario a partir de las RTF. |
 | [Sprint Final · guía de trabajo](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/blob/main/docs/Guia_Sprint_Final_IS1.pdf) | Hasta el 15 dic. | — | Objetivos previstos: verificar las correcciones de las RTF, publicar la aplicación web y preparar la memoria de entrega. |
 
-Las duraciones se calcularon a partir de las fechas registradas. El Sprint 2 duró 18 días y los otros cuatro duraron 14. Las actas consultadas recogen las fechas y el resultado del Sprint 2, pero no consta el motivo de esa diferencia. El [resumen de avance por sprint](Reflexion-final-estimaciones-Sprints-1-a-5.md) reúne la selección y el resultado documentados, incluidos los arrastres.
+Las duraciones se calcularon a partir de las fechas registradas. El Sprint 2 duró 18 días y los otros cuatro duraron 14. Según recuerda el equipo, la presentación se aplazó hasta la siguiente clase y se registró esa fecha como cierre. Véase la [nota sobre la duración del Sprint 2 en la Wiki](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/wiki/Sprint-2#duración-del-sprint-2). El [resumen de avance por sprint](Reflexion-final-estimaciones-Sprints-1-a-5.md) reúne la selección y el resultado documentados, incluidos los arrastres.
 
 [Wiki](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/wiki/Home)
 
