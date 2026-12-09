@@ -70,7 +70,7 @@ Al actualizar `completada`, la API exige un booleano JSON (`true` o `false`); n�
 | `POST /api/asignaturas` | Crear con `{"nombre":"Cálculo Diferencial"}` | 201, asignatura |
 | `GET /api/asignaturas/<id>` | Consultar asignatura propia | 200, asignatura |
 | `PATCH /api/asignaturas/<id>` | Cambiar el nombre | 200, asignatura actualizada |
-| `DELETE /api/asignaturas/<id>` | Eliminar asignatura | 200, mensaje |
+| `DELETE /api/asignaturas/<id>` | Eliminar asignatura y conservar tareas y entregas sin asignatura | 200 si se elimina, 409 sin cambios si hay exámenes o datos vinculados de otra cuenta, 404 si no existe o no es propia |
 
 Una asignatura devuelve identificador, propietario, nombre, dificultad, prioridad y objetivo semanal:
 

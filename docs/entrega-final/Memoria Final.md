@@ -85,10 +85,10 @@ Para garantizar la coherencia funcional y el cumplimiento de los criterios **INV
 - **Criterios de aceptación:**
   - **CA01:** El usuario puede crear asignaturas indicando un nombre válido.
   - **CA02:** El usuario puede editar el nombre.
-  - **CA03:** El usuario puede eliminar una asignatura existente.
+  - **CA03:** Al eliminar una asignatura propia, sus tareas y entregas se conservan sin asignatura. Si tiene exámenes, el sistema impide el borrado y mantiene todos los datos.
   - **CA04:** Cada usuario visualiza y gestiona únicamente sus propias asignaturas.
    
-- **Evidencias:** Implementado en `main` (`app.py`, `templates/index.html`, `static/app.js`) y verificado mediante `tests/test_app.py` y `tests/editar-asignaturas.test.js`.
+- **Evidencias:** Implementado en `main` (`app.py`, `templates/index.html`, `static/app.js`) y verificado mediante `tests/test_app.py` y `tests/editar-asignaturas.test.js`. La [prueba de G5-04](../../tests/verificar_g5_04.py) comprueba ambos casos en una copia de la base de la versión `1654226`.
 
 
 #### HU02 — Disponibilidad semanal
