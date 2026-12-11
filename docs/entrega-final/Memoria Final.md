@@ -1278,6 +1278,21 @@ El objetivo de este Sprint va a ser continuar con la implementación de historia
 
 El Sprint backlog propuesto anteriormente fue elegido para cumplir el Sprint goal, intentando implementar estas funcionalidad usando TDD trabajando todo el equipo en ellas. Se ha elegido una mayor cantidad de historias de usuario en comparación a otros Sprints, pero estimamos que se podrán realizar todas gracias a la mayor familiaridad con el flujo de trabajo. También aplicaremos de mejor manera la metodología de "commit intensive" intentando subir al repositorio remoto los cambios que hagamos de forma mas frecuente.
 
+#### Cómo usamos lo aprendido al planificar
+
+Cada planning intentaba corregir lo que había fallado en el sprint anterior:
+
+| Planning | Qué habíamos aprendido | Qué cambiamos |
+|---|---|---|
+| Sprint 2 | Sprint 1: el trabajo se quedó para la segunda semana | Fijamos una capacidad (6 días entre los cinco) y Daily Scrums de 15 minutos con el tablero para seguir el avance |
+| Sprint 3 | Sprint 2: nos comprometimos a cinco historias y solo terminamos tres | Backlog reducido: solo las dos pendientes y las pruebas, teniendo en cuenta los exámenes |
+| Sprint 4 | Sprint 3: las pruebas costaron, pero nos daban seguridad al cambiar el código | Seis historias, cada una con sus pruebas, en dos bloques para trabajar en paralelo |
+| Sprint 5 | Sprint 4: HU07 quedó fuera porque dependía del horario | El plan semanal (HU06 y HU07) pasa a ser el objetivo principal y nos proponemos hacer commits más frecuentes |
+
+El cambio más claro fue dejar de planificar a ciegas. En el Sprint 2 elegimos las historias sin saber cuánto tardaríamos. Desde el Sprint 3 mirábamos lo que había pasado antes y los exámenes que venían, y por eso en el Sprint 5 pudimos coger más historias que nunca y terminarlas.
+
+Hubo propuestas de las retrospectivas que no llegaron a los plannings. En el Sprint 4 dijimos que fijaríamos responsables desde el primer día y puntos de control a mitad de sprint, pero el planning del Sprint 5 no los recoge. Tampoco repartimos mejor el tiempo dentro de cada sprint, que era el problema que señalamos ya en el Sprint 1.
+
 #### Reflexión final sobre las estimaciones de esfuerzo (Sprints 1–5)
 
 ##### 1. Contexto: Cómo se realizó la estimación inicial en `Historias_de_usuario.md`
