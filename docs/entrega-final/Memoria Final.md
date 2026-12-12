@@ -2081,6 +2081,16 @@ El formato dependía de para qué se iba a utilizar el documento. En una review 
 
 Al reunir el material para la memoria final, la revisión más importante era comprobar que una mejora de redacción conservara el significado original. «Se propuso», «se implementó» y «se verificó» describen tres momentos distintos del proyecto. Si una historia seguía en revisión porque faltaba cumplir un criterio, tenía que seguir figurando así aunque el resto de la funcionalidad ya estuviera en la aplicación. Por eso las fechas, los estados y las atribuciones se contrastaban con la wiki, las issues, las actas o los commits correspondientes. La IA nos ahorró mucho trabajo al pasar de notas dispersas a un texto legible. Decidir qué podíamos afirmar en la entrega exigía volver a las evidencias del grupo.
 
+### 6.5. Herramientas de IA utilizadas por cada integrante
+
+| Integrante | Herramientas de IA utilizadas |
+| --- | --- |
+| Joaquín Palmer Pifarré | ChatGPT |
+| Antonio Bucciarelli Imbrondone | Por rellenar |
+| Yong Sheng Zhou Zhou | Por rellenar |
+| Andrés Fernández Cordero | Por rellenar |
+| Pablo Hernández Roldán | Por rellenar |
+
 ## 7. Descripción del trabajo realizado por cada miembro del grupo
 
 ### 7.1. Joaquín Palmer Pifarré — Product Owner y desarrollo
