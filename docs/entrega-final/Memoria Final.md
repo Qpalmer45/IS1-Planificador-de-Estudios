@@ -1290,103 +1290,15 @@ En el [Sprint 5](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/wiki/
 
 También hubo propuestas que quedaron a medias en la documentación. En la retrospectiva del Sprint 4 propusimos asignar responsables desde el primer día y fijar controles a mitad del sprint. En el planning del Sprint 5 sí aparece el compromiso de subir cambios al repositorio con más frecuencia, y la retrospectiva posterior recoge que lo hicimos. En cambio, al volver a ese planning no podemos saber quién iba a revisar cada bloque ni en qué fecha. Para otro sprint, dejar esos dos datos al lado de cada tarea nos habría permitido comprobar después si detectamos los retrasos a tiempo.
 
-#### Reflexión final sobre las estimaciones de esfuerzo (Sprints 1–5)
+#### Resumen de cómo influyeron las estimaciones en los plannings
 
-##### 1. Contexto: Cómo se realizó la estimación inicial en `Historias_de_usuario.md`
+Las estimaciones iniciales no permitieron distribuir con precisión el trabajo por sprints: se expresaron en días, sin distinguir esfuerzo efectivo y duración calendario, y no llevaban registrado el tiempo real empleado. Incluso así, el equipo pudo utilizar las reviews y retrospectivas para ajustar los plannings posteriores:
 
-Al inicio del proyecto, durante la elaboración del *Product Backlog* inicial recogido en `Historias_de_usuario.md`, el equipo asignó a cada Historia de Usuario una **estimación de tiempo expresada en días** acompañada de una breve justificación cualitativa. Esa primera planificación se llevó a cabo en un momento en el que **todavía no se habían impartido los contenidos teóricos de estimación de proyectos software** y en el que el grupo carecía de experiencia previa desarrollando de forma conjunta bajo Scrum.
+* Después del Sprint 2 se redujo el alcance del Sprint 3. Al arrastrar HU01 y HU23, se seleccionaron esas dos historias junto con pruebas y documentación, y ambas pudieron cerrarse.
+* El Sprint 4 amplió de nuevo el backlog y dejó HU07 pendiente. Al planificar el Sprint 5 se comprobó que el calendario dependía de tener cerrado el motor de planificación y las restricciones horarias.
+* En el Sprint 5 se volvió a incluir un alcance mayor porque el equipo ya tenía experiencia con las tecnologías, las pruebas y la integración. La revisión confirma que el sprint terminó sin arrastrar HU previstas a otro sprint, aunque no permite medir cuánta diferencia hubo entre el esfuerzo estimado y el real.
 
-Como resultado, la estimación inicial presentó las siguientes características:
-
-* **Estimación intuitiva y puntual:** Se asignó un único valor determinista (por ejemplo, `1 día`, `2 días`, `3 días`) basado en la percepción subjetiva de dificultad aparente de cada historia, sin analizar escenarios alternativos ni márgenes de incertidumbre.
-* **Uso de «días» como unidad híbrida e imprecisa:** Se empleó el «día» sin distinguir si representaba **duración calendario** (días naturales transcurridos) o **esfuerzo efectivo** (horas reales de trabajo dedicadas por una persona).
-* **Ausencia de información histórica y métricas:** Tal y como establece la teoría de estimación, planificar con precisión requiere *experiencia, buena información histórica y métricas calibradas*; al arrancar el proyecto desde cero, el equipo no disponía de ninguna línea base (*baseline*) sobre su velocidad real de desarrollo.
-* **Visión centrada únicamente en la codificación:** Las justificaciones iniciales tendían a valorar cuánto costaría «programar la funcionalidad básica» (crear una tabla, un formulario o una ruta en Flask), pasando por alto el esfuerzo asociado al diseño de interfaz, la integración entre frontend y backend, el tratamiento de casos límite, las pruebas automatizadas y la documentación.
-
----
-
-##### 2. Diagnóstico crítico: Por qué falló el enfoque inicial y sus consecuencias
-
-Al contrastar la forma en que se estimó inicialmente con los fundamentos de *Estimación en Proyectos Software* y con la evidencia real de los cinco Sprints ejecutados, se identifican cuatro causas principales que explican las desviaciones sufridas:
-
-###### 2.1. Confusión entre esfuerzo efectivo (`ph` / `pd`) y duración calendario (días)
-En ingeniería del software, **1 persona-día (`pd`)** equivale formalmente a una jornada laboral completa de **8 personas-hora (`ph`)** ($1\text{ pd} = 8\text{ ph}$). Sin embargo, en un proyecto universitario donde los integrantes compaginan la asignatura con otras materias, clases y exámenes, un «día de calendario» no equivale a 8 horas de desarrollo continuo, sino a una fracción reducida (habitualmente entre $1,5$ y $3$ horas efectivas).
-
-Al estimar las historias en «días» sin traducirlas a **horas-persona reales**, una historia estimada en `2 días` se interpretaba mentalmente como 16 horas de trabajo, cuando en la práctica el equipo solo podía dedicarle unas 4 o 5 horas en ese intervalo. Esta discrepancia provocó una **subestimación  del tiempo necesario** para cerrar las historias dentro del plazo previsto.
-
-###### 2.2. Subestimación por omitir actividades del proceso completo (DoD)
-La técnica de **descomposición basada en el proceso** demuestra que la codificación pura representa solo una fracción del esfuerzo total de desarrollo; el análisis, el diseño, la depuración y especialmente las **pruebas** consumen un porcentaje muy elevado del tiempo total.
-
-En nuestras estimaciones iniciales:
-* No se contabilizó el tiempo de **escritura y mantenimiento de pruebas unitarias y de interfaz** (que la review del Sprint 5 cifró en 21 suites con 178 tests en Python y 157 tests en Jest).
-* Se infravaloró el coste de **integración y depuración en frontend JavaScript vanilla**, donde surgieron regresiones de estado y problemas visuales (como la extensión del modo oscuro a todas las vistas o los fallos en formularios dinámicos).
-* Tampoco se incluyó el esfuerzo de **revisión documental y trazabilidad** exigido por la *Definition of Done* (DoD) y las Revisiones Técnicas Formales (RTFs).
-
-###### 2.3. Complejidad oculta e inestabilidad de requisitos iniciales
-La precisión de toda estimación depende directamente de la **estabilidad de los requisitos** y de una correcta delimitación del **ámbito del software** (funciones, rendimiento y restricciones). Al principio, varias Historias de Usuario estaban redactadas con un nivel de granularidad demasiado amplio o presentaban solapamientos  y dependencias implícitas.
-
-El ejemplo más representativo fue el **motor de planificación automática de horas de estudio (`planificador.py`)**: inicialmente se estimó como una historia de usuario nrmal, pero al implementarla se comprobó que combinar disponibilidad horaria, clases fijas, objetivos semanales por asignatura, prioridad, dificultad y proximidad de exámenes implicaba una complejidad algorítmica muy superior a la prevista, exigiendo múltiples iteraciones de rediseño y pruebas específicas.
-
-###### 2.4. Impacto real en el desarrollo: retrasos y ajuste de alcance
-La subestimación generalizada de las historias tuvo consecuencias directas en la ejecución de los Sprints:
-1. **Arrastre de historias entre iteraciones:** Varias historias comprometidas para una semana no pudieron cerrarse bajo los criterios de la DoD en el plazo previsto y tuvieron que completarse o estabilizarse en el Sprint siguiente.
-2. **Sprints dedicados a estabilización y deuda técnica:** Los Sprints 4 y 5 tuvieron que absorber un volumen significativo de trabajo no previsto inicialmente: auditoría **INVEST** para dividir historias solapadas, corrección de defectos detectados en las RTFs y ampliación de baterías de tests de regresión.
-3. **Recorte controlado de alcance al cierre:** En el tramo final del cuatrimestre, al sumarse la carga de exámenes de otras asignaturas, fue necesario priorizar la calidad y estabilidad del núcleo funcional y posponer historias de ampliación secundaria (`HU10`, `HU14`, `HU15`, `HU18` y `HU43`).
-
----
-
-##### 3. Cómo habría sido mejor estimar: Propuesta metodológica
-
-Con los conocimientos adquiridos en la asignatura y la experiencia acumulada tras desarrollar el producto, el equipo habría abordado la estimación de las Historias de Usuario aplicando las siguientes prácticas:
-
-| Dimensión | Cómo se hizo inicialmente (`Historias_de_usuario.md`) | Cómo habría sido mejor hacerlo (Enfoque recomendado) |
-| :--- | :--- | :--- |
-| **Unidad de medida** | **Días calendario** sin equivalencia horaria definida. | **Horas-persona (`ph`)** para subtareas técnicas ($\le 6\text{–}8\text{ h}$) combinadas con **Puntos de Historia** relativos (escala de Fibonacci) para dimensionar la complejidad de cada HU. |
-| **Técnica de cálculo** | Valor único basado en intuición optimista. | **Descomposición dual**: dividir la historia por actividades del proceso (Diseño, Backend, Frontend, Tests, Documentación) y estimar cada bloque con **tres valores** ($V_o, V_m, V_p$). |
-
-
-###### 3.1. Por qué la unidad «día» no era adecuada para Sprints semanales
-En iteraciones de tan solo **7 días naturales**, el «día» es una unidad demasiado gruesa y ambigua:
-* En un sprint de siete días, un día natural representa aproximadamente el 14 % del calendario. El impacto sobre el esfuerzo disponible depende de las horas que pueda dedicar el equipo.
-* No permite distinguir si una historia exige 2 horas de programación o una jornada completa de 8 horas.
-* Habría sido mucho más efectivo emplear **Puntos de Historia** para comparar el tamaño relativo entre historias (tomando como referencia `1 punto` = un CRUD sencillo con su ruta Flask, vista JS y tests, frente a `5` u `8 puntos` para la heurística de planificación) y desglosar cada historia seleccionada en el *Sprint Planning* en **tareas medidas en horas efectivas (`ph`)**.
-
----
-
-##### 4. Evolución de las Estimaciones a lo Largo de los Sprints (Sprints 1–5)
-
-A pesar de las deficiencias del punto de partida, el ciclo iterativo de **Scrum** (*Sprint Planning*, *Sprint Review* y *Sprint Retrospective*) permitió que el equipo aprendiera de sus propias desviaciones y mejorara progresivamente la precisión de sus estimaciones:
-
-1. **Sprint 1 — Estimación intuitiva y choque con la realidad tecnológica:**
-   * Las primeras 20 historias se estimaron en días sin histórico previo. Al planificar la primera semana, el equipo advirtió rápidamente que el stack tecnológico planteado inicialmente (React + TypeScript + Node.js + PostgreSQL) habría disparado los tiempos de configuración muy por encima de la duración de los Sprints. Pivotar a **Python + Flask + SQLite + JS vanilla** fue la primera decisión correctiva para ajustar el esfuerzo real al calendario disponible.
-2. **Sprint 2 — Primeras métricas empíricas y costes ocultos de integración:**
-   * Al desarrollar la base de datos (`backend/db.py`), autenticación y CRUDs iniciales, se comprobó que las historias estimadas en `1–2 días` requerían más tiempo debido a conflictos de integración en Git y ajustes entre rutas backend y formularios HTML/JS. En la retrospectiva se acordó modularizar el código por dominios y añadir margen de integración en las siguientes estimaciones.
-3. **Sprint 3 — Reconocimiento del peso de la lógica algorítmica y las pruebas:**
-   * El desarrollo del planificador (`planificador.py`) y la gestión de tareas/exámenes evidenció que las historias con lógica de negocio compleja no pueden estimarse igual que las vistas de consulta. A partir de este Sprint, el equipo empezó a incluir explícitamente dentro del esfuerzo estimado el tiempo necesario para diseñar casos límite y escribir pruebas unitarias en Python y Jest.
-4. **Sprint 4 — Refinamiento INVEST y descomposición tras las RTFs:**
-   * Gracias a las Revisiones Técnicas Formales (RTFs) cruzadas y a la auditoría **INVEST** del catálogo, se detectaron historias sobredimensionadas o solapadas (`HU03` absorbida en `HU04`, `HU08`/`HU42` en `HU06`/`HU07`). Al dividir y acotar mejor las historias, las estimaciones pasaron a hacerse sobre unidades más pequeñas, independientes y homogéneas.
-5. **Sprint 5 — Planificación calibrada por velocidad histórica y capacidad real:**
-   * En la última iteración, el equipo ya contaba con el registro histórico de cuatro Sprints anteriores y podía contrastar los compromisos anteriores con la disponibilidad prevista en diciembre. Esto dio más referencias para estimar el esfuerzo de estabilización del modo oscuro, la resolución de incidencias (`#48`), el ajuste final del algoritmo de reparto de horas y la consolidación de la suite completa de tests (335 pruebas automatizadas en total), logrando cumplir los objetivos comprometidos para el cierre del proyecto.
-
----
-
-###### 4.1. Qué se puede comprobar en los backlogs y las reviews
-
-El proyecto no dispone de un registro completo de horas efectivas por historia. La comparación que sí podemos hacer es entre el alcance seleccionado al principio del sprint y lo que su review da por completado.
-
-| Sprint | Selección y resultado | Lectura para la estimación |
-|---|---|---|
-| [1](../sprint-backlogs/Sprint-1-Backlog.md) | Preparación del proyecto y definición del backlog. | Sin un compromiso comparable de funcionalidades, no procede calcular un porcentaje. |
-| [2](../sprint-backlogs/Sprint-2-Backlog.md) | 3 de 5 HU (60 %). HU01 y HU23 quedaron pendientes. | Registro, acceso y To-Dos se completaron. La integración consumió parte del margen disponible para las otras dos historias. |
-| [3](../sprint-backlogs/Sprint-3-Backlog.md) | 2 de 2 HU (100 %). Se completaron HU01 y HU23. | Reducir la selección permitió cerrar el arrastre y dedicar esfuerzo a pruebas y documentación durante los exámenes. |
-| [4](../sprint-backlogs/Sprint-4-Backlog.md) | 5 de 6 HU (83,3 %). Estimación conjunta orientativa de 9 días de esfuerzo. | HU07 pasó al sprint siguiente. Para presentar el calendario semanal hacía falta integrar el resultado del motor de planificación. |
-| [5](../sprint-backlogs/Sprint-5-Backlog.md) | 10 HU seleccionadas, con 15 días de esfuerzo estimados. La review recoge los objetivos funcionales alcanzados, incluido el calendario. | El cierre formal de cada HU requiere contrastar sus criterios de aceptación y su issue. |
-
-El 60 % del Sprint 2 significa que se terminaron tres de las cinco historias seleccionadas. No permite deducir que el esfuerzo se subestimara en un 40 %: las historias tenían tamaños distintos y faltan las horas reales. HU01, HU23 y HU07 aparecen en dos compromisos de sprint, pero cada una aporta una sola funcionalidad al producto. Para medir el error temporal en otro proyecto, conservaríamos por tarea la estimación inicial y el esfuerzo real con la misma unidad, y revisaríamos las diferencias en la retrospectiva.
-
-##### 5. Conclusión
-
-La experiencia del proyecto demuestra que **estimar software sin datos históricos ni descomposición técnica conduce inevitablemente al optimismo y a la subestimación**. Aunque las estimaciones iniciales en días registradas en `Historias_de_usuario.md` quedaron desfasadas frente al esfuerzo real invertido, conservarlas y contrastarlas con la evolución posterior permite evidenciar uno de los principios fundamentales de la ingeniería del software: la estimación no es una predicción estática realizada al inicio, sino un **proceso continuo de calibración empírica** que mejora a medida que el equipo refina sus requisitos, mide su velocidad real e incorpora todas las actividades de calidad dentro de cada incremento.
+La evolución detallada de las estimaciones, sus causas y la propuesta metodológica se analiza en el apartado [4. Reflexión sobre las estimaciones](#4-reflexión-sobre-las-estimaciones).
 
 ### 2.6. Product Backlog
 
@@ -2014,13 +1926,100 @@ En el [registro de seguimiento](../rtf/Seguimiento.md) dejamos por escrito qué 
 
 ## 4. Reflexión sobre las estimaciones
 
-Al inicio del proyecto estimamos las historias en días, con un único valor y sin distinguir claramente entre días de calendario y esfuerzo efectivo de una persona. Como todavía no teníamos datos históricos del equipo, aquellas cifras fueron aproximaciones intuitivas. Además, tendimos a centrarnos en la implementación y a infravalorar el tiempo de análisis, integración, pruebas, depuración y documentación.
+### 4.1. Cómo se realizaron las estimaciones iniciales
 
-La experiencia de los sprints mostró las consecuencias de estas limitaciones. En el Sprint 2 se completaron tres de las cinco historias seleccionadas y HU01 y HU23 se trasladaron al Sprint 3. En el Sprint 3, con un alcance más reducido de dos historias, se terminaron ambas. En el Sprint 4 se completaron cinco de las seis historias y HU07 pasó al Sprint 5. Para el Sprint 5 se seleccionaron diez historias con una estimación conjunta de 15 días de esfuerzo; ese total no equivale a días de calendario ni permite calcular por sí solo el error de estimación.
+Al elaborar el Product Backlog inicial, el equipo asignó a cada Historia de Usuario una estimación expresada en **días**, acompañada de una breve justificación cualitativa. Las fichas no distinguían de forma sistemática entre duración calendario y esfuerzo efectivo en personas-hora. Además, no existía información histórica sobre la velocidad del equipo ni un registro previo del tiempo que costaban tareas similares.
 
-La complejidad del planificador y las dependencias entre funcionalidades también resultaron difíciles de anticipar. El refinamiento posterior de las historias con INVEST ayudó a identificar solapamientos, acotar el alcance y hacer más visibles las dependencias. Aun así, no registramos sistemáticamente las horas reales dedicadas a cada historia, por lo que no podemos calcular con precisión cuánto se desvió cada estimación ni atribuir las diferencias únicamente al tamaño de las historias.
+Las estimaciones presentaban por ello las siguientes limitaciones:
 
-Para futuros proyectos, estimaríamos después de refinar las historias y descomponerlas en tareas de análisis, diseño, implementación, pruebas e integración. Usaríamos una unidad de esfuerzo acordada, registraríamos la estimación y el tiempo real con esa misma unidad, y revisaríamos las diferencias en cada retrospectiva. También incorporaríamos explícitamente la capacidad disponible del equipo y un margen para incertidumbre e integración. La reflexión detallada, con el análisis de cada sprint y las propuestas metodológicas, está en [Reflexión final sobre las estimaciones de los Sprints 1–5](Reflexion-final-estimaciones-Sprints-1-a-5.md).
+- Se trataban como valores únicos y deterministas, sin estimaciones optimista, probable y pesimista.
+- Se solía valorar principalmente el tiempo de codificación y no el análisis, el diseño de integración, las pruebas, la depuración, la documentación y las revisiones.
+- Varias historias eran demasiado amplias o contenían dependencias implícitas.
+- No se registró el esfuerzo real con la misma unidad utilizada al estimar.
+- No se dejó explícitamente constancia de la capacidad disponible de cada integrante ni de un margen para integración e incertidumbre.
+
+Por estas razones, una cifra como `2 días` no podía interpretarse como dos jornadas de ocho horas ni compararse directamente con el tiempo real dedicado al desarrollo.
+
+### 4.2. Consecuencias observadas
+
+La principal consecuencia fue que el trabajo comprometido no siempre pudo cerrarse bajo los criterios de terminado dentro del mismo sprint:
+
+| Sprint | Selección | Resultado verificable | Lectura sobre la estimación |
+|---|---|---|---|
+| 1 | Definición del producto y del backlog | Sin funcionalidad comparable seleccionada para cerrar | No permite comparar estimación con resultado |
+| 2 | HU01, HU20, HU21, HU23 y HU27 | HU20, HU21 y HU27 terminadas; HU01 y HU23 arrastradas | El alcance quedó excesivo respecto a la capacidad disponible y los costes reales de integración |
+| 3 | HU01, HU23 y pruebas | Las dos HU terminadas y ampliada la cobertura de pruebas | El ámbito reducido permitió cerrar el arrastre y dedicar esfuerzo a calidad |
+| 4 | HU04, HU05, HU07, HU12, HU19 y HU26 | Cinco historias terminadas; HU07 pasó al Sprint 5 | La dependencia entre el calendario y el horario y el motor consumió margen no previsto |
+| 5 | Diez HU seleccionadas, con una estimación conjunta de 15 días | El motor y el calendario, junto con personalización y juegos, pudieron demostrarse en la review | La estimación seguía expresada en días; no permite calcular la desviación real |
+
+El porcentaje de HU cerradas no sirve por sí solo para calcular el error de estimación. Las historias tienen tamaños y dependencias distintas, y una no aporta necesariamente el mismo esfuerzo que otra. Tampoco se dispone de horas reales por historia. Por tanto, no podemos afirmar cuánto se desviaron individualmente las estimaciones ni atribuir cada retraso exclusivamente a una mala estimación.
+
+Sí se puede relacionar la evolución con varios problemas conocidos: integración entre frontend y backend, cambio de tecnologías, casos límite de la lógica de planificación, pruebas de regresión, correcciones surgidas de las RTF y refinamiento documental.
+
+### 4.3. Factores que hicieron insuficiente la estimación inicial
+
+**Confusión entre esfuerzo y duración.**  
+Una estimación en días no indicaba cuántas horas-persona estaban disponibles ni si los días eran laborables, naturales o de dedicación parcial. En un proyecto universitario, además, las horas disponibles competían con otras asignaturas y exámenes.
+
+**Omisión de actividades incluidas en el DoD.**  
+La estimación tendedió a centrarse en escribir el código funcional. Sin embargo, una historia cerrada requería integración, validaciones, persistencia, pruebas, revisión, corrección de regresiones y documentación.
+
+**Complejidad oculta e incertidumbre técnica.**  
+La generación del plan de estudio no era una operación aislada. Dependía de asignaturas, objetivos, actividades, clases, periodos no lectivos, bloqueos puntuales, prioridad, dificultad, descansos y proximidad de exámenes. La edición manual y el seguimiento posterior habrían añadido persistencia de sesiones, estados y replanificación. Esta complejidad no estaba reflejada en una estimación inicial sencilla.
+
+**Dependencias e historias solapadas.**  
+El refinamiento posterior con INVEST permitió detectar duplicados y dependencias. Ejemplos son la absorción de HU03 en HU04, la unión de varias historias de estadísticas y distintas propuestas de navegación o planificación que terminaban apoyándose en el mismo motor.
+
+**Inestabilidad de requisitos.**  
+Algunas decisiones se concretaron después de desarrollar una parte del producto, como la forma de vincular exámenes a asignaturas o la diferencia entre disponibilidad recurrente y bloqueos puntuales. Por ello, el coste real podía cambiar una vez entendida mejor la funcionalidad.
+
+### 4.4. Evolución de la precisión durante el proyecto
+
+La mejora no fue uniforme, pero sí se pueden observar cambios en la forma de planificar:
+
+1. **Sprint 1.** Las primeras historias se estimaron sin datos históricos ni experiencia con el stack. El trabajo se concentró principalmente en la definición del producto y del proceso.
+2. **Sprint 2.** La integración de Flask, SQLite y JavaScript puso de manifiesto costes no previstos y hizo visible el efecto de la sobreambición. La retrospectiva llevó al equipo a reducir el alcance y mejorar la coordinación.
+3. **Sprint 3.** Se terminó el arrastre del sprint anterior y se eligió menos trabajo funcional para incorporar pruebas y documentación. Este fue el primer ciclo en el que las pruebas se incluyeron como parte planificada del desarrollo.
+4. **Sprint 4.** Se añadieron dependencias técnicas y se verificó que cerrar una historia podía requerir establecer primero otros módulos. La calendarización mostró especialmente la relación entre HU05 y HU07.
+5. **Sprint 5.** El equipo tenía mayor familiaridad con las tecnologías y pudo desarrollar un volumen mayor de trabajo. La review muestra mayor número de incrementos terminados, aunque el resultado no permite demostrar una mejora cuantitativa del error de estimación.
+
+Esta evolución muestra aprendizaje cualitativo: el equipo pasó de estimar una historia solo por su pantalla o su tabla de datos a considerar backend, frontend, persistencia, pruebas, integración y documentación.
+
+### 4.5. Método que habríamos aplicado con la experiencia adquirida
+
+Para un proyecto posterior, el equipo utilizaría el siguiente proceso:
+
+| Elemento | Forma inicial | Forma propuesta |
+|---|---|---|
+| Unidad | Días sin equivalencia clara | Puntos de historia para complejidad relativa y horas-persona para desgloses técnicos |
+| Historia | Estimación directa sobre una ficha amplia | Refinamiento INVEST y descomposición vertical antes de estimar |
+| Escenario | Un único valor optimista | Valores optimista, probable y pesimista |
+| Incertidumbre | Sin margen explícito | Buffer para integración, pruebas y riesgos |
+| Datos | Sin histórico | Registro de estimación y esfuerzo real con la misma unidad |
+| Calibración | Estimación fija al inicio | Reestimación progresiva y velocidad histórica de sprints anteriores |
+
+Una estimación en tres puntos podría calcularse como:
+
+$$VE = \frac{V_o + 4V_m + V_p}{6}$$
+
+Por ejemplo, una historia con escenarios optimista de 4 horas-persona, probable de 8 y pesimista de 18 tendría un valor esperado de:
+
+$$VE = \frac{4 + 4\cdot8 + 18}{6} = 9\ \text{horas-persona}$$
+
+Este método no habría garantizado una estimación exacta, pero habría hecho visible la incertidumbre antes de comprometer la historia.
+
+Además, las tareas técnicas deberían desglosarse por análisis, diseño, backend, frontend, persistencia, pruebas, integración y documentación. La estimación final tendría que acompañarse de capacidad disponible, dependencias y una revisión posterior en la retrospectiva.
+
+### 4.6. Limitaciones de esta evaluación
+
+No disponemos de los tiempos reales dedicados a cada HU, ni de una velocidad histórica registrada en puntos o horas antes del Sprint 2. Por ello:
+
+- no podemos presentar porcentajes de desviación;
+- no podemos asegurar que una HU estimada en más días consumiera proporcionalmente más horas que otra;
+- no podemos atribuir todos los arrastres a la subestimación;
+- sí podemos constatar el cambio de estrategia entre sprints y las decisiones que tomamos a partir de las reviews y retrospectivas.
+
+La reflexión detallada y los datos por sprint también se conservan en [Reflexion-final-estimaciones-Sprints-1-a-5.md](Reflexion-final-estimaciones-Sprints-1-a-5.md).
 
 ## 5. Código
 
@@ -2288,7 +2287,7 @@ Al justificar el alcance final expliqué también por qué editar sesiones, marc
 
 #### Sprint 1
 
-La documentación de este sprint se revisó posteriormente. El historial recoge ediciones mías de la página del Sprint 1 el 19 y el 29 de octubre, una vez terminado el periodo que describe.
+Dentro del primer Sprint en el cual se desarrollaron las Historias de Usuario y se inició el trabajo en Github, ayudé en la elaboración de las historias de usuario que redactamos inicialmente para el proyecto.
 
 #### Sprint 2
 
@@ -2307,6 +2306,8 @@ En el Sprint 3 implementé la gestión de asignaturas y su apartado individual. 
 En las asignaturas, una misma operación se podía comportar de manera distinta según quién la hiciera. Por ejemplo, al editar un nombre con espacios alrededor se podía normalizar el texto antes de guardarlo. En cambio, un nombre que quedara vacío tenía que rechazarse. Al escribir el contrato de la API dejé ejemplos de los códigos de respuesta y expliqué qué campos podía esperar el frontend al abrir el detalle. Eso servía al equipo para reproducir un problema con una petición concreta sin tener que repetir todo el recorrido de la interfaz. [Contrato documentado y pruebas de asignaturas](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/f25fad8ba4328dfcfccb95b6efd3254a694eb84f)
 
 También trabajé en que las pruebas pudieran seguir usándose después de integrar cambios de varias personas. Reuní los casos de backend tras la integración de ramas y conservé sus comentarios. Para el frontend incorporé la configuración de Jest, una suite para la aplicación y las instrucciones de ejecución en el README de pruebas. Dejé separado qué podía comprobar el cliente de Flask y qué necesitaba ejecutar el JavaScript de la página. [Integración de las pruebas](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/89e624c54d3d8e54388de4252588aa8300d61c1c) · [Suite e instrucciones de Jest](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/1b70c3e70707abf611d6da0958c04bb781570375)
+
+Finalmente, documenté el desarrollo del sprint en la wiki del Github incluyendo el goal, planning, review y retrospective.
 
 #### Sprint 4
 
@@ -2329,6 +2330,8 @@ También revisé el plan desde la pantalla en la que empieza a usarlo el estudia
 **Qué revisamos con UniMovil.** En la reunión del 30 de noviembre, Joaquín llevó el registro y yo participé como revisor. Uno de los casos que contrastamos fue el de un gestor que abría un aviso A y enseguida seleccionaba otro B. Si la primera respuesta llegaba tarde, el formulario podía conservar los datos de A mientras la lista ya señalaba B. El grupo revisado aportó una prueba que invertía deliberadamente el orden de las respuestas. Ese ejemplo permitía verificar el problema con dos avisos concretos y comprobar sobre cuál se ejecutaba la acción.
 
 El segundo hallazgo grave trataba de una baja de cuenta. Si fallaba el proveedor de identidad, la cuenta podía seguir activa después de haber perdido sus adjuntos. Durante la revisión se distinguieron el fallo inicial y el reintento posterior, porque los archivos debían conservarse en el primero y eliminarse al completarse la baja. El acta recoge la respuesta del equipo de UniMovil y las pruebas de regresión que aportó. Mi participación fue revisar ese comportamiento y su evidencia junto al grupo. [Hallazgos 01 y 02, respuesta y verificación](../rtf/Acta_RTF_UniMovil_Grupo-6.md)
+
+Finalmente, estuve a cargo de la redacción de la documentación relacionada a este Sprint, recopilándola dentro de su respectivo apartado de "Sprint 5" en la wiki del Github.
 
 #### Sprint Final
 
