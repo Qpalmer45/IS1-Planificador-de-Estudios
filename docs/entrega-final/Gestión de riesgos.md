@@ -9,12 +9,12 @@ Dado que el proyecto utiliza Scrum, la monitorización de estos riesgos se integ
 Se han identificado los siguientes elementos de riesgo específicos que podrían comprometer el éxito del proyecto. Se han clasificado según su naturaleza (Proyecto, Técnicos, Negocio/Académico):
 
 ### Riesgos del Proyecto
-*   **[R1] Subestimación del tiempo de desarrollo:** Al tener Sprints de solo 2 semana y no tener experiencia previa, es altamente probable que las historias de usuario elegidas para desarrollar en un Sprint no puedan terminarse o las planificaciones y estimaciones de tiempo sean erróneas.
+*   **[R1] Subestimación del tiempo de desarrollo:** Al tener Sprints de solo dos semanas y no tener experiencia previa, es altamente probable que las historias de usuario elegidas para desarrollar en un Sprint no puedan terminarse o las planificaciones y estimaciones de tiempo sean erróneas.
 *   **[R2] Falta de disponibilidad del equipo:** Bajas por enfermedad o solapamiento con épocas de exámenes parciales en la UCM, reduciendo la capacidad del equipo (5 personas).
 *   **[R3] Conflictos de control de versiones:** Pérdida de trabajo o retrasos severos debido a una mala gestión de ramas y *merges* en GitHub por falta de coordinación.
 
 ### Riesgos Técnicos
-*   **[R4] Inexperiencia con el stack tecnológico / Cambio de tecnologías:** El proyecto inicialmente proponía React/Node.js, pero se ha migrado hacia Flask, Python y SQLite. La falta de fluidez del equipo con este nuevo entorno puede generar código ineficiente o retrasos.
+*   **[R4] Inexperiencia con el stack tecnológico / Cambio de tecnologías:** El equipo tuvo que aprender a trabajar con Flask, Python y SQLite. La falta de fluidez del equipo con este nuevo entorno puede generar código ineficiente o retrasos.
 *   **[R5] Complejidad del algoritmo de priorización:** El algoritmo que debe calcular los horarios de estudio automáticos teniendo en cuenta clases, entregas y disponibilidad puede ser más difícil de construir y verificar de lo esperado.
 *   **[R6] Integración inestable:** Dificultades al conectar de manera fluida el frontend (HTML/CSS/JS) con el backend (Flask) y la persistencia de datos (SQLite).
 *   **[R7] Corriente continua de cambios en requisitos:** Ajustes continuos en la definición de qué debe tener el planificador por falta de claridad inicial o por cambios indicados por la docencia.
@@ -48,6 +48,18 @@ Se ha estimado la probabilidad de que el riesgo se haga real y la gravedad de su
 
 ---
 
+La valoración inicial nos sirvió para decidir dónde emplear el tiempo. En R1, pasar HU01 y HU23 al Sprint 3 nos dio una medida concreta del coste de estimar por debajo del trabajo real. R2 tenía la misma consecuencia sobre el calendario, pero otra causa: en semanas de parciales disponíamos de menos horas aunque una historia estuviera bien estimada. En R4, aprender a conectar la pantalla, Flask y SQLite afectaba a varias historias a la vez. A R5 le dimos la mayor prioridad técnica porque un reparto erróneo de los minutos compromete el objetivo principal del Planificador, incluso si el calendario se dibuja correctamente. R9 recibió la mayor gravedad por otro motivo: una entrega que funciona puede dejar sin acreditar todo un apartado obligatorio de la asignatura.
+
+Para los otros cinco riesgos acordamos una prioridad menor en la matriz. Esta es la respuesta prevista si aparece alguno durante la preparación de la entrega.
+
+| Riesgo | Por qué le dimos ese impacto | Qué comprobar y cómo responder |
+|---|---|---|
+| R3 · Conflictos en GitHub | Un cambio solapado suele costar una nueva integración. El historial permite recuperar lo que había antes. | Si dos cambios afectan al mismo fichero, comparar las dos versiones con quienes las hicieron. Tras integrarlas, comprobar que se conservan ambos cambios y repetir las pruebas afectadas. |
+| R6 · Integración entre la interfaz y Flask | Una diferencia en un campo o una respuesta puede bloquear una operación concreta aunque el resto de la aplicación siga funcionando. | Si la pantalla da por guardado algo que desaparece al recargar, repetir la operación desde la interfaz, revisar la respuesta de Flask y consultar el dato guardado. Corregir el punto de desacuerdo y cubrir ese recorrido con una prueba. |
+| R7 · Cambios de requisitos | Cambiar un criterio después de empezar puede obligar a rehacer la ficha, el código y las pruebas. En HU27, por ejemplo, incorporar la búsqueda cambió lo que faltaba para completar la historia. | El Product Owner concreta el nuevo criterio con el equipo. Se actualizan la ficha y el backlog y se deja por escrito qué parte está entregada y cuál pasa a un sprint posterior. |
+| R8 · Lentitud del calendario | Estimamos un impacto bajo para una demora ocasional al actualizar una semana. El registro del Sprint 5 dejó pendiente medirla. Si impide utilizar el calendario, esa valoración debe revisarse. | Si la espera se repite, anotar con qué datos ocurre y medir por separado cuánto tarda en generarse el plan y cuánto tarda en mostrarse. Repetir el mismo caso después del ajuste. |
+| R10 · Salida de un integrante | La salida de quien conoce mejor un módulo comprometería tanto el desarrollo como su comprobación. El equipo conserva el código, pero otra persona necesitaría tiempo para retomarlo. | Si alguien deja el proyecto, identificar con el Scrum Master las tareas que quedan sin cubrir. Reasignar primero las que bloquean la entrega y dejar en sus issues el último cambio probado y el siguiente paso. |
+
 ## 4. Priorización del Riesgo
 El equipo dedica un plan de acción detallado a los riesgos de nivel intolerable (IN) o alto (H). Los riesgos medios, bajos y tolerables se mantienen bajo seguimiento. Con este corte, la matriz, la lista priorizada y el plan de acción coinciden en cinco riesgos: R5, R1, R2, R4 y R9.
 
@@ -61,15 +73,15 @@ El equipo dedica un plan de acción detallado a los riesgos de nivel intolerable
 ---
 
 ## 5. Plan de Reducción, Supervisión y Gestión del Riesgo (RSGR)
-A continuación, se detalla el plan de acción para los cinco riesgos priorizados en la sección 4. Se ha optado por una estrategia de **Control/Mitigación**.
+A continuación, se detalla el plan de acción para los cinco riesgos priorizados en la sección 4. Para cada riesgo recogimos las medidas preventivas y la alternativa prevista si llegaba a materializarse.
 
 ### 5.1 Riesgo 1: [R5] Complejidad del algoritmo de priorización (IN)
-*   **5.1.1 Reducción:** Prototipado iterativo. Se comenzará en el Sprint 2 con un algoritmo "ficticio" o de reglas extremadamente simples. Solo se añadirá complejidad matemática en los últimos sprints cuando la base de la app esté estable. Aplicación de desarrollo incremental extremo.
+*   **5.1.1 Reducción:** El plan inicial preveía un prototipo por etapas. Se comenzará en el Sprint 2 con un algoritmo "ficticio" o de reglas extremadamente simples. Solo se añadirá complejidad matemática en los últimos sprints cuando la base de la app esté estable. 
 *   **5.1.2 Supervisión:** El *Product Owner* verificará en cada *Sprint Review* si los resultados arrojados por el algoritmo son válidos. En la *Daily Scrum* se preguntará explícitamente si hay bloqueos en esta lógica.
 *   **5.1.3 Gestión (Contingencia):** Si para el penúltimo Sprint el algoritmo sigue sin funcionar correctamente, se "asumirá y degradará" el riesgo: el sistema pasará a permitir únicamente que el usuario asigne sus horas manualmente en bloques predefinidos, eliminando la automatización pero asegurando un producto entregable y funcional.
 
 ### 5.2 Riesgo 2: [R1] Subestimación de tiempos en Sprints cortos (H)
-*   **5.2.1 Reducción:** *Fregado de requisitos*. Aplicación estricta del concepto de Producto Mínimo Viable (MVP). Las Historias de Usuario (ej. *Como estudiante, quiero ingresar mis clases...*) se dividirán en subtareas de máximo 1-2 días de esfuerzo.
+*   **5.2.1 Reducción:** Revisión del alcance antes de comprometer las historias. Aplicación estricta del concepto de Producto Mínimo Viable (MVP). Las Historias de Usuario (ej. *Como estudiante, quiero ingresar mis clases...*) se dividirán en subtareas de máximo 1-2 días de esfuerzo.
 *   **5.2.2 Supervisión:** Monitoreo activo del trabajo en curso usando el tablero de GitHub Projects (Kanban integrado). El Scrum Master velará por limitar el *Work In Progress (WIP)* para evitar cuellos de botella diarios.
 *   **5.2.3 Gestión (Contingencia):** Si al cierre del Sprint 3 se constata que la velocidad del equipo es muy inferior a la estimada, el *Product Owner* reordenará y eliminará Historias de Usuario del *Product Backlog* que aporten menor valor, negociando el alcance final.
 
@@ -212,3 +224,11 @@ Para asegurar que este documento no quede en el olvido, la monitorización y act
 | R8 | Bajo seguimiento | Pendiente de una evaluación específica de rendimiento. |
 | R9 | Parcialmente mitigado | RTF, pruebas y mejoras de la documentación. |
 | R10 | No materializado según los registros | Se mantiene la supervisión de la disponibilidad del equipo. |
+
+### Sprint Final · Seguimiento a 12 de diciembre de 2026
+
+Durante la preparación de la entrega pudimos comprobar dos riesgos con casos concretos. Para R5, una prueba plantea una demanda de 600 minutos y una disponibilidad de 420. El resultado tiene que conservar los dos valores que importan al estudiante: 420 minutos asignados y 180 que siguen sin caber. Si cambiamos el reparto, ese ejemplo permite detectar que se han perdido minutos aunque la semana siga apareciendo en pantalla. [Pruebas del reparto de horas](../../tests/test_reparto_horas.py)
+
+Para R6, el hallazgo G5-04 nos llevó a comprobar qué pasaba con las actividades al borrar una asignatura. Con un examen asociado se rechazó el borrado. Sin examen, se pudo borrar la asignatura y se conservaron la tarea y la entrega. La comprobación se hizo sobre una copia de SQLite con datos ficticios. Para R9, el mismo registro deja ver una diferencia importante: la corrección de la matriz de riesgos ya figura verificada, mientras que G4-G-01/G5-14 todavía pide la revisión de un cambio del Sprint Final por alguien distinto de su autor. Para cerrar ese punto hace falta identificar el cambio revisado, quién lo comprobó y el resultado. [Seguimiento de las RTF](../rtf/Seguimiento.md)
+
+A esta fecha, R8 sigue sin una medición específica de rendimiento y en el seguimiento de R10 no consta la salida de ningún integrante. La comprobación de la versión que se publique y el resultado de la revisión entre compañeros corresponden al cierre del sprint. [Verificación de la release](Verificacion-de-la-release.md)
