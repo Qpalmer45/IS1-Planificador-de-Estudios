@@ -1739,7 +1739,31 @@ La verificación debe incluir criterios de aceptación, pruebas reproducibles, i
 
 **Próximos pasos:** normalizar estados de Issues, corregir hallazgos de RTF y priorizar persistencia de sesiones, disponibilidad recurrente detallada y accesibilidad.
 
-### 2.8. Descripción del contenido del repositorio en github
+### 2.8. Descripción del contenido del repositorio en GitHub
+
+La rama `main` reúne el código del Planificador, sus pruebas y la documentación que entregamos. Para revisar el proyecto se puede empezar por la [carpeta de entrega final](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/tree/main/docs/entrega-final), donde está esta memoria junto con los documentos que la respaldan. La [wiki del proyecto](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/wiki) permite seguir el trabajo en el orden en que lo organizamos por sprints. Para localizar la evidencia de una afirmación concreta, el punto de entrada más directo es el [índice de evidencias](Indice-de-evidencias.md).
+
+#### Documentos de la entrega final
+
+| Qué se quiere consultar | Documento | Qué recoge |
+| --- | --- | --- |
+| Visión de conjunto | [Memoria final](Memoria%20Final.md) | Reúne la explicación del método Scrum, la gestión de riesgos, las revisiones técnicas, las estimaciones, las pruebas, el uso de IA y las aportaciones individuales. |
+| Alcance del producto | [Historias de usuario](Historias-de-usuario.md) y [HU fuera de la entrega](HU-fuera-de-la-entrega.md) | El catálogo permite localizar una historia por identificador y consultar sus criterios y estado. El segundo documento explica qué quedó fuera y por qué. |
+| Selección del trabajo | [Sprint plannings](Sprint%20plannings.md) y [Sprint backlogs](Sprint%20backlogs.md) | Los plannings recogen el objetivo y la selección de cada iteración. Los backlogs permiten consultar las historias y el trabajo previsto para alcanzarlo. |
+| Resultado y aprendizaje | [Sprint reviews](Sprint%20reviews.md) y [Sprint retrospectives](Sprint%20retrospectives.md) | Las reviews permiten contrastar lo previsto con el incremento presentado. Las retrospectivas recogen dificultades de organización y acuerdos para el trabajo posterior. |
+| Riesgos y estimaciones | [Gestión de riesgos](Gesti%C3%B3n%20de%20riesgos.md) y [reflexión sobre las estimaciones de los sprints 1 a 5](Reflexion-final-estimaciones-Sprints-1-a-5.md) | El primero identifica riesgos, prioridades y medidas de seguimiento. El segundo revisa cómo estimamos el esfuerzo y qué aprendimos del trabajo que pasó de un sprint al siguiente. |
+| Código y pruebas | [Código y pruebas](04-Codigo-y-pruebas.md) | Explica cómo se eligieron los casos, qué partes de la aplicación ejercitan y hasta dónde llegan los resultados de cobertura. |
+| Evidencias y versión de entrega | [Índice de evidencias](Indice-de-evidencias.md) y [verificación de la release](Verificacion-de-la-release.md) | El índice remite a los documentos y cambios que respaldan la memoria. La verificación identifica la versión probada, los resultados registrados y las comprobaciones pendientes para el cierre. |
+
+#### Cómo contrastar una historia con la wiki
+
+HU07, el calendario semanal, ilustra cómo leer los documentos juntos. Aparece entre las historias previstas en el [Sprint 4](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/wiki/Sprint-4) y vuelve a aparecer en el [Sprint 5](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/wiki/Sprint-5), cuando el calendario ya puede mostrar las sesiones del motor de planificación. Consultar el planning junto a la review permite distinguir en qué sprint se seleccionó la historia y en cuál se pudo demostrar el resultado. Para seguir otra funcionalidad se puede partir del [índice del backlog de la wiki](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/wiki/Indice-del-backlog), localizar su HU y abrir la issue enlazada en la ficha. La wiki también conserva la [gestión del riesgo](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/wiki/Gesti%C3%B3n-del-riesgo) y la [reflexión sobre las estimaciones](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/wiki/Reflexi%C3%B3n-Estimacion).
+
+#### Dónde comprobar el funcionamiento
+
+El [README](../../README.md) explica cómo poner en marcha la aplicación. [app.py](../../app.py) es el punto de entrada de Flask, [backend](../../backend) reúne los módulos del servidor y [planificador.py](../../planificador.py) contiene la lógica de reparto de las sesiones. Para seguir una acción desde el navegador se pueden consultar las plantillas en [templates](../../templates) y el JavaScript y los estilos en [static](../../static). Los casos automatizados de Python y JavaScript están en [tests](../../tests), y la [documentación técnica](../tecnica) amplía la información sobre la aplicación y su API.
+
+Los materiales de las revisiones técnicas se consultan también fuera de la carpeta de entrega final. En [docs](..) figuran las actas de las revisiones recibidas de los grupos [4](../Acta_RTF_Planificador_de_Estudios_Grupo-4.md) y [5](../Acta_RTF_Planificador_de_Estudios_Grupo-5.md), además de las guías de corrección. La carpeta [rtf](../rtf) reúne los informes de revisión y el [registro de seguimiento](../rtf/Seguimiento.md), donde se puede comprobar el estado de cada hallazgo.
 
 ## 3. Otras tareas de gestión del proyecto
 
