@@ -2,6 +2,23 @@
 
 ## 1. Introducción
 
+Esta memoria recoge el desarrollo del **Planificador de Estudios**, una aplicación web creada por el Grupo 6 para la asignatura Ingeniería del Software I del curso 2026–2027. El proyecto tiene como finalidad ayudar al estudiante a organizar su trabajo académico a partir de la información que registra sobre sus asignaturas, exámenes, tareas y entregas, disponibilidad, horario de clases y preferencias de estudio.
+
+La aplicación permite gestionar asignaturas y su temario, registrar actividades académicas con fechas límite, introducir las horas lectivas y los periodos no lectivos, generar un plan semanal de estudio y visualizar las sesiones en una vista de siete días. También incorpora objetivos semanales por asignatura, prioridad y dificultad, recordatorios, una lista rápida de pendientes y juegos breves para los descansos. Para su desarrollo se utilizaron Python y Flask en el backend, HTML, CSS y JavaScript en el frontend y SQLite como base de datos, junto con `unittest` y Jest para las pruebas.
+
+La memoria tiene dos objetivos principales. El primero es describir qué ha construido el equipo y explicar cómo funciona el producto entregado. El segundo es recoger el proceso que ha permitido llegar a esa versión, mostrando cómo se ha aplicado Scrum y cómo han evolucionado la organización, el producto, las estimaciones y la calidad del trabajo a lo largo de los sprints.
+
+A continuación, el documento se organiza en los siguientes apartados:
+
+- El **apartado 2** describe la estructura del equipo Scrum, las Historias de Usuario, las reviews, retrospectivas y plannings, la evolución del Product y Sprint Backlog y el uso de las funcionalidades de GitHub.
+- El **apartado 3** recoge las tareas de gestión no incluidas directamente en Scrum, como la gestión de riesgos y las Revisiones Técnicas Formales realizadas a otros grupos y recibidas sobre el Planificador.
+- El **apartado 4** presenta una reflexión detallada sobre las estimaciones iniciales, las desviaciones observadas y las mejoras metodológicas propuestas.
+- El **apartado 5** explica el diseño y ejecución de las pruebas de Python y JavaScript, su uso durante el desarrollo y sus resultados y limitaciones.
+- El **apartado 6** documenta los usos realizados de herramientas de IA generativa, tanto en la generación y revisión de código como en la organización y redacción de documentación.
+- El **apartado 7** describe el trabajo y las contribuciones concretas de cada miembro del grupo.
+
+La memoria se acompaña de enlaces a issues, commits, actas, documentos técnicos, resultados de pruebas y otras evidencias del repositorio. Las afirmaciones sobre el alcance o el estado de una funcionalidad se contrastan con el código, las pruebas y las fichas de Historia de Usuario disponibles en la entrega.
+
 ## 2. Scrum
 
 ### 2.1. Estructura y funcionamiento del equipo Scrum
@@ -2116,7 +2133,7 @@ Otra parte importante fue pedir comentarios y explicaciones sobre el código. Cu
 
 También utilicé la IA para solucionar errores y depurar. En esos casos proporcionaba el mensaje de fallo, el fragmento afectado y el resultado observado, y pedía posibles causas o una secuencia de diagnóstico. Las propuestas no se incorporaban automáticamente: primero comprobaba si estaban justificadas, reproducía el error y ejecutaba las pruebas necesarias. Así pude separar problemas de validación, persistencia, pertenencia de datos y ejecución de los tests, especialmente al trabajar con asignaturas, temas, bases temporales y operaciones sobre cuentas distintas.
 
-La IA fue sobre todo una herramienta para obtener una primera implementación, comprender código existente y localizar posibles causas de un fallo. Las decisiones finales, las modificaciones del producto y la comprobación de que la solución resolvía el problema seguían siendo trabajo mío. Los cambios se contrastaban con el código, las pruebas y los criterios de aceptación de la historia. Entre las tareas respaldadas por esta forma de trabajo están la gestión de asignaturas y temario, las pruebas de backend y frontend y el aislamiento de la base usada en las comprobaciones. [API y aislamiento entre cuentas](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/f25fad8ba4328dfcfccb95b6efd3254a694eb84f) · [Implementación y pruebas del temario](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/f5dcd8d10b8d15c439b00c4dc0c5a9c272f40169) · [Aislamiento de las pruebas](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/f45cf9d2ea0b31df62c20c3cb88b37e97b1fb8c0)
+La IA fue sobre todo una herramienta para obtener una primera implementación, comprender código existente y localizar posibles causas de un fallo. Las decisiones finales, las modificaciones del producto y la comprobación de que la solución resolvía el problema seguían siendo trabajo mío. Los cambios se contrastaban con el código, las pruebas y los criterios de aceptación de la historia. Entre las tareas respaldadas por esta forma de trabajo están la gestión de asignaturas y temario, las pruebas de backend y frontend y el aislamiento de la base usada en las comprobaciones.
 
 | Integrante | Herramientas de IA utilizadas |
 | --- | --- |
