@@ -2156,36 +2156,118 @@ En conjunto, participé en definir qué se iba a entregar, convertirlo en trabaj
 
 ### 7.2. Antonio Bucciarelli Imbrondone — Desarrollo y revisión del backlog
 
-**De la lista de tareas a una aplicación con cuentas.** En el Sprint 2 me ocupé de un cambio que afectaba a toda la aplicación. Hasta entonces bastaba con enseñar una lista de To-Dos. Al introducir cuentas, había que saber a quién pertenecía cada tarea. Implementé el registro, el inicio de sesión y la gestión de la sesión en Flask. Modifiqué el esquema de datos y la API para asociar los To-Dos con su usuario. Preparé también las pantallas de registro y acceso para que ese recorrido pudiera hacerse desde el navegador. [Cuentas y API de To-Dos](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/677152cfe88277dec94be61d2bd4626bb205d6b5) · [Formulario de registro](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/0b8d8baf6de9dc4238078b3ef18cafa0a4f35cda)
+#### Sprint 1
 
-**Dificultad, prioridad y preferencias de estudio.** En el Sprint 4 desarrollé la HU12. Una asignatura podía resultar difícil y, aun así, tener menos prioridad que una entrega cercana. Por eso guardé por separado la dificultad y la prioridad de las asignaturas, y mantuve una prioridad propia para las tareas. Actualicé el formulario, la validación de la API y las pruebas. En el Sprint 5 añadí otra decisión del estudiante mediante la HU16. Si indicaba que se concentraba mejor en una franja concreta, el planificador debía favorecer los huecos de esa franja. Implementé esa priorización y escribí pruebas tanto para la API y el motor como para el recorrido de preferencias en la interfaz. [HU12 y sus pruebas](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/ae5c930e440c5a0a6ea016c053a7607f69ba33e0) · [Prioridad de los huecos](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/f8981dc929d481a325e89547035162e18dbaa673) · [Pruebas de API](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/37ec89651bf34849b24bec80f4d8bd8b98efb638) · [Prueba del formulario](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/69fb4e619adaa58f96202183f76062c805bf3305)
+La página del Sprint 1 recoge el arranque del equipo. Mis ediciones de esa página datan del 18 de octubre, ya durante el Sprint 2.
 
-**Qué contaba como una historia terminada.** Revisé el catálogo historia por historia para aclarar los criterios y evitar que el mismo trabajo figurara varias veces. Un ejemplo fue la incorporación de HU28 y HU29 a HU27, que también reflejé en el análisis INVEST. Después de las revisiones externas volví sobre los estados de las historias y documenté por qué algunas funcionalidades quedaban dentro del alcance final. También dejé por escrito el motivo de la duración del Sprint 2, que se perdía si solo se miraban las fechas de inicio y cierre. [Consolidación de HU27](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/f7ab848ce331f7abffdf4c027e7f09ac36b56096) · [Decisiones de alcance](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/73873c5eeabcd8550d635eb3781c7f62be859470) · [Duración del Sprint 2](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/80b2934b5956bc4c058fe4b3af25056d1dad130b)
+#### Sprint 2
 
-**Una comprobación sobre datos anteriores.** Para el hallazgo G5-04 preparé una verificación del borrado de asignaturas sobre una copia de SQLite de la versión revisada. Esto permitía repetir el caso con datos de esa versión y conservar el original. Documenté el comportamiento con y sin exámenes y enlacé el resultado desde la historia, la documentación de la API y el seguimiento de la RTF. [Verificación de G5-04 y documentación de HU01](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/3e3bc408fbd407ebf5e3aa3a052d767f59a94e85)
+El 18 de octubre revisé en la wiki la documentación del primer sprint.
+
+En el Sprint 2 me ocupé de un cambio que afectaba a toda la aplicación. Hasta entonces bastaba con enseñar una lista de To-Dos. Al introducir cuentas, había que saber a quién pertenecía cada tarea. Implementé el registro, el inicio de sesión y la gestión de la sesión en Flask. Modifiqué el esquema de datos y la API para asociar los To-Dos con su usuario. Preparé también las pantallas de registro y acceso para que ese recorrido pudiera hacerse desde el navegador. [Cuentas y API de To-Dos](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/677152cfe88277dec94be61d2bd4626bb205d6b5) · [Formulario de registro](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/0b8d8baf6de9dc4238078b3ef18cafa0a4f35cda)
+
+#### Sprint 3
+
+El 30 de octubre actualicé en la wiki la documentación del Sprint 2. [Historial del Sprint 2](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/wiki/Sprint-2/_history)
+
+#### Sprint 4
+
+En el Sprint 4 desarrollé la HU12. Una asignatura podía resultar difícil y, aun así, tener menos prioridad que una entrega cercana. Por eso guardé por separado la dificultad y la prioridad de las asignaturas, y mantuve una prioridad propia para las tareas. Actualicé el formulario, la validación de la API y las pruebas. [HU12 y sus pruebas](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/ae5c930e440c5a0a6ea016c053a7607f69ba33e0)
+
+#### Sprint 5
+
+En el Sprint 5 añadí otra decisión del estudiante mediante la HU16. Si indicaba que se concentraba mejor en una franja concreta, el planificador debía favorecer los huecos de esa franja. Implementé esa priorización y escribí pruebas tanto para la API y el motor como para el recorrido de preferencias en la interfaz. [Prioridad de los huecos](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/f8981dc929d481a325e89547035162e18dbaa673) · [Pruebas de API](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/37ec89651bf34849b24bec80f4d8bd8b98efb638) · [Prueba del formulario](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/69fb4e619adaa58f96202183f76062c805bf3305)
+
+Revisé el catálogo historia por historia para aclarar los criterios y evitar que el mismo trabajo figurara varias veces. Un ejemplo fue la incorporación de HU28 y HU29 a HU27, que también reflejé en el análisis INVEST. [Consolidación de HU27](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/f7ab848ce331f7abffdf4c027e7f09ac36b56096)
+
+#### Sprint Final
+
+Después de las revisiones externas volví sobre los estados de las historias y documenté por qué algunas funcionalidades quedaban dentro del alcance final. También dejé por escrito el motivo de la duración del Sprint 2, que se perdía si solo se miraban las fechas de inicio y cierre. [Decisiones de alcance](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/73873c5eeabcd8550d635eb3781c7f62be859470) · [Duración del Sprint 2](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/80b2934b5956bc4c058fe4b3af25056d1dad130b)
+
+Para el hallazgo G5-04 preparé una verificación del borrado de asignaturas sobre una copia de SQLite de la versión revisada. Esto permitía repetir el caso con datos de esa versión y conservar el original. Documenté el comportamiento con y sin exámenes y enlacé el resultado desde la historia, la documentación de la API y el seguimiento de la RTF. [Verificación de G5-04 y documentación de HU01](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/3e3bc408fbd407ebf5e3aa3a052d767f59a94e85)
 
 ### 7.3. Yong Sheng Zhou Zhou — Scrum Master y desarrollo
 
-**Seguimiento de los sprints.** Como Scrum Master trabajé en que se pudiera reconstruir qué habíamos previsto, qué se había enseñado y qué acordábamos cambiar después. Mantuve páginas de sprint en la wiki y, para la entrega, reuní los plannings, las reviews y las retrospectivas de los cinco primeros sprints. Al reunir los backlogs con sus documentos y trasladar la reflexión sobre estimaciones a la memoria, quedó más fácil comparar el plan inicial con lo que el equipo acabó entregando. [Plannings](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/a6a6c8b1192d3b1f925cb6973b0a341fdd47de42) · [Reviews](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/596e7627aac32ce7ea9020c9acacc25afcc15227) · [Retrospectivas](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/1f6be7d16fc752a5ce079bfd66b40ab709701c64) · [Reflexión sobre estimaciones](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/c1a41498cfb468b241c6196bd974191ffd860404)
+#### Sprint 1
 
-**Asignaturas y temario.** En el Sprint 3 implementé la gestión de asignaturas y su apartado individual. Además de crear, editar y borrar, comprobé los límites entre cuentas. Si un usuario pedía por su identificador una asignatura de otra persona, la API debía responder igual que ante una asignatura inexistente. Documenté ese contrato y añadí pruebas para la autenticación, las entradas vacías y las operaciones sobre una asignatura concreta. Incorporé también pruebas de interfaz con Jest. En el Sprint 4 amplié el apartado con el temario y corregí un detalle al editarlo: al borrar líneas vacías, la limpieza tenía que conservarse después de guardar y volver a abrir. [API y aislamiento entre cuentas](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/f25fad8ba4328dfcfccb95b6efd3254a694eb84f) · [Primeras pruebas con Jest](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/1b70c3e70707abf611d6da0958c04bb781570375) · [Gestión del temario](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/f5dcd8d10b8d15c439b00c4dc0c5a9c272f40169) · [Corrección del guardado](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/12d7c69222c994f2a34c091555ba1e0ec1ffb9ca)
+La documentación de este sprint se revisó posteriormente. Mi edición de la página del Sprint 1 quedó registrada el 29 de octubre, durante el Sprint 3.
 
-**Leer el plan tal como transcurre el día.** En el Sprint 5 corregí la vista que mezclaba horas ocupadas y sesiones de estudio. La prueba anterior solo comprobaba el orden de las sesiones, por lo que podía pasar aunque una clase apareciera fuera de lugar. Amplié la comprobación al conjunto. También añadí la visualización de los descansos entre sesiones consecutivas y pruebas específicas para ese caso. En paralelo corregí un fallo al añadir tareas y entregas para que llegaran al plan de estudio. [Orden cronológico y prueba](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/e3dde03e86ca3cdb007df9f01dcd8a17413e7830) · [Descansos](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/da73f33c128e7f81a01ed1a0076a28adf1ddd714) · [Pruebas de descansos](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/f055f102c1a826d9fe908be78c7cf70ac50f037b) · [Tareas y entregas en el plan](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/c3de7ba09a8df2c6f420d56d17ce5b31dfd9ac41)
+#### Sprint 2
 
-**Revisión y cierre.** Participé como revisor en la RTF de UniMovil junto a Joaquín. En nuestro propio producto corregí el aislamiento de la base de pruebas y revisé qué ocurría cuando se intentaba eliminar una asignatura que tenía tareas, entregas o exámenes asociados. Eran problemas distintos: uno afectaba a la fiabilidad de las comprobaciones del equipo y el otro a los datos que encontraba el estudiante al usar la aplicación. [Acta de UniMovil](../rtf/Acta_RTF_UniMovil_Grupo-6.md) · [Aislamiento de las pruebas](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/f45cf9d2ea0b31df62c20c3cb88b37e97b1fb8c0) · [Borrado con datos asociados](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/646749ac7d739d33050eae15139cef1d042be4d5)
+En octubre actualicé la página del Sprint 2 y creé en la wiki la página de gestión del riesgo. [Historial del Sprint 2](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/wiki/Sprint-2/_history)
+
+#### Sprint 3
+
+Abrí la página del Sprint 3 y actualicé la del Sprint 1.
+
+En el Sprint 3 implementé la gestión de asignaturas y su apartado individual. Además de crear, editar y borrar, comprobé los límites entre cuentas. Si un usuario pedía por su identificador una asignatura de otra persona, la API debía responder igual que ante una asignatura inexistente. Documenté ese contrato y añadí pruebas para la autenticación, las entradas vacías y las operaciones sobre una asignatura concreta. Incorporé también pruebas de interfaz con Jest. [API y aislamiento entre cuentas](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/f25fad8ba4328dfcfccb95b6efd3254a694eb84f) · [Primeras pruebas con Jest](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/1b70c3e70707abf611d6da0958c04bb781570375)
+
+#### Sprint 4
+
+En el Sprint 4 amplié el apartado con el temario y corregí un detalle al editarlo: al borrar líneas vacías, la limpieza tenía que conservarse después de guardar y volver a abrir. [Gestión del temario](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/f5dcd8d10b8d15c439b00c4dc0c5a9c272f40169) · [Corrección del guardado](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/12d7c69222c994f2a34c091555ba1e0ec1ffb9ca)
+
+#### Sprint 5
+
+En el Sprint 5 corregí la vista que mezclaba horas ocupadas y sesiones de estudio. La prueba anterior solo comprobaba el orden de las sesiones, por lo que podía pasar aunque una clase apareciera fuera de lugar. Amplié la comprobación al conjunto. También añadí la visualización de los descansos entre sesiones consecutivas y pruebas específicas para ese caso. En paralelo corregí un fallo al añadir tareas y entregas para que llegaran al plan de estudio. [Orden cronológico y prueba](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/e3dde03e86ca3cdb007df9f01dcd8a17413e7830) · [Descansos](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/da73f33c128e7f81a01ed1a0076a28adf1ddd714) · [Pruebas de descansos](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/f055f102c1a826d9fe908be78c7cf70ac50f037b) · [Tareas y entregas en el plan](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/c3de7ba09a8df2c6f420d56d17ce5b31dfd9ac41)
+
+Participé como revisor en la RTF de UniMovil junto a Joaquín. [Acta de UniMovil](../rtf/Acta_RTF_UniMovil_Grupo-6.md)
+
+#### Sprint Final
+
+En nuestro propio producto corregí el aislamiento de la base de pruebas y revisé qué ocurría cuando se intentaba eliminar una asignatura que tenía tareas, entregas o exámenes asociados. Eran problemas distintos: uno afectaba a la fiabilidad de las comprobaciones del equipo y el otro a los datos que encontraba el estudiante al usar la aplicación. [Aislamiento de las pruebas](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/f45cf9d2ea0b31df62c20c3cb88b37e97b1fb8c0) · [Borrado con datos asociados](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/646749ac7d739d33050eae15139cef1d042be4d5)
+
+Como Scrum Master trabajé en que se pudiera reconstruir qué habíamos previsto, qué se había enseñado y qué acordábamos cambiar después. Mantuve páginas de sprint en la wiki y, para la entrega, reuní los plannings, las reviews y las retrospectivas de los cinco primeros sprints. Al reunir los backlogs con sus documentos y trasladar la reflexión sobre estimaciones a la memoria, quedó más fácil comparar el plan inicial con lo que el equipo acabó entregando. [Plannings](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/a6a6c8b1192d3b1f925cb6973b0a341fdd47de42) · [Reviews](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/596e7627aac32ce7ea9020c9acacc25afcc15227) · [Retrospectivas](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/1f6be7d16fc752a5ce079bfd66b40ab709701c64) · [Reflexión sobre estimaciones](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/c1a41498cfb468b241c6196bd974191ffd860404)
 
 ### 7.4. Andrés Fernández Cordero — Desarrollo, backlog y trazabilidad
 
-**Recordatorios.** En el Sprint 4 implementé la primera versión de los recordatorios de la HU19. Más adelante, al contrastar lo que se veía en pantalla con los criterios de aceptación, corregí un dato que faltaba: el aviso debía mostrar la asignatura. Con varias actividades próximas, ese dato permitía identificar a qué materia correspondía cada aviso. [Implementación de HU19](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/624916da7acaaa8ceb573291e6589ab972d0a51a) · [Corrección del criterio CA02](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/eb3ecc78f3b8eec10ddc8514b41a14df56b13709)
+#### Sprint 1
 
-**Backlog y revisión técnica.** En el Sprint 5 preparé un índice único para localizar las historias del backlog. Marqué duplicados y enlacé HU45, HU46 y HU47 con sus issues, de forma que quien revisara una historia pudiera continuar hasta su seguimiento. También preparé un recorrido de pruebas para la revisión técnica y participé con Antonio y Pablo en la revisión de Buscador de Sombras. [Índice del backlog](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/9ee50011039df405ba95e449fb87c715ee7b0a0a) · [Duplicados](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/51bca20ab5fc11b16950168651b4facb139ac608) · [Historias e issues](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/397f01fbca7d16c72bcf3b8dae94ae747e4e16b5) · [Recorrido de revisión](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/95cf791b0d8f4bdcb4d7e42b3bd5d73e8d290e85)
+En el historial de este sprint no se ha identificado una entrega individual.
 
-**De los hallazgos a la memoria.** En el Sprint Final reuní los resultados de pruebas en una tabla y documenté la relación entre historias y pruebas. Corregí enlaces a la wiki y trabajé en las reflexiones de la memoria sobre cómo evolucionó la forma de planificar. También apliqué una corrección en Flask para leer la clave de sesión del entorno y dejar el modo de depuración desactivado por defecto. [Resultados y trazabilidad](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/2427691d9b12cce9ac38e36b5caa7713701e5ae8) · [Reflexión sobre la planificación](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/f7e44e605954549d42d44d94c529c47f60f97c9a) · [Configuración de Flask](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/74b808c43d35c7dc5fa647c4cd69a15c0db570ec)
+#### Sprint 2
+
+En el historial de este sprint no se ha identificado una entrega individual.
+
+#### Sprint 3
+
+En el historial de este sprint no se ha identificado una entrega individual.
+
+#### Sprint 4
+
+En el Sprint 4 implementé la primera versión de los recordatorios de la HU19. [Implementación de HU19](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/624916da7acaaa8ceb573291e6589ab972d0a51a)
+
+#### Sprint 5
+
+En el Sprint 5 preparé un índice único para localizar las historias del backlog. Marqué duplicados y enlacé HU45, HU46 y HU47 con sus issues, de forma que quien revisara una historia pudiera continuar hasta su seguimiento. También preparé un recorrido de pruebas para la revisión técnica y participé con Antonio y Pablo en la revisión de Buscador de Sombras. [Índice del backlog](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/9ee50011039df405ba95e449fb87c715ee7b0a0a) · [Duplicados](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/51bca20ab5fc11b16950168651b4facb139ac608) · [Historias e issues](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/397f01fbca7d16c72bcf3b8dae94ae747e4e16b5) · [Recorrido de revisión](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/95cf791b0d8f4bdcb4d7e42b3bd5d73e8d290e85)
+
+#### Sprint Final
+
+Más adelante, al contrastar lo que se veía en pantalla con los criterios de aceptación, corregí un dato que faltaba: el aviso debía mostrar la asignatura. Con varias actividades próximas, ese dato permitía identificar a qué materia correspondía cada aviso. [Corrección del criterio CA02](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/eb3ecc78f3b8eec10ddc8514b41a14df56b13709)
+
+En el Sprint Final reuní los resultados de pruebas en una tabla y documenté la relación entre historias y pruebas. Corregí enlaces a la wiki y trabajé en las reflexiones de la memoria sobre cómo evolucionó la forma de planificar. También apliqué una corrección en Flask para leer la clave de sesión del entorno y dejar el modo de depuración desactivado por defecto. [Resultados y trazabilidad](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/2427691d9b12cce9ac38e36b5caa7713701e5ae8) · [Reflexión sobre la planificación](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/f7e44e605954549d42d44d94c529c47f60f97c9a) · [Configuración de Flask](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/74b808c43d35c7dc5fa647c4cd69a15c0db570ec)
 
 ### 7.5. Pablo Hernández Roldán — Horario de clases e integración del backend
 
-**Sprints 1 a 3.** En el historial revisado de la rama principal y de la wiki no consta una entrega individual identificable de Pablo en los sprints 1 y 3. En el Sprint 2 sí aparecen dos ediciones del pie de página de la wiki el 19 de octubre. La documentación de esos tres sprints permite identificar ese trabajo de navegación, pero no atribuirle una funcionalidad de la aplicación en ese periodo. [Historial del pie de página](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/wiki/_Footer/_history)
+#### Sprint 1
 
-**Sprints 4 y 5.** En el Sprint 4 implementó el horario de clases y los periodos festivos. Esto dio al estudiante un lugar donde registrar cuándo tenía clase, información que después podía usar el planificador semanal. En el Sprint 5 trabajó en los colores del horario y de las asignaturas, añadió la visualización de la contraseña en el acceso y el registro e incorporó el récord de los minijuegos. También participó con Antonio y Andrés en la revisión de Buscador de Sombras. [Horario de clases y festivos](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/bf8af39a954acca71c25ebf6f1a7f66e44785265) · [Color en el horario](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/4af20f0719176c70db8c78cac516fd99bd6f2cc8) · [Mostrar contraseña en el acceso](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/d66cd03c96eb36ba416c6dbea1d6f2a66de8766d) · [Récord de minijuegos](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/3b2656786fd0af5570718e9cb86a58ca33c72b0f)
+En el historial de este sprint no se ha identificado una entrega individual.
 
-**Sprint Final.** Su cambio de mayor alcance fue la reorganización del backend para resolver el hallazgo M-05. Separó de `app.py` el acceso a la base de datos y las rutas de autenticación, horarios, asignaturas, recordatorios y otras funciones. Así, por ejemplo, quien necesitara revisar cómo se guarda una clase podía ir directamente al módulo de horarios. El mismo cambio adaptó pruebas a la nueva organización. [Reorganización del backend y ajustes de pruebas](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/6b0a96d73e3100d83e1570ee97f3a22d477a63c8)
+#### Sprint 2
+
+El 19 de octubre Pablo creó y actualizó el pie de página de la wiki. [Historial del pie de página](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/wiki/_Footer/_history)
+
+#### Sprint 3
+
+En el historial de este sprint no se ha identificado una entrega individual.
+
+#### Sprint 4
+
+En el Sprint 4 implementó el horario de clases y los periodos festivos. Esto dio al estudiante un lugar donde registrar cuándo tenía clase, información que después podía usar el planificador semanal. [Horario de clases y festivos](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/bf8af39a954acca71c25ebf6f1a7f66e44785265)
+
+#### Sprint 5
+
+En el Sprint 5 trabajó en los colores del horario y de las asignaturas, añadió la visualización de la contraseña en el acceso y el registro e incorporó el récord de los minijuegos. También participó con Antonio y Andrés en la revisión de Buscador de Sombras. [Color en el horario](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/4af20f0719176c70db8c78cac516fd99bd6f2cc8) · [Mostrar contraseña en el acceso](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/d66cd03c96eb36ba416c6dbea1d6f2a66de8766d) · [Récord de minijuegos](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/3b2656786fd0af5570718e9cb86a58ca33c72b0f)
+
+#### Sprint Final
+
+Su cambio de mayor alcance fue la reorganización del backend para resolver el hallazgo M-05. Separó de `app.py` el acceso a la base de datos y las rutas de autenticación, horarios, asignaturas, recordatorios y otras funciones. Así, por ejemplo, quien necesitara revisar cómo se guarda una clase podía ir directamente al módulo de horarios. El mismo cambio adaptó pruebas a la nueva organización. [Reorganización del backend y ajustes de pruebas](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/6b0a96d73e3100d83e1570ee97f3a22d477a63c8)
