@@ -349,6 +349,13 @@
     const faltan = Object.values(plan.deficit_minutos_por_asignatura || {}).reduce((a, b) => a + b, 0)
       + Object.values(plan.deficit_minutos_por_actividad || {}).reduce((a, b) => a + b, 0);
     if (faltan) summary.textContent += " · No han cabido " + faltan + " minutos de los objetivos semanales.";
+    for (const materia of plan.objetivos_asignaturas || []) {
+      const asignados = plan.minutos_por_asignatura[materia.id];
+      const extra = Math.max(0, asignados - materia.minutos);
+      const objetivo = materia.minutos ? "objetivo " + materia.minutos + " min" : "reparto automático";
+      const detalle = materia.minutos && extra ? " (" + extra + " adicionales)" : "";
+      summary.append(text("div", materia.nombre + " · " + objetivo + " · " + asignados + " min asignados" + detalle));
+    }
     for (const day of plan.dias) {
       const card = document.createElement("section");
       card.className = "plan-day";
