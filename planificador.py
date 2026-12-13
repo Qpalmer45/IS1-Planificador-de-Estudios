@@ -383,6 +383,10 @@ def generar_semana(inicio, asignaturas, actividades, clases, periodos, *,
     return {
         "dias": sesiones_dia,
         "total_sesiones": sum(len(d["sesiones"]) for d in sesiones_dia),
+        "objetivos_asignaturas": [
+            {"id": m["id"], "nombre": m.get("nombre", ""), "minutos": int(m.get("minutos_semanales") or 0)}
+            for m in materias
+        ],
         "minutos_por_asignatura": usados_m,
         "minutos_por_actividad": usados_a,
         "deficit_minutos_por_asignatura": deficit,

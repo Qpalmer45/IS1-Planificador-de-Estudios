@@ -9,6 +9,22 @@ import app as backend
 from planificador import generar_semana
 
 
+class ObjetivoReservaTests(unittest.TestCase):
+    def test_reserva_de_95_minutos_con_tiempo_sobrante_y_con_deficit(self):
+        materia = {"id": 1, "nombre": "Álgebra", "minutos_semanales": 95}
+        dias_bloqueados = [{"fecha_inicio": "2026-11-24", "fecha_fin": "2026-11-29"}]
+        for fin, bloqueos, asignados, deficit in [
+            ("21:00", [], 1655, 0),
+            ("17:00", dias_bloqueados, 60, 35),
+        ]:
+            with self.subTest(fin=fin):
+                plan = generar_semana("2026-11-23", [materia], [], [], bloqueos,
+                                      hora_inicio="16:00", hora_fin=fin, duracion=60, descanso=15)
+                self.assertEqual(plan["objetivos_asignaturas"], [{"id": 1, "nombre": "Álgebra", "minutos": 95}])
+                self.assertEqual(plan["minutos_por_asignatura"][1], asignados)
+                self.assertEqual(plan["deficit_minutos_por_asignatura"][1], deficit)
+
+
 class ObjetivosSemanalesTests(unittest.TestCase):
     def setUp(self):
         self.temp = TemporaryDirectory()

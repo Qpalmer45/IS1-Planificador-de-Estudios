@@ -70,6 +70,19 @@ test("conserva y recupera el horario y parámetros tras refrescar", async () => 
   expect(w.fetch).toHaveBeenCalledTimes(1); // Restaurar no necesita petición.
 });
 
+test.each([[1655, 0], [60, 35]])("distingue el objetivo de los %i minutos asignados", async (asignados, deficit) => {
+  const plan = {
+    total_sesiones: 1, dias: [], objetivos_asignaturas: [{ id: 1, nombre: "Álgebra", minutos: 95 }],
+    minutos_por_asignatura: { 1: asignados }, deficit_minutos_por_asignatura: { 1: deficit }
+  };
+  const w = setup({ ok: true, json: async () => plan });
+  w.document.getElementById("plan-form").dispatchEvent(new w.Event("submit", { bubbles: true, cancelable: true }));
+  await new Promise(resolve => setImmediate(resolve));
+  const resumen = w.document.getElementById("plan-summary").textContent;
+  expect(resumen).toContain("Álgebra · objetivo 95 min · " + asignados + " min asignados");
+  expect(resumen).toContain(deficit ? "No han cabido 35 minutos" : "1560 adicionales");
+});
+
 test("el resumen suma la duración real de sesiones de diferente longitud", async () => {
   const days = Array.from({ length: 7 }, (_, i) => ({
     dia: "lunes", fecha: "2026-11-" + (23 + i), libre: false,
