@@ -44,11 +44,7 @@ En el acta, registrar como verificados los puntos **1–3, 11–12, 16 y 23** si
 
 ## 4. Aclarar el objetivo semanal · punto 8
 
-1. Repetir el caso de una sola asignatura con objetivo de 95 minutos, siete días de 16:00 a 21:00, bloques de 60 minutos y descansos de 15. El resultado observado fue 27 h 35 min.
-2. Acordar el resultado esperado. **Si el objetivo es una reserva**, precisar en HU13 que el total puede superarlo y en HU06 cómo se reparte el sobrante cuando hay una sola materia. En `static/plan.js`, distinguir objetivo, tiempo asignado y tiempo adicional. **Si es un tope**, actualizar HU06/CA02 y HU13 y ajustar `planificador.py` para excluir del reparto adicional a las materias que hayan alcanzado su límite.
-3. Añadir el caso de 95 minutos a `tests/test_objetivos_semanales.py` con el total acordado. Comprobar también una semana con disponibilidad inferior al objetivo y el déficit que muestra la interfaz. Si cambia el motor, verificar el reparto entre varias materias, las actividades con plazo y las materias con objetivo 0.
-
-**Commit sugerido** · `fix: aplicar la regla acordada para el objetivo semanal`
+El 13/12 se acordó tratar el objetivo como una reserva. Los resultados del caso original y del caso con déficit, las pruebas y el estado de la revisión del cambio están en el [seguimiento G5-08](rtf/Seguimiento.md).
 
 ## 5. Acordar los espacios en contraseñas · punto 26
 

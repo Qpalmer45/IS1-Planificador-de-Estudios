@@ -201,7 +201,7 @@ Para garantizar la coherencia funcional y el cumplimiento de los criterios **INV
   
 - **Criterios de aceptación:**
   - **CA01:** El generador asigna primero los objetivos semanales explícitos de asignaturas (`HU13`) y tareas/entregas (`HU04`), evitando clases, días libres (`HU05`), bloqueos puntuales y solapamientos.
-  - **CA02:** Los exámenes vinculados (`HU04`) no añaden minutos propios, pero su proximidad adelanta la preparación de su asignatura; el motor puede asignar sesiones adicionales en huecos libres, ponderando la carga según prioridad y dificultad (`HU12`) y la urgencia de las actividades planificables.
+  - **CA02:** Los exámenes vinculados (`HU04`) no añaden minutos propios, pero su proximidad adelanta la preparación de su asignatura; el motor puede asignar sesiones adicionales en huecos libres, ponderando la carga según prioridad y dificultad (`HU12`) y la urgencia de las actividades planificables. Si solo hay una asignatura y ninguna actividad compite por los huecos restantes, la asignatura puede recibir todo ese tiempo adicional.
   - **CA03:** Antes de generar, el usuario puede añadir o eliminar franjas ocupadas puntuales (con fecha dentro de los 7 días, inicio, fin y motivo), conservándose en `localStorage` por usuario y mostrándose identificadas en el horario resultante. Se rechazan intervalos inválidos, fechas fuera de la semana y motivos vacíos.
   - **CA04:** Se respetan la duración de sesión y el descanso entre bloques (`HU11`), mostrando un aviso de déficit de minutos cuando los objetivos superan el tiempo disponible.
   - **CA05:** Al volver a abrir la aplicación en el mismo navegador con la misma cuenta, el usuario recupera su último plan generado y los parámetros con los que lo generó. Al cambiar de cuenta, la aplicación muestra únicamente el plan guardado en ese navegador para la cuenta activa, si lo hay.
@@ -326,7 +326,7 @@ Para garantizar la coherencia funcional y el cumplimiento de los criterios **INV
   
 - **Alcance:** Incluye el campo de objetivo semanal en minutos (`0` a `10080`) al crear o editar una asignatura en SQLite, donde `0` indica reparto automático según tiempo disponible y prioridad/dificultad. Los exámenes vinculados (`HU04`) toman su tiempo de este objetivo sin sumar horas duplicadas. La asignación de bloques corresponde a `HU06`.
   
-- **Valor y prioridad:** Muy alto. Permite garantizar una carga semanal concreta por materia.
+- **Valor y prioridad:** Muy alto. El objetivo expresa cuántos minutos queremos reservar a la materia si caben. Una vez cubierta esa reserva, la materia puede recibir tiempo adicional. Si los huecos son insuficientes, el plan indica cuántos minutos faltan.
   
 - **Estimación:** 1 día (orientativa; campo en SQLite, validación de rango entero y consumo por `HU06`).
   
@@ -1100,10 +1100,12 @@ Durante este Sprint se han implementado las historias de usuario HU01 y HU23 sob
 
 **Referencia de cierre reconstruida.** El historial de `main` al 17/11/2026 corresponde al commit [`bf8af39`](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/bf8af39).
 
+**Contraste con la etiqueta del Sprint 4 (13/12).** En [`bf8af39`](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/tree/bf8af39a954acca71c25ebf6f1a7f66e44785265) están las rutas de tareas, clases, temario y recordatorios. El horario permite registrar clases y detectar solapamientos. La generación de sesiones y su vista semanal llegaron después, con el [motor](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/61843cd) y la [vista por días](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/2dc2443), ambos incluidos en `sprint-5`. Por eso HU05 cuenta en el Sprint 4 y HU07 en el 5. Al ejecutar las pruebas Python sobre la etiqueta del Sprint 4 se obtuvieron 111 éxitos y un fallo esperado de validación de To-Dos (112 casos).
+
 - **Logros alcanzados:** Se logró avanzar de forma sólida e implementar satisfactoriamente tanto las historias centradas en la gestión académica y personalización como la gestión del horario de clases:
   - **HU04 (Gestión de tareas y entregas):** Implementada con creación, edición, borrado, tiempo estimado y validación de fechas límite (incluyendo la corrección de la incidencia #48 para impedir fechas anteriores al día actual).
   - **HU05 (Creación de un horario de clases):** Implementada correctamente en base de datos, backend, interfaz y pruebas unitarias, permitiendo registrar, editar y eliminar las franjas horarias de clases por día sin solapamientos.
-  - **HU12 (Dificultad y prioridad de asignaturas):** Implementada en base de datos, API, interfaz de usuario y pruebas unitarias, permitiendo configurar la dificultad y prioridad de asignaturas y tareas.
+  - **HU12 (Dificultad y prioridad de asignaturas):** Implementada en base de datos, API, interfaz de usuario y pruebas unitarias, con dificultad y prioridad en las asignaturas y un campo de prioridad en los To-Dos.
   - **HU19 (Recordatorios):** Implementada con visualización de próximos eventos y entregas en el panel principal de la aplicación.
   - **HU26 (Gestión del temario por asignatura):** Implementada dentro del espacio individual de cada materia, permitiendo añadir, editar y eliminar temas pendientes.
 - **Historias pendientes / no completadas:** Quedó únicamente pendiente de implementación **HU07 (Calendario semanal)**, debido a que el ajuste de última hora para priorizar y cerrar correctamente el horario de clases consumió el margen restante del sprint.
@@ -1959,7 +1961,7 @@ En total hay cuatro RTF: dos que realizamos a otros equipos (Buscador de Sombras
 
 **Grupo 5.** Están el [borrador del acta del 30/11](../Acta_RTF_Planificador_de_Estudios_Grupo-5.md) y la [guía de correcciones](../Guia-correcciones-RTF-Planificador_Grupo-5.md). (Falta añadir el informe original de la RTF del 22/11 y la versión definitiva del acta de la reunión; la copia disponible es un borrador sin firmar.)
 
-En el [registro de seguimiento](../rtf/Seguimiento.md) dejamos por escrito qué se corrigió, con qué prueba se comprobó y qué queda pendiente. Por ejemplo, cerramos las incidencias [#34](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/issues/34) y [#35](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/issues/35) con el commit y la prueba de cada una. También verificamos en una copia de SQLite que, al borrar una asignatura, no se pierden sus tareas y entregas (G5-04). Sigue pendiente dejar constancia de la revisión por otro integrante antes de integrar un cambio del Sprint Final (G4-G-01/G5-14).
+En el [registro de seguimiento](../rtf/Seguimiento.md) dejamos por escrito qué se corrigió, con qué prueba se comprobó y qué queda pendiente. Por ejemplo, cerramos las incidencias [#34](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/issues/34) y [#35](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/issues/35) con el commit y la prueba de cada una. También verificamos en una copia de SQLite que, al borrar una asignatura, no se pierden sus tareas y entregas (G5-04). Para G5-08 fijamos el objetivo semanal como reserva. Con una única asignatura y un objetivo de 95 minutos, el plan asignó 1.655 minutos en una semana amplia y 60 en una semana con una hora disponible. En el segundo caso comunicó un déficit de 35 minutos. El seguimiento recoge la mejora de presentación preparada para revisión por otro integrante antes de integrarla (G4-G-01/G5-14).
 
 ## 4. Reflexión sobre las estimaciones
 

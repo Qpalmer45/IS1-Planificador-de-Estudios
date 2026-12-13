@@ -135,7 +135,7 @@ Para garantizar la coherencia funcional y el cumplimiento de los criterios **INV
   
 - **Criterios de aceptación:**
   - **CA01:** El generador asigna primero los objetivos semanales explícitos de asignaturas (`HU13`) y tareas/entregas (`HU04`), evitando clases, días libres (`HU05`), bloqueos puntuales y solapamientos.
-  - **CA02:** Los exámenes vinculados (`HU04`) no añaden minutos propios, pero su proximidad adelanta la preparación de su asignatura; el motor puede asignar sesiones adicionales en huecos libres, ponderando la carga según prioridad y dificultad (`HU12`) y la urgencia de las actividades planificables.
+  - **CA02:** Los exámenes vinculados (`HU04`) no añaden minutos propios, pero su proximidad adelanta la preparación de su asignatura; el motor puede asignar sesiones adicionales en huecos libres, ponderando la carga según prioridad y dificultad (`HU12`) y la urgencia de las actividades planificables. Si solo hay una asignatura y ninguna actividad compite por los huecos restantes, la asignatura puede recibir todo ese tiempo adicional.
   - **CA03:** Antes de generar, el usuario puede añadir o eliminar franjas ocupadas puntuales (con fecha dentro de los 7 días, inicio, fin y motivo), conservándose en `localStorage` por usuario y mostrándose identificadas en el horario resultante. Se rechazan intervalos inválidos, fechas fuera de la semana y motivos vacíos.
   - **CA04:** Se respetan la duración de sesión y el descanso entre bloques (`HU11`), mostrando un aviso de déficit de minutos cuando los objetivos superan el tiempo disponible.
   - **CA05:** Al volver a abrir la aplicación en el mismo navegador con la misma cuenta, el usuario recupera su último plan generado y los parámetros con los que lo generó. Al cambiar de cuenta, la aplicación muestra únicamente el plan guardado en ese navegador para la cuenta activa, si lo hay.
@@ -260,7 +260,7 @@ Para garantizar la coherencia funcional y el cumplimiento de los criterios **INV
   
 - **Alcance:** Incluye el campo de objetivo semanal en minutos (`0` a `10080`) al crear o editar una asignatura en SQLite, donde `0` indica reparto automático según tiempo disponible y prioridad/dificultad. Los exámenes vinculados (`HU04`) toman su tiempo de este objetivo sin sumar horas duplicadas. La asignación de bloques corresponde a `HU06`.
   
-- **Valor y prioridad:** Muy alto. Permite garantizar una carga semanal concreta por materia.
+- **Valor y prioridad:** Muy alto. El objetivo expresa cuántos minutos queremos reservar a la materia si caben. Una vez cubierta esa reserva, la materia puede recibir tiempo adicional. Si los huecos son insuficientes, el plan indica cuántos minutos faltan.
   
 - **Estimación:** 1 día (orientativa; campo en SQLite, validación de rango entero y consumo por `HU06`).
   
