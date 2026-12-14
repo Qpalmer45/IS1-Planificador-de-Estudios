@@ -115,6 +115,9 @@ Para asegurar que este documento no quede en el olvido, la monitorización y act
 *   **Sprint Retrospective:** Se reservarán los últimos 10 minutos para evaluar si la probabilidad o las consecuencias de los riesgos documentados han subido o bajado. Si se detectan nuevos, se actualizará el Plan RSGR.
 
 ## 7. Seguimiento de los Riesgos por Sprint
+
+Reconstruimos el seguimiento de riesgos a partir de las revisiones, retrospectivas, planificaciones y evidencias del repositorio. Cuando las fuentes no identifican a la persona que tomó una decisión, registramos la actuación del equipo sin atribuirla a un integrante concreto.
+
 ### Sprint 1 (18/09/2026 - 02/10/2026)  
 
 #### Identificación y seguimiento de riesgos

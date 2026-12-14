@@ -43,7 +43,18 @@ En las historias originales están las descripciones, el valor, las estimaciones
 - **Facilidad de uso:** formularios comprensibles y mensajes que ayuden a corregir un error.
 - **Mantenibilidad:** nombres claros, documentación coherente con el código y pruebas para la lógica importante.
 
-Son objetivos de calidad; no estamos diciendo que tengamos una auditoría completa que los certifique. Hay puntos por mejorar, como la configuración de secretos para un posible despliegue.
+### Criterios de verificación de los requisitos no funcionales
+
+| ID | Requisito | Umbral de aceptación | Comprobación |
+|---|---|---|---|
+| RNF01 | Privacidad | Cero lecturas o modificaciones de datos ajenos en los casos de aislamiento entre cuentas. | Ejecutar las pruebas con dos cuentas y comprobar los datos de ambas. |
+| RNF02 | Seguridad de contraseñas | El 100 % de las cuentas de prueba creadas por registro guarda un hash de la contraseña. | Revisar en SQLite los registros de cuentas ficticias y validar cada hash con su contraseña de prueba. |
+| RNF03 | Persistencia | Se conservan todos los datos guardados en el caso de prueba. | Comparar asignaturas, tareas y preferencias antes y después de cerrar sesión, reiniciar la aplicación y volver a entrar. |
+| RNF04 | Validación | Cero respuestas HTTP 500 en los casos de entrada inválida de las pruebas. | Revisar los códigos de respuesta y los mensajes de error de esos casos. |
+| RNF05 | Usabilidad | Cero solapamientos o desbordamientos horizontales en el panel principal a 375, 430, 768, 1366 y 1920 px. | Revisar cada anchura en modo claro y oscuro. |
+| RNF06 | Mantenibilidad | Cero fallos en las pruebas automatizadas y al menos un 90 % de cobertura de sentencias de Python. | Ejecutar Python y Jest y medir la cobertura de Python sobre la misma versión. |
+
+Estos umbrales se fijan en el refinamiento final del 14/12/2026. Para acreditar su cumplimiento se debe identificar la versión comprobada en el [registro de pruebas](../../tests/README.md#resultados-registrados). Las mediciones anteriores solo describen la versión en que se obtuvieron.
 
 ## 5. Límites conocidos y fuera del alcance
 

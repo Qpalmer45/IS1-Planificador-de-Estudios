@@ -1,5 +1,7 @@
 # IS1 - Planificador de Estudios
 
+**StudyPlan — Planificador de Estudios** es la denominación del producto. Usamos «StudyPlan» para referirnos a la aplicación y «Planificador de Estudios» para identificar el proyecto académico.
+
 **Estado al 8 de diciembre de 2026.** El Sprint 5 terminó el 1 de diciembre. El equipo prepara la entrega del 15 de diciembre durante el [Sprint Final](docs/Guia_Sprint_Final_IS1.pdf). El [índice de evidencias](docs/entrega-final/Indice-de-evidencias.md) reúne la documentación para la entrega.
 
 ## Descripción

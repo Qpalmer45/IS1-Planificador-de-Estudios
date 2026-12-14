@@ -2,6 +2,8 @@
 
 ## 1. Introducción
 
+**StudyPlan — Planificador de Estudios** es la denominación del producto. Usamos «StudyPlan» para referirnos a la aplicación y «Planificador de Estudios» para identificar el proyecto académico.
+
 Esta memoria recoge el desarrollo del **Planificador de Estudios**, una aplicación web creada por el Grupo 6 para la asignatura Ingeniería del Software I del curso 2026–2027. El proyecto tiene como finalidad ayudar al estudiante a organizar su trabajo académico a partir de la información que registra sobre sus asignaturas, exámenes, tareas y entregas, disponibilidad, horario de clases y preferencias de estudio.
 
 La aplicación permite gestionar asignaturas y su temario, registrar actividades académicas con fechas límite, introducir las horas lectivas y los periodos no lectivos, generar un plan semanal de estudio y visualizar las sesiones en una vista de siete días. También incorpora objetivos semanales por asignatura, prioridad y dificultad, recordatorios, una lista rápida de pendientes y juegos breves para los descansos. Para su desarrollo se utilizaron Python y Flask en el backend, HTML, CSS y JavaScript en el frontend y SQLite como base de datos, junto con `unittest` y Jest para las pruebas.
@@ -1137,7 +1139,7 @@ Durante este Sprint se han implementado las historias de usuario HU01 y HU23 sob
   * **HU06 / HU07 (Generación automática del plan y calendario semanal):** Implementado el selector visual de bloqueos horarios semanales, el reparto automático de horas según objetivos por asignatura, prioridad, dificultad y proximidad de exámenes/entregas, el cálculo de déficits de tiempo y la visualización del plan semanal en el panel de **Inicio** con persistencia en `localStorage` (se guarda tras salir de la aplicación).
   * **HU02 (Disponibilidad semanal):** Sigue pendiente la configuración de franjas recurrentes por día. Los bloqueos de esta versión corresponden a fechas concretas.
   * **HU12 / HU13 (Dificultad, prioridad y horas deseadas por asignatura):** Integración de los objetivos semanales por asignatura (en minutos) como prioridad en el reparto de horas antes de distribuir los huecos sobrantes según dificultad y prioridad.
-  * **HU16 (Perfil y preferencias de aprendizaje):** Añadido el selector de avatar con banderas de países/territorios y escudos de ligas de fútbol mediante.
+  * **Mejora adicional de personalización del perfil.** Incorporamos un selector de avatar con banderas de países y territorios y escudos de equipos de fútbol obtenidos mediante ESPN. Esta mejora visual surgió durante el desarrollo y queda fuera de HU16, que recoge las preferencias académicas del planificador. Las pruebas específicas están en [test_escudos.py](../../tests/test_escudos.py) y [avatar-flags.test.js](../../tests/avatar-flags.test.js).
   * **HU19 (Recordatorios):** Incorporada la configuración personalizada de antelación de avisos (0, 1, 3, 7, 14, 30 o 60 días).
   * **HU40 / HU41 (Modo claro/oscuro y diseño del panel principal):** Implementación y estabilización del cambio entre modo claro y modo oscuro en las distintas interfaces pudiendo hacer tanto en el inicio de sesión como en la pagina principal de la aplicación, además de ajustes para aprovechar mejor el ancho del panel principal.
   * **HU44 / HU45 / HU46 / HU47 (Juegos mentales para descansos):** Creación de la pestaña «Juegos mentales» integrando el reto diario de 5 ejercicios de ajedrez (conectado a Chess Puzzle API con 5 puzzles locales de reserva), Sudoku diario determinista con validación en servidor, 2048 y Simon con progreso guardado por usuario.
@@ -1910,6 +1912,9 @@ Para asegurar que este documento no quede en el olvido, la monitorización y act
 *   **Sprint Retrospective:** Se reservarán los últimos 10 minutos para evaluar si la probabilidad o las consecuencias de los riesgos documentados han subido o bajado. Si se detectan nuevos, se actualizará el Plan RSGR.
 
 #### 7. Seguimiento de los Riesgos por Sprint
+
+Reconstruimos el seguimiento de riesgos a partir de las revisiones, retrospectivas, planificaciones y evidencias del repositorio. Cuando las fuentes no identifican a la persona que tomó una decisión, registramos la actuación del equipo sin atribuirla a un integrante concreto.
+
 ##### Sprint 1 (18/09/2026 - 02/10/2026)  
 
 ###### Identificación y seguimiento de riesgos
@@ -2267,6 +2272,8 @@ También hubo que corregir cosas que sonaban bien y no estaban respaldadas. Un b
 En las pruebas me sirvió para localizar fallos. El 14 de diciembre, al ejecutar las dos baterías, una prueba de Python falló porque buscaba en Inicio un bloque que ya habíamos retirado. Antes de tocar nada comprobamos si el error estaba en la aplicación o en la prueba. Era la prueba, y bastó con cambiar una línea. [Corrección de la prueba](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/d135b94c8301b6191402a704e6689343c9ae59f5) · [Registro de seguimiento de las RTF](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/3969350bc651696a11c47c629e56d39fd765da96)
 
 ## 7. Descripción del trabajo realizado por cada miembro del grupo
+
+La distribución de commits muestra la actividad registrada bajo cada cuenta de GitHub. Para valorar las aportaciones individuales también hemos tenido en cuenta el análisis, la coordinación, la documentación, las pruebas, las revisiones, las reuniones y la integración de cambios. Las cinco fichas siguientes relacionan estas tareas con las evidencias disponibles.
 
 ### 7.1. Joaquín Palmer Pifarré — Product Owner y desarrollo
 
