@@ -2,7 +2,7 @@
 
 Una fila por hallazgo: 19 del Grupo 4 y 31 del Grupo 5. Se conserva la numeración de cada informe. Cuando un mismo cambio resuelve dos entradas, ambas se enlazan entre sí. Los originales y las actas están en el [índice de RTF](README.md).
 
-**Estados:** pendiente de decisión · por corregir · corregido pendiente de verificar · verificado · justificado con evidencia · aplazado con motivo. «Aceptada» en el acta no significa corregida: la tarea sigue abierta hasta que haya evidencia.
+**Estados:** pendiente de decisión · por corregir · corregido pendiente de verificar · verificado · justificado con evidencia · cerrado por excepción o contraste · aplazado con motivo. «Aceptada» en el acta no significa corregida: la tarea sigue abierta hasta que haya evidencia.
 
 **Última revisión general:** 08/12/2026 sobre `main` en `de23032`. Ese día pasaron 217 pruebas de Python y 166 de Jest (10 suites). Las verificaciones posteriores se fechan en cada fila. «Por asignar» indica que aún no consta responsable.
 
@@ -10,11 +10,12 @@ Una fila por hallazgo: 19 del Grupo 4 y 31 del Grupo 5. Se conserva la numeraci�
 
 | Estado | Grupo 4 | Grupo 5 |
 |---|---:|---:|
-| Verificado | 10 | 21 |
+| Verificado | 10 | 22 |
 | Justificado con evidencia | 3 | 1 |
-| Corregido pendiente de verificar | 2 | 5 |
-| Por corregir | 2 | 2 |
-| Pendiente de decisión | 2 | 2 |
+| Cerrado por excepción o contraste | 1 | 2 |
+| Corregido pendiente de verificar | 3 | 5 |
+| Por corregir | 0 | 0 |
+| Pendiente de decisión | 2 | 1 |
 | **Total** | **19** | **31** |
 
 ## Grupo 4 · informe del 29/11 sobre `6169443` · acta del 30/11
@@ -33,13 +34,13 @@ Una fila por hallazgo: 19 del Grupo 4 y 31 del Grupo 5. Se conserva la numeraci�
 | G4-M-07 | Moderado | Requisitos no funcionales sin criterio medible. | Sin actuación acordada | Sin cambios. El equipo debe decidir si fija métrica y umbral o lo deja fuera de la entrega con motivo. | Equipo | — | Pendiente de decisión |
 | G4-L-01 | Leve | Jest no ejecutaba los minijuegos. | Se atenderá | `npm run test:frontend` descubre los 10 archivos `*.test.js`, incluido `mini-games.test.js`. Mismo cambio que G5-19. | — | Andrés · 08/12 | Verificado |
 | G4-L-02 | Leve | Se alternan nombres del producto. | Se atenderá | La interfaz se llama «StudyPlan» (`templates/index.html`, `login.html`) y los documentos «Planificador de Estudios». Falta decidir el nombre oficial. | Equipo | — | Pendiente de decisión |
-| G4-L-03 | Leve | Las cifras de pruebas difieren entre documentos. | Se atenderá | [tests/README.md](../../tests/README.md#resultados-registrados) tiene ahora una tabla única con fecha, commit, comando, casos, aprobados y fallidos. Última fila: `de23032`, 08/12, 217 Python y 166 Jest. La memoria (apartado 4) enlaza a ella. Habrá que añadir la fila de la versión que se etiquete. Mismo trabajo que G5-20. | Andrés | — | Corregido pendiente de verificar |
+| G4-L-03 | Leve | Las cifras de pruebas difieren entre documentos. | Se atenderá | [tests/README.md](../../tests/README.md#resultados-registrados) tiene ahora una tabla única con fecha, commit, comando, casos, aprobados y fallidos. Última fila: `d135b94`, 14/12, 218 Python y 168 Jest. La memoria (apartado 5) enlaza a ella. Habrá que añadir la fila de la versión que se etiquete. Mismo trabajo que G5-20. | Andrés | — | Corregido pendiente de verificar |
 | G4-L-04 | Leve | Clave de sesión en el código y depuración activada. | Se atenderá | La clave se lee de `FLASK_SECRET_KEY` y la depuración solo se activa con `FLASK_DEBUG=1` (`74b808c`). Mismo cambio que G5-07 y G5-09. | Andrés | Andrés · 08/12 | Verificado |
 | G4-L-05 | Leve | La portada de la wiki no lleva a la documentación. | Se atenderá | Home enlaza sprints, HU, riesgos, pruebas y RTF. Corregidos el enlace al catálogo de HU (movido a `docs/entrega-final/`) y el de la reflexión sobre la estimación. En el repositorio se arreglan también 63 enlaces relativos rotos (issues del análisis INVEST y catálogo de HU en backlogs, guía y documentación técnica). Relacionado con G5-31. | Andrés | — | Corregido pendiente de verificar |
 | G4-L-06 | Leve | Asignaturas duplicadas y nombres largos. | Se atenderá | 409 si el nombre ya existe en la cuenta y máximo de 100 caracteres al crear y renombrar. Pruebas `test_longitud_del_nombre_al_crear_y_renombrar_asignaturas` y `test_renombrar_no_duplica_ni_modifica_otros_campos_si_hay_conflicto`. Mismo cambio que G5-16. | — | Andrés · 08/12 | Verificado |
 | G4-L-07 | Leve | Se recortaban los espacios de la contraseña. | Se atenderá | `backend/auth.py` usa la contraseña literal. Prueba `test_registro_y_login_respetan_los_espacios_de_la_contrasena`. Mismo cambio que G5-26. | — | Andrés · 08/12 | Verificado |
 | G4-L-08 | Leve | #34 y #35 seguían abiertas. | Ya corregido | Cerradas el 08/12 con el commit y la prueba de cada una en el comentario. | Andrés | Andrés · 08/12 | Verificado |
-| G4-L-09 | Leve | Muchos commits en una sola cuenta y en pocos días. | Se atenderá | Se resolverá con las fichas individuales del apartado 6 de la memoria. Mismo trabajo que G5-15. | Cada integrante | — | Por corregir |
+| G4-L-09 | Leve | Muchos commits en una sola cuenta y en pocos días. | Se atenderá | La memoria recoge en el [apartado 7](../entrega-final/Memoria%20Final.md#7-descripción-del-trabajo-realizado-por-cada-miembro-del-grupo) una ficha por integrante, con sus aportaciones por sprint y enlaces a los commits. Falta que cada uno confirme la suya. Mismo trabajo que G5-15. | Cada integrante | — | Corregido pendiente de verificar |
 
 ## Grupo 5 · informe del 22/11 sobre `4e14f3a` · acta del 30/11 sobre `1654226`
 
@@ -59,7 +60,7 @@ Una fila por hallazgo: 19 del Grupo 4 y 31 del Grupo 5. Se conserva la numeraci�
 | G5-12 | Importante | Sprint 5 sin planificación ni backlog. | Aceptada | [Backlog del Sprint 5](../sprint-backlogs/Sprint-5-Backlog.md) y [Sprint plannings](../entrega-final/Sprint%20plannings.md). | — | Andrés · 08/12 | Verificado |
 | G5-13 | Importante | La review del Sprint 4 mezcla entregas. | Aceptada con matiz | [Contraste en la review](../entrega-final/Sprint%20reviews.md#sprint-4--gestión-académica-por-asignatura-tareas-recordatorios-y-planificación-horaria). Se comprobó `bf8af39` contra los commits del motor y de la vista en Sprint 5. Se corrigió también el alcance de HU12. | Equipo | 13/12/2026 | Cerrado mediante contraste con las etiquetas |
 | G5-14 | Importante | Falta evidencia de la definición de terminado. | Aceptada con matiz | Mismo cambio que G4-G-01: [003b9b0](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/003b9b0ea257be8e67011ea1a540d3590c4e670b). Pasaron 23 pruebas Python de objetivos y reparto y 19 de la vista del plan en Jest. Se integró directamente con esos resultados. | Equipo | 13/12/2026 | Cerrado por excepción al criterio de revisión por pares |
-| G5-15 | Importante | Una cuenta concentra el 88 % de los commits. | Aceptada con matiz | Ver G4-L-09: fichas individuales en la memoria. | Cada integrante | — | Por corregir |
+| G5-15 | Importante | Una cuenta concentra el 88 % de los commits. | Aceptada con matiz | Ver G4-L-09: fichas individuales en el apartado 7 de la memoria. | Cada integrante | — | Corregido pendiente de verificar |
 | G5-16 | Leve | Asignaturas duplicadas. | Aceptada con matiz | Ver G4-L-06. | — | Andrés · 08/12 | Verificado |
 | G5-17 | Leve | El plan figura como «Próximamente» en Inicio. | Aceptada con matiz | La tarjeta muestra «Disponible» y abre el planificador (`c27d650`). | Andrés | Andrés · 08/12 | Verificado |
 | G5-18 | Leve | HU19 no avisa de sesiones; falta la asignatura en el aviso. | Justificada (alcance) | El alcance vigente de HU19 son actividades, no sesiones. Para CA02, cada aviso muestra ahora su asignatura si la tiene (`eb3ecc7`, prueba `test_recordatorios_indican_la_asignatura_si_existe`). | Andrés | Andrés · 08/12 | Verificado |
