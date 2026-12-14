@@ -41,7 +41,7 @@ class DashboardLayoutTests(unittest.TestCase):
 
     def test_dashboard_contiene_las_cuadriculas_esperadas(self):
         self.assertIn('class="metrics-grid"', HTML)
-        self.assertIn('class="modules-grid"', HTML)
+        self.assertIn('class="home-study-plan"', HTML)
         self.assertIn('class="main-content"', HTML)
 
 
