@@ -1757,6 +1757,32 @@ La verificación debe incluir criterios de aceptación, pruebas reproducibles, i
 
 La rama `main` reúne el código del Planificador, sus pruebas y la documentación que entregamos. Para revisar el proyecto se puede empezar por la [carpeta de entrega final](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/tree/main/docs/entrega-final), donde está esta memoria junto con los documentos que la respaldan. La [wiki del proyecto](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/wiki) permite seguir el trabajo en el orden en que lo organizamos por sprints. Para localizar la evidencia de una afirmación concreta, el punto de entrada más directo es el [índice de evidencias](Indice-de-evidencias.md).
 
+#### Cómo ejecutar StudyPlan en local
+
+**1. Preparar la carpeta.** En [Releases de GitHub](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/releases), elige la versión indicada en la entrega y descarga **Source code (zip)**. Descomprime el ZIP y abre una terminal en la carpeta que contiene `app.py` y `requirements.txt`. Para iniciar la aplicación solo hace falta **Python 3.10 o superior**; no hace falta instalar Node.js, abrir un IDE ni acceder a un servidor público.
+
+**2. Instalar las dependencias e iniciar la aplicación.** Ejecuta el bloque de tu sistema. Las dos primeras líneas solo hacen falta la primera vez en esa carpeta.
+
+**Windows (PowerShell)**
+
+```powershell
+py -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe app.py
+```
+
+**macOS o Linux**
+
+```bash
+python3 -m venv .venv
+./.venv/bin/python -m pip install -r requirements.txt
+./.venv/bin/python app.py
+```
+
+**3. Abrir la aplicación.** Cuando la terminal muestre `Running on http://127.0.0.1:5000`, deja la terminal abierta y entra en [http://127.0.0.1:5000](http://127.0.0.1:5000) desde el navegador del mismo ordenador. La primera vez, crea una cuenta de prueba desde el formulario de registro. La base SQLite se crea en esa carpeta al arrancar; no hacen falta credenciales del equipo ni una base de datos externa. Desde Inicio se puede abrir To-Dos, Asignaturas, Horario o el Plan de Estudio.
+
+Para detener la aplicación pulsa **Ctrl+C** en la terminal. Si el puerto 5000 está ocupado, detén la otra instancia antes de volver a ejecutar el último comando. El [manual de instalación y uso](../tecnica/05-Manual-instalacion-y-uso.md) recoge instrucciones adicionales.
+
 #### Documentos de la entrega final
 
 | Qué se quiere consultar | Documento | Qué recoge |
@@ -2446,6 +2472,8 @@ Preparé el [guion de defensa](https://github.com/Qpalmer45/IS1-Planificador-de-
 - **Simplificación de Inicio.** Retiré las tarjetas del catálogo de módulos sin quitar la navegación a las funcionalidades ni el resumen del plan semanal. Andrés actualizó después la prueba del panel para que comprobara el resumen en vez de exigir las tarjetas retiradas. [Cambio de Inicio](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/c1aaf63882503e9970d2901913728726774e0bc9) · [Actualización de la prueba](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/d135b94c8301b6191402a704e6689343c9ae59f5)
 
 - **Decisión sobre el despliegue.** Participé en la decisión conjunta del equipo de no desplegar la aplicación en un servidor por el momento. La [guía de despliegue](../DESPLIEGUE_GRATUITO.md) queda como referencia si retomamos esa opción más adelante. Esta decisión se refiere al alojamiento de StudyPlan, no a la entrega del proyecto mediante una release en GitHub.
+
+- **Instrucciones de arranque para la evaluación.** Incorporé una [guía de ejecución local en el apartado 2.8](#cómo-ejecutar-studyplan-en-local). Dejé por escrito cómo descargar la versión de entrega, instalar las dependencias y arrancar en Windows, macOS o Linux, además de la URL que debe abrir el profesor y el primer acceso con una cuenta de prueba. Así se puede evaluar la aplicación sin depender de un despliegue público.
 
 ##### Redacción y montaje de la memoria final
 
