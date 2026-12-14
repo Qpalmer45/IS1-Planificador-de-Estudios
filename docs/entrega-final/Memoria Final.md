@@ -1060,7 +1060,7 @@ Por ejemplo:
 
 ##### Tablero de Flujo de Trabajo (Workflow)
 Se habilitó la tabla de estado para la gestión del flujo de trabajo, permitiendo mover libremente las tareas e historias de usuario entre las distintas columnas según su estado de avance:
-<img width="1221" height="688" alt="asdfsdfafdas" src="https://github.com/user-attachments/assets/35c30d4c-e023-4ba5-adba-82e2171d5bc8" />
+<img width="1221" height="688" alt="Tablero de GitHub Projects en el Sprint 1" src="https://github.com/user-attachments/assets/35c30d4c-e023-4ba5-adba-82e2171d5bc8" />
 
 #### Sprint 2 — Selección de tecnologías y diseño inicial
 
@@ -1759,6 +1759,18 @@ La rama `main` reúne el código del Planificador, sus pruebas y la documentaci�
 #### Cómo contrastar una historia con la wiki
 
 HU07, el calendario semanal, ilustra cómo leer los documentos juntos. Aparece entre las historias previstas en el [Sprint 4](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/wiki/Sprint-4) y vuelve a aparecer en el [Sprint 5](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/wiki/Sprint-5), cuando el calendario ya puede mostrar las sesiones del motor de planificación. Consultar el planning junto a la review permite distinguir en qué sprint se seleccionó la historia y en cuál se pudo demostrar el resultado. Para seguir otra funcionalidad se puede partir del [índice del backlog de la wiki](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/wiki/Indice-del-backlog), localizar su HU y abrir la issue enlazada en la ficha. La wiki también conserva la [gestión del riesgo](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/wiki/Gesti%C3%B3n-del-riesgo) y la [reflexión sobre las estimaciones](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/wiki/Reflexi%C3%B3n-Estimacion).
+
+#### Cómo usamos las funciones de GitHub
+
+**Issues.** Hay 55: 48 son historias de usuario, cinco son errores y las otras dos son un aviso al equipo y una mejora visual. Cuando una historia repetía otra, la cerrábamos como duplicada en vez de borrarla, para no perder el rastro. En [#34](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/issues/34) y [#35](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/issues/35) dejamos además un comentario con la prueba que demostraba el arreglo. Las asignamos a una persona sobre todo al principio, en seis historias; después el reparto se hizo hablando y no quedó escrito en la issue. Tampoco usamos etiquetas ni milestones, que nos habrían permitido filtrar por sprint.
+
+**Projects.** El tablero tenía las columnas `To Do`, `In Progress`, `In Review` y `Completed`. Las issues nuevas se añadían solas y, al cerrar una, su tarjeta pasaba a la última columna. El resto de movimientos los hacíamos a mano. Yong Sheng, como Scrum Master, fue quien más tarjetas movió al empezar y al cerrar los sprints.
+
+**Wiki.** Cada sprint tiene su página con el planning, la review y la retrospectiva, además de otra con su Sprint Backlog. También guardamos ahí los riesgos, el índice del backlog y las actas de las RTF. Al final pasamos lo importante a esta memoria, y la wiki queda como registro de lo que escribimos en su momento.
+
+**Ramas y pull requests.** Aquí no cumplimos lo que habíamos escrito. La definición de «Terminado» habla de ramas y de revisión antes de integrar, pero trabajamos casi siempre directamente sobre `main`. Integramos una rama de Antonio el 29 de octubre y abrimos una sola [pull request](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/pull/30), que se cerró sin fusionar. Era más rápido, aunque nos dejó sin un sitio donde constara quién había revisado cada cambio, y así nos lo señalaron en las RTF.
+
+**Etiquetas de versión.** Las etiquetas de Git `sprint-1` a `sprint-5` marcan el commit con el que cerró cada sprint. Las creamos después, entre el 30 de noviembre y el 8 de diciembre, para poder recuperar cada incremento tal como estaba.
 
 #### Dónde comprobar el funcionamiento
 
