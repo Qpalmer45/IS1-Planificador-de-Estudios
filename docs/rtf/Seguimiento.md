@@ -20,6 +20,15 @@ Una fila por hallazgo: 19 del Grupo 4 y 31 del Grupo 5. Se conserva la numeraci�
 | Pendiente de decisión | 0 | 0 |
 | **Total** | **19** | **31** |
 
+## Justificación de los pendientes de verificación
+
+Estas cuatro entradas siguen como **corregidas pendientes de verificar**. La justificación explica por qué no se cierran con la evidencia disponible; no sustituye la comprobación que falta.
+
+- **G4-M-07 · Criterios de calidad.** Los seis criterios y sus umbrales ya están definidos. Para no certificar una versión que aún puede cambiar, la comprobación conjunta se reserva para el ZIP de la release definitiva. Las pruebas sobre versiones anteriores sirven como referencia, pero no sustituyen la comprobación sobre el commit que se entregue.
+- **G4-L-09 · Concentración de commits.** Las cinco fichas recogen aportaciones que el recuento de commits no refleja. Cerrarlo exige que cada persona revise y confirme su ficha. Una revisión documental por una sola persona no puede sustituir esas cinco confirmaciones.
+- **G5-15 · Concentración de commits.** Es la misma comprobación que G4-L-09. Se conserva la entrada porque viene de otro informe, pero no se duplica el trabajo: se verifican ambas entradas con las mismas confirmaciones, cuando consten.
+- **G5-29 · Seguimiento de riesgos.** El registro reconstruye qué ocurrió en cada sprint, pero las fuentes disponibles no permiten identificar quién tomó algunas decisiones. Quedan sin atribuir hasta disponer de un acta, comentario o confirmación de quien participó. No es un fallo de funcionamiento del producto y no se cierra asignando nombres por descarte.
+
 ## Grupo 4 · informe del 29/11 sobre `6169443` · acta del 30/11
 
 | ID | Gravedad | Síntoma | Postura en el acta | Acción y evidencia | Responsable | Verificado | Estado |
