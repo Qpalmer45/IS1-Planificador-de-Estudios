@@ -79,15 +79,39 @@
       renderSudokuRecord();
     } catch (_) { $("sudoku-status").textContent = "No se ha podido cargar el Sudoku. Recarga la página."; }
   }
+  // Si Flask deja de responder, se puede comprobar el tablero que ya está cargado.
+  function checkSudokuLocally(board, initial) {
+    const validGroup = group => group.every(n => Number.isInteger(n) && n >= 1 && n <= 9)
+      && new Set(group).size === 9;
+    const restantes = board.flat().filter(n => n === 0).length;
+    const cluesMatch = initial.every((row, r) => row.every((n, c) => n === 0 || n === board[r][c]));
+    const complete = restantes === 0 && cluesMatch && board.every(validGroup)
+      && board[0].every((_, c) => validGroup(board.map(row => row[c])))
+      && [0, 3, 6].every(r => [0, 3, 6].every(c => validGroup(
+        board.slice(r, r + 3).flatMap(row => row.slice(c, c + 3))
+      )));
+    return {completo: complete, restantes};
+  }
   $("sudoku-check").addEventListener("click", async () => {
     if (!sudokuValues) return;
+    const board = sudokuValues.map(row => row.slice());
+    let suffix = "";
     try {
-      const response = await fetch("/api/juegos/sudoku/comprobar", {
-        method:"POST", credentials:"same-origin", headers:{"Content-Type":"application/json"},
-        body:JSON.stringify({tablero:sudokuValues})
-      });
-      const data = await response.json();
-      if (!response.ok) throw Error(data.error || "No se pudo comprobar");
+      let response, data;
+      try {
+        response = await fetch("/api/juegos/sudoku/comprobar", {
+          method:"POST", credentials:"same-origin", headers:{"Content-Type":"application/json"},
+          body:JSON.stringify({tablero:board})
+        });
+      } catch (error) {
+        if (error?.name !== "TypeError") throw error;
+        data = checkSudokuLocally(board, sudokuInitial);
+        suffix = " (Comprobación local: sin conexión con el servidor)";
+      }
+      if (response) {
+        data = await response.json();
+        if (!response.ok) throw Error(data.error || "No se pudo comprobar");
+      }
       if (data.completo) {
         const elapsed = Math.max(1, Math.round((Date.now() - sudokuStart) / 1000));
         const best = Number(read(sudokuBestKey));
@@ -95,12 +119,14 @@
           store(sudokuBestKey, elapsed);
           if (sudokuHighscore) sudokuHighscore.textContent = "¡Nuevo récord: " + formatSeconds(elapsed) + "!";
           celebrateRecord(sudokuHighscore);
-          $("sudoku-status").textContent = "¡Sudoku completado! Nuevo récord: " + formatSeconds(elapsed) + ".";
+          $("sudoku-status").textContent = "¡Sudoku completado! Nuevo récord: " + formatSeconds(elapsed) + "." + suffix;
         } else {
-          $("sudoku-status").textContent = "¡Sudoku completado! Tu récord es " + formatSeconds(best) + ".";
+          $("sudoku-status").textContent = "¡Sudoku completado! Tu récord es " + formatSeconds(best) + "." + suffix;
         }
       } else {
-        $("sudoku-status").textContent = "Todavía no es correcto. Casillas vacías: " + data.restantes + ".";
+        $("sudoku-status").textContent = (data.restantes > 0
+          ? "Todavía no es correcto. Casillas vacías: " + data.restantes + "."
+          : "El tablero está lleno, pero no es correcto. Revisa las filas, columnas y bloques.") + suffix;
       }
     } catch (error) { $("sudoku-status").textContent = error.message; }
   });

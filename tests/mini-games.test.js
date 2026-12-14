@@ -36,3 +36,45 @@ test("Simon tiene cuatro colores y empieza",async()=>{
  w.document.getElementById("simon-start").click();
  expect(w.document.getElementById("simon-status").textContent).toContain("Ronda 1");w.close();
 });
+test("Sudoku comprueba localmente si se pierde la conexión con Flask",async()=>{
+ const w=await setup();
+ w.fetch.mockRejectedValueOnce(new TypeError("Failed to fetch"));
+ w.document.getElementById("sudoku-check").click();
+ await new Promise(resolve=>setTimeout(resolve,0));
+ expect(w.document.getElementById("sudoku-status").textContent).toContain("Comprobación local");
+ expect(w.document.getElementById("sudoku-status").textContent).toContain("81");
+ w.close();
+});
+test("Sudoku acepta una cuadrícula válida sin conexión",async()=>{
+ const w=await setup();
+ w.document.querySelectorAll(".sudoku-cell").forEach((input,i)=>{
+  const row=Math.floor(i/9), col=i%9;
+  input.value=String((row*3+Math.floor(row/3)+col)%9+1);
+  input.dispatchEvent(new w.Event("input"));
+ });
+ w.fetch.mockRejectedValueOnce(new TypeError("Failed to fetch"));
+ w.document.getElementById("sudoku-check").click();
+ await new Promise(resolve=>setTimeout(resolve,0));
+ expect(w.document.getElementById("sudoku-status").textContent).toContain("Sudoku completado");
+ w.close();
+});
+test("Sudoku no acepta una cuadrícula llena con números repetidos sin conexión",async()=>{
+ const w=await setup();
+ w.document.querySelectorAll(".sudoku-cell").forEach(input=>{
+  input.value="1";
+  input.dispatchEvent(new w.Event("input"));
+ });
+ w.fetch.mockRejectedValueOnce(new TypeError("Failed to fetch"));
+ w.document.getElementById("sudoku-check").click();
+ await new Promise(resolve=>setTimeout(resolve,0));
+ expect(w.document.getElementById("sudoku-status").textContent).toContain("filas, columnas y bloques");
+ w.close();
+});
+test("Sudoku conserva el error de validación devuelto por el servidor",async()=>{
+ const w=await setup();
+ w.fetch.mockResolvedValueOnce({ok:false,json:async()=>({error:"No se pueden modificar las pistas"})});
+ w.document.getElementById("sudoku-check").click();
+ await new Promise(resolve=>setTimeout(resolve,0));
+ expect(w.document.getElementById("sudoku-status").textContent).toBe("No se pueden modificar las pistas");
+ w.close();
+});
