@@ -16,7 +16,7 @@ El historial deja ver tres usos distintos. Al incorporar los descansos al plan s
 
 ## Resultados y alcance de la cobertura
 
-La tabla completa de ejecuciones, con fecha y commit, está en [tests/README.md](../../tests/README.md#resultados-registrados). La última, sobre `d135b94` el 14/12/2026, dio 218 pruebas de Python y 168 de Jest superadas.
+La tabla completa de ejecuciones, con fecha y commit, está en [tests/README.md](../../tests/README.md#resultados-registrados). El 14/12/2026, con los cambios de HU27 y HU41 sobre `f8ca3d1`, pasaron 219 pruebas de Python y 171 de Jest.
 
 | Comprobación sobre `26baf82` | Resultado |
 |---|---|
@@ -30,7 +30,7 @@ El recuento de Jest también requiere una precisión. En la revisión examinada,
 
 ## Trazabilidad entre historias y pruebas
 
-Respuesta a la RTF del Grupo 5 (observación 21). Para cada historia entregada se indica qué comprueba y qué pruebas lo cubren. Todas pasaron sobre `de23032` el 08/12/2026 (217 de Python y 166 de Jest). Es una selección: el archivo enlazado tiene más casos de la misma historia.
+Respuesta a la RTF del Grupo 5 (observación 21). Para cada historia entregada se indica qué comprueba y qué pruebas lo cubren. La ejecución del 14/12 con HU27 y HU41 se recoge arriba. Es una selección: el archivo enlazado tiene más casos de la misma historia.
 
 | HU | Qué se comprueba | Pruebas | Resultado |
 |---|---|---|---|
@@ -48,15 +48,15 @@ Respuesta a la RTF del Grupo 5 (observación 21). Para cada historia entregada s
 | HU21 Inicio de sesión | Acceso correcto e incorrecto; cierre de sesión; rutas protegidas | [test_app.py](../../tests/test_app.py): `test_login_exitoso_y_fallido`, `test_logout_limpia_sesion`, `test_proteccion_rutas_sin_autenticacion` | Pasa |
 | HU23 Apartado por asignatura | Cada apartado muestra solo lo de su asignatura | [test_app.py](../../tests/test_app.py): `test_listado_y_apartados_individuales_no_mezclan_asignaturas` | Pasa |
 | HU26 Temario | Alta, edición y borrado de temas; filtro de pendientes | [test_app.py](../../tests/test_app.py): `test_crear_tema_crea_bloque_vacio_con_titulo_normalizado`, `test_listar_temas_separa_asignaturas_y_filtra_pendientes` | Pasa |
-| HU27 To-Dos | CRUD completo; 404 si no existe; aislamiento | [test_app.py](../../tests/test_app.py): `test_todos_crud_completo`, `test_update_todo_inexistente_devuelve_404`, `test_aislamiento_todos_entre_usuarios` | Pasa |
-| HU28 Filtrar To-Dos | Filtros de pendientes, completadas y todas, con estado vacío | [app.test.js](../../tests/app.test.js): «filtra las tareas pendientes…», «filtra las tareas completadas…» | Pasa |
+| HU27 To-Dos (incluye HU28 y HU29) | Gestión, aislamiento, filtros de estado, búsqueda parcial, combinación y resultado vacío | [test_app.py](../../tests/test_app.py) y [app.test.js](../../tests/app.test.js), bloque «búsqueda por título de To-Dos» | Pasa |
 | HU40 Modo claro y oscuro | Preferencia guardada frente a la del sistema | [theme.test.js](../../tests/theme.test.js): «la preferencia guardada prevalece sobre la del sistema» | Pasa |
+| HU41 Panel de Inicio | Una, dos o cuatro columnas según el ancho, sin solapamientos | [test_dashboard_layout.py](../../tests/test_dashboard_layout.py) y Chromium 158 en claro y oscuro a 375, 430, 768, 1366 y 1920 px | Pasa |
 | HU44 Retos de ajedrez | Cinco retos sin solución; respaldo local si falla la API | [test_chess_api.py](../../tests/test_chess_api.py): `test_daily_returns_five_without_answers`, `test_external_api_down_uses_five_local_puzzles` | Pasa |
 | HU45 Sudoku | Reto diario determinista; se rechazan tableros inválidos | [test_mini_games.py](../../tests/test_mini_games.py): `test_sudoku_daily_is_deterministic`, `test_reject_invalid_board` | Pasa |
 | HU46 2048 | Tablero de 16 celdas y movimientos | [mini-games.test.js](../../tests/mini-games.test.js): «2048 tiene 16 celdas y reinicio», «2048 responde a botones de movimiento» | Pasa |
 | HU47 Simon | Cuatro colores y arranque | [mini-games.test.js](../../tests/mini-games.test.js): «Simon tiene cuatro colores y empieza» | Pasa |
 
-HU02 (disponibilidad) queda fuera de la tabla hasta que el equipo decida su estado (RTF G4 G-02). HU41 está en revisión y tiene sus pruebas de maquetación en [test_dashboard_layout.py](../../tests/test_dashboard_layout.py).
+HU02 (disponibilidad) queda fuera de la tabla hasta que el equipo decida su estado (RTF G4 G-02).
 
 ## Reproducción
 

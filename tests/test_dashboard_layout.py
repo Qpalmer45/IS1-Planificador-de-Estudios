@@ -35,6 +35,11 @@ class DashboardLayoutTests(unittest.TestCase):
                               r"\.app-body\s+\.modules-grid\s*\{\s*"
                               r"grid-template-columns:\s*repeat\(2,\s*minmax\(0,\s*1fr\)\)")
 
+    def test_metricas_en_dos_columnas_de_768_a_1023_px(self):
+        self.assertRegex(CSS, r"@media\s*\(min-width:\s*768px\)\s+and\s+\(max-width:\s*1023px\)\s*\{\s*"
+                              r"\.app-body\s+\.metrics-grid\s*\{\s*"
+                              r"grid-template-columns:\s*repeat\(2,\s*minmax\(0,\s*1fr\)\)")
+
     def test_cuadricula_de_una_columna_en_movil(self):
         self.assertRegex(CSS, r"@media\s*\(max-width:\s*767px\)")
         self.assertIn("grid-template-columns: minmax(0, 1fr);", CSS)

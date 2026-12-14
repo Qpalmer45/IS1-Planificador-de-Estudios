@@ -524,7 +524,7 @@ Para garantizar la coherencia funcional y el cumplimiento de los criterios **INV
 
 - **Issue:** [Issue #29](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/issues/29)
 
-- **Estado:** Gestión de To-Dos y filtro por estado implementados. Búsqueda por título y combinación con el filtro de estado pendientes tras incorporar HU29.
+- **Estado:** Terminada. Gestión de To-Dos, filtro por estado y búsqueda por título verificados.
 
 - **Historia:** Como usuario, quiero anotar y gestionar mis tareas rápidas sin fecha límite obligatoria y localizarlas por estado o por título para encontrar la que necesito cuando la lista crece.
 
@@ -532,7 +532,7 @@ Para garantizar la coherencia funcional y el cumplimiento de los criterios **INV
 
 - **Valor y prioridad:** Medio. Facilita anotar recordatorios o tareas rápidas del día a día sin sobrecargar el planificador académico.
 
-- **Estimación:** 3 días de trabajo para el alcance completo de HU27, incluida la gestión de To-Dos, el filtro por estado, la búsqueda parcial por título y sus comprobaciones. La gestión y el filtro ya están implementados. Quedan pendientes la búsqueda y su verificación en combinación con el filtro.
+- **Estimación:** 3 días para la gestión de notas, el filtro por estado (HU28), la búsqueda por título (HU29) y las pruebas de su combinación.
 
 - **Criterios de aceptación:**
   - **CA01:** El usuario puede crear un nuevo To-Do con título válido, editar su texto y eliminarlo.
@@ -544,7 +544,7 @@ Para garantizar la coherencia funcional y el cumplimiento de los criterios **INV
   - **CA07:** Si el filtro, la búsqueda o su combinación no encuentran coincidencias, la vista muestra un mensaje de lista vacía.
   - **CA08:** Aplicar, cambiar o limpiar un filtro o una búsqueda conserva los registros guardados en SQLite. La lista solo muestra To-Dos del usuario autenticado.
 
-- **Evidencias:** La gestión de To-Dos está implementada en `app.py`, `templates/index.html` y `static/app.js`, con pruebas de API en `tests/test_app.py`. El filtro por estado y la vista vacía tienen pruebas de interfaz en `tests/app.test.js`. Quedan pendientes la implementación y la verificación de la búsqueda por título y de su combinación con el filtro de estado.
+- **Evidencias:** `tests/test_app.py` comprueba la gestión y el aislamiento entre cuentas. `tests/app.test.js` verifica la búsqueda parcial sin distinguir mayúsculas, su combinación con el estado, el aviso sin coincidencias y la recuperación de la lista al limpiar el texto. En Chromium se comprobó que los datos guardados no cambiaron.
 
 ## HU28 — Filtrar To-Dos por estado
 
@@ -555,8 +555,8 @@ Para garantizar la coherencia funcional y el cumplimiento de los criterios **INV
 ## HU29 — Buscar To-Dos por título
 
 - **Issue:** [Issue #37](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/issues/37)
-- **Estado:** Absorbida por `HU27`. La búsqueda por título sigue pendiente de implementación y verificación.
-- **Trazabilidad:** La búsqueda parcial y su combinación con el filtro de estado se recogen en `HU27-CA05` y `HU27-CA06`. El resultado vacío y la conservación y el aislamiento de los datos se recogen en `HU27-CA07` y `HU27-CA08`. El trabajo pendiente se estima y se sigue en `HU27`.
+- **Estado:** Absorbida por `HU27`. La búsqueda por título y su combinación con el filtro de estado están implementadas y verificadas.
+- **Trazabilidad:** La búsqueda parcial y su combinación con el filtro de estado se recogen en `HU27-CA05` y `HU27-CA06`. El resultado vacío y la conservación y el aislamiento de los datos se recogen en `HU27-CA07` y `HU27-CA08`. La estimación se incluye en `HU27`.
 
 ## HU30 — Navegación completa mediante teclado
 
@@ -793,7 +793,7 @@ Para garantizar la coherencia funcional y el cumplimiento de los criterios **INV
 
 - **Issue:** [Issue #51](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/issues/51).
 
-- **Estado:** En revisión. A 768 px, las métricas se muestran en tres columnas y el criterio de la issue pide dos.
+- **Estado:** Terminada. Distribución de las métricas de Inicio verificada en móvil, tableta y escritorio.
 
 - **Historia:** Como usuario, quiero que el panel principal aproveche el espacio libre a la derecha del menú lateral para consultar las métricas, calendario y herramientas sin grandes franjas vacías.
 
@@ -805,9 +805,9 @@ Para garantizar la coherencia funcional y el cumplimiento de los criterios **INV
 
 - **Criterios de aceptación:**
   - **CA01:** En pantallas de escritorio, el contenido principal ocupa el ancho disponible a la derecha del menú lateral con márgenes uniformes y sin límites artificiales estrechos.
-  - **CA02:** Las tarjetas y módulos del panel se reorganizan de forma adaptable (varias columnas en escritorio, dos en anchuras intermedias y una en móvil) sin solapamientos ni recortes.
+  - **CA02:** Las cuatro tarjetas de métricas de Inicio se distribuyen sin solapamientos ni recortes en una columna en móvil, dos desde 768 px y cuatro desde 1450 px.
   - **CA03:** El diseño mantiene coherencia visual tanto en modo claro como en modo oscuro (`HU40`) y conserva la barra lateral fija en escritorio
-- **Evidencias:** Chromium 158 sobre `bb736c4`. Los módulos se distribuyen sin solaparse a 375, 430, 768, 1366 y 1920 px, en claro y oscuro. A 768 px las métricas quedan en tres columnas. Falta ajustarlas a dos y repetir la prueba.
+- **Evidencias:** El 14/12/2026 se comprobó en Chromium 158, en claro y oscuro, que las métricas ocupan una columna a 375 y 430 px, dos a 768 y 1366 px y cuatro a 1920 px, sin solapamientos ni desbordamiento horizontal. La barra lateral permanece fija en escritorio. `tests/test_dashboard_layout.py` cubre el intervalo de 768 a 1023 px.
 
 ## HU42 — Generar y visualizar el horario semanal de estudio automático
 

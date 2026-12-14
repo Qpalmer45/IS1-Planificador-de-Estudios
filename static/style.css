@@ -773,6 +773,22 @@ body {
   border-color: #cbd5e1;
 }
 
+#todo-search {
+  width: 100%;
+  margin-bottom: 12px;
+  padding: 10px 14px;
+  border: 1px solid var(--primary-border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-card);
+  color: inherit;
+  font: inherit;
+}
+
+#todo-search:focus {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
 /* Barra de Herramientas de To-Dos */
 /* Coloca filtros y resumen en extremos opuestos, permitiendo envolverlos. */
 .todo-toolbar {
@@ -2636,6 +2652,9 @@ html[data-theme="dark"] .app-body .nav-tabs .tab-btn.active {
 
 /* El panel utiliza el espacio real disponible tras el menú lateral (HU41). */
 .app-body .main-content { min-width: 0; }
+@media (min-width: 768px) and (max-width: 1023px) {
+  .app-body .metrics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 @media (min-width: 1024px) {
   .app-body .main-content { max-width: none; }
   .app-body .tab-content { min-width: 0; }

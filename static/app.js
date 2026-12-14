@@ -19,6 +19,7 @@ let topicsSubjectId = null;
 const todoForm = document.querySelector("#todo-form");
 const todoInput = document.querySelector("#todo-input");
 const charCounter = document.querySelector("#char-counter");
+const todoSearch = document.querySelector("#todo-search");
 const todoList = document.querySelector("#todo-list");
 const counterText = document.querySelector("#counter");
 const emptyState = document.querySelector("#empty-state");
@@ -244,8 +245,9 @@ function renderTodos() {
 
   updateCounters();
 
-  // Aplica el filtro seleccionado en la barra antes de crear elementos del DOM.
+  const query = todoSearch?.value.trim().toLowerCase();
   const visible = todos.filter(t => {
+    if (query && !t.titulo.toLowerCase().includes(query)) return false;
     if (currentFilter === "pending") return !t.completada;
     if (currentFilter === "done") return t.completada;
     return true; // 'all'
@@ -255,7 +257,10 @@ function renderTodos() {
     // El texto cambia según el filtro para explicar por qué no hay filas visibles.
     if (emptyState) {
       emptyState.hidden = false;
-      if (currentFilter === "pending") {
+      if (query) {
+        emptyTitle.textContent = "No hay notas que coincidan";
+        emptyDesc.textContent = "Prueba con otro título o cambia el filtro de estado.";
+      } else if (currentFilter === "pending") {
         emptyTitle.textContent = "¡Todo al día! No tienes notas pendientes";
         emptyDesc.textContent = "Puedes relajarte o añadir un nuevo pendiente rápido.";
       } else if (currentFilter === "done") {
@@ -1233,6 +1238,8 @@ function setupTodoEvents() {
       charCounter.textContent = `${todoInput.value.length}/200`;
     });
   }
+
+  todoSearch?.addEventListener("input", renderTodos);
 
   // Filtros de tareas (Todas / Pendientes / Completadas)
   document.querySelectorAll(".filter-btn").forEach(btn => {

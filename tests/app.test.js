@@ -56,6 +56,7 @@ const htmlFixture = `
         </button>
         <span id="counter"></span>
         <div id="feedback" class="feedback-alert" role="status"></div>
+        <input type="search" id="todo-search">
         <ul id="todo-list"></ul>
         <div id="empty-state" hidden>
           <h4 id="empty-title"></h4>
@@ -455,6 +456,59 @@ describe("navegación por pestañas", () => {
 // sus filtros, el dashboard y los estados vacíos.
 // Casos: contadores, filtros, texto seguro, estado vacío y checkbox.
 // ---------------------------------------------------------------------------
+describe("búsqueda por título de To-Dos", () => {
+  async function preparar() {
+    const context = createContext();
+    setupInterface(context);
+    queueResponse(context, [
+      { id: 1, titulo: "Matemáticas", completada: false },
+      { id: 2, titulo: "Repasar MATES", completada: true },
+      { id: 3, titulo: "Historia", completada: true },
+    ]);
+    await context.window.loadTodos();
+    const input = context.document.querySelector("#todo-search");
+    const buscar = texto => {
+      input.value = texto;
+      input.dispatchEvent(new context.window.Event("input"));
+    };
+    const ids = () => [...context.document.querySelectorAll("#todo-list li")]
+      .map(li => Number(li.dataset.id)).sort();
+    return { ...context, buscar, ids };
+  }
+
+  it("encuentra coincidencias parciales sin distinguir mayúsculas", async () => {
+    const { buscar, ids } = await preparar();
+    buscar(" mAt ");
+    expect(ids()).toEqual([1, 2]);
+  });
+
+  it("combina ambos filtros y conserva el estado al limpiar sin escribir en la API", async () => {
+    const { buscar, ids, document, fetchMock } = await preparar();
+    fetchMock.mockClear();
+    buscar("mat");
+    document.querySelector('[data-filter="pending"]').click();
+    expect(ids()).toEqual([1]);
+    document.querySelector('[data-filter="done"]').click();
+    expect(ids()).toEqual([2]);
+    buscar("");
+    expect(ids()).toEqual([2, 3]);
+    document.querySelector('[data-filter="all"]').click();
+    expect(ids()).toEqual([1, 2, 3]);
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("muestra un aviso sin coincidencias y lo retira al cambiar la búsqueda", async () => {
+    const { buscar, ids, document } = await preparar();
+    document.querySelector('[data-filter="pending"]').click();
+    buscar("historia");
+    expect(ids()).toEqual([]);
+    expect(document.querySelector("#empty-state").hidden).toBe(false);
+    expect(document.querySelector("#empty-title").textContent).toContain("coincidan");
+    buscar("mat");
+    expect(document.querySelector("#empty-state").hidden).toBe(true);
+  });
+});
+
 describe("renderizado, filtros y contadores de To-Dos", () => {
   it("renderiza cada tarea con ID, título literal, estado y acciones accesibles", async () => {
     const context = createContext();

@@ -20,6 +20,8 @@ Esta es la tabla de referencia de los recuentos de pruebas (RTF G4 L-03 y G5 20)
 | 14/12/2026 | `c1aaf63` | `python tests/run_tests.py` | 218 | 217 | 1 |
 | 14/12/2026 | `d135b94` | `python tests/run_tests.py` | 218 | 218 | 0 |
 | 14/12/2026 | `d135b94` | `npm.cmd run test:frontend` (10 suites) | 168 | 168 | 0 |
+| 14/12/2026 | HU27 y HU41 sobre `f8ca3d1` | `npm run test:all` (Python) | 219 | 219 | 0 |
+| 14/12/2026 | HU27 y HU41 sobre `f8ca3d1` | `npm run test:all` (Jest, 10 suites) | 171 | 171 | 0 |
 
 La prueba 217 es `test_recordatorios_indican_la_asignatura_si_existe`, añadida en `eb3ecc7` (HU19 CA02).
 

@@ -604,7 +604,7 @@ Para garantizar la coherencia funcional y el cumplimiento de los criterios **INV
 
 - **Issue:** [Issue #29](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/issues/29)
 
-- **Estado:** Gestión de To-Dos y filtro por estado implementados. Búsqueda por título y combinación con el filtro de estado pendientes tras incorporar HU29.
+- **Estado:** Terminada. Gestión de To-Dos, filtro por estado y búsqueda por título verificados.
 
 - **Historia:** Como usuario, quiero anotar y gestionar mis tareas rápidas sin fecha límite obligatoria y localizarlas por estado o por título para encontrar la que necesito cuando la lista crece.
 
@@ -612,7 +612,7 @@ Para garantizar la coherencia funcional y el cumplimiento de los criterios **INV
 
 - **Valor y prioridad:** Medio. Facilita anotar recordatorios o tareas rápidas del día a día sin sobrecargar el planificador académico.
 
-- **Estimación:** 3 días de trabajo para el alcance completo de HU27, incluida la gestión de To-Dos, el filtro por estado, la búsqueda parcial por título y sus comprobaciones. La gestión y el filtro ya están implementados. Quedan pendientes la búsqueda y su verificación en combinación con el filtro.
+- **Estimación:** 3 días para la gestión de notas, el filtro por estado (HU28), la búsqueda por título (HU29) y las pruebas de su combinación.
 
 - **Criterios de aceptación:**
   - **CA01:** El usuario puede crear un nuevo To-Do con título válido, editar su texto y eliminarlo.
@@ -624,7 +624,7 @@ Para garantizar la coherencia funcional y el cumplimiento de los criterios **INV
   - **CA07:** Si el filtro, la búsqueda o su combinación no encuentran coincidencias, la vista muestra un mensaje de lista vacía.
   - **CA08:** Aplicar, cambiar o limpiar un filtro o una búsqueda conserva los registros guardados en SQLite. La lista solo muestra To-Dos del usuario autenticado.
 
-- **Evidencias:** La gestión de To-Dos está implementada en `app.py`, `templates/index.html` y `static/app.js`, con pruebas de API en `tests/test_app.py`. El filtro por estado y la vista vacía tienen pruebas de interfaz en `tests/app.test.js`. Quedan pendientes la implementación y la verificación de la búsqueda por título y de su combinación con el filtro de estado.
+- **Evidencias:** `tests/test_app.py` comprueba la gestión y el aislamiento entre cuentas. `tests/app.test.js` verifica la búsqueda parcial sin distinguir mayúsculas, su combinación con el estado, el aviso sin coincidencias y la recuperación de la lista al limpiar el texto. En Chromium se comprobó que los datos guardados no cambiaron.
 
 #### HU28 — Filtrar To-Dos por estado
 
@@ -635,8 +635,8 @@ Para garantizar la coherencia funcional y el cumplimiento de los criterios **INV
 #### HU29 — Buscar To-Dos por título
 
 - **Issue:** [Issue #37](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/issues/37)
-- **Estado:** Absorbida por `HU27`. La búsqueda por título sigue pendiente de implementación y verificación.
-- **Trazabilidad:** La búsqueda parcial y su combinación con el filtro de estado se recogen en `HU27-CA05` y `HU27-CA06`. El resultado vacío y la conservación y el aislamiento de los datos se recogen en `HU27-CA07` y `HU27-CA08`. El trabajo pendiente se estima y se sigue en `HU27`.
+- **Estado:** Absorbida por `HU27`. La búsqueda por título y su combinación con el filtro de estado están implementadas y verificadas.
+- **Trazabilidad:** La búsqueda parcial y su combinación con el filtro de estado se recogen en `HU27-CA05` y `HU27-CA06`. El resultado vacío y la conservación y el aislamiento de los datos se recogen en `HU27-CA07` y `HU27-CA08`. La estimación se incluye en `HU27`.
 
 #### HU30 — Navegación completa mediante teclado
 
@@ -873,7 +873,7 @@ Para garantizar la coherencia funcional y el cumplimiento de los criterios **INV
 
 - **Issue:** [Issue #51](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/issues/51).
 
-- **Estado:** En revisión. A 768 px, las métricas se muestran en tres columnas y el criterio de la issue pide dos.
+- **Estado:** Terminada. Distribución de las métricas de Inicio verificada en móvil, tableta y escritorio.
 
 - **Historia:** Como usuario, quiero que el panel principal aproveche el espacio libre a la derecha del menú lateral para consultar las métricas, calendario y herramientas sin grandes franjas vacías.
 
@@ -885,9 +885,9 @@ Para garantizar la coherencia funcional y el cumplimiento de los criterios **INV
 
 - **Criterios de aceptación:**
   - **CA01:** En pantallas de escritorio, el contenido principal ocupa el ancho disponible a la derecha del menú lateral con márgenes uniformes y sin límites artificiales estrechos.
-  - **CA02:** Las tarjetas y módulos del panel se reorganizan de forma adaptable (varias columnas en escritorio, dos en anchuras intermedias y una en móvil) sin solapamientos ni recortes.
+  - **CA02:** Las cuatro tarjetas de métricas de Inicio se distribuyen sin solapamientos ni recortes en una columna en móvil, dos desde 768 px y cuatro desde 1450 px.
   - **CA03:** El diseño mantiene coherencia visual tanto en modo claro como en modo oscuro (`HU40`) y conserva la barra lateral fija en escritorio
-- **Evidencias:** Chromium 158 sobre `bb736c4`. Los módulos se distribuyen sin solaparse a 375, 430, 768, 1366 y 1920 px, en claro y oscuro. A 768 px las métricas quedan en tres columnas. Falta ajustarlas a dos y repetir la prueba.
+- **Evidencias:** El 14/12/2026 se comprobó en Chromium 158, en claro y oscuro, que las métricas ocupan una columna a 375 y 430 px, dos a 768 y 1366 px y cuatro a 1920 px, sin solapamientos ni desbordamiento horizontal. La barra lateral permanece fija en escritorio. `tests/test_dashboard_layout.py` cubre el intervalo de 768 a 1023 px.
 
 #### HU42 — Generar y visualizar el horario semanal de estudio automático
 
@@ -1363,8 +1363,9 @@ El problema principal del backlog inicial fueron las historias repetidas. El 19 
 | 27 nov. | HU28 y HU29 pasan a HU27 | El filtro y la búsqueda actúan sobre la misma lista. La estimación de HU27 subió de [1 a 3 días](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/f7ab848ce331f7abffdf4c027e7f09ac36b56096). |
 | 8 dic. | HU09 pasa a HU07 | Las horas de inicio y fin son un criterio de aceptación del calendario. |
 | 8 dic. | HU02 y HU41 se reabren | Se habían dado por cerradas y, al repasar los criterios, faltaba algo en cada una: la disponibilidad que se repite cada semana en HU02 y la distribución a 768 px en HU41. |
+| 14 dic. | Cierre de HU27 y HU41 en el Sprint Final | Se completó la búsqueda por título combinada con el filtro de estado y se corrigió la distribución de las métricas a 768 px. |
 
-Estos cambios también nos enseñaron a fijarnos en qué se había aceptado exactamente. HU27 se terminó en el Sprint 2 como una lista sencilla. Al absorber HU29 pasó a pedir también una búsqueda que no hemos implementado, así que hoy está a medias aunque lo entregado en octubre siga funcionando.
+Estos cambios también nos enseñaron a fijarnos en qué se había aceptado exactamente. HU27 se terminó en el Sprint 2 como una lista sencilla. Al absorber HU29 pasó a incluir la búsqueda por título. La lista de octubre siguió funcionando mientras completábamos ese nuevo criterio en el Sprint Final.
 
 #### Qué historias salieron hacia los sprints
 
@@ -1382,8 +1383,8 @@ No todo siguió ese camino. El filtro de To-Dos (HU28) se terminó el 3 de novie
 
 | Situación | Número | Historias |
 | --- | ---: | --- |
-| Terminadas | 19 | HU01, HU04 a HU07, HU11 a HU13, HU16, HU19 a HU21, HU23, HU26, HU40 y HU44 a HU47 |
-| Incompletas | 2 | HU27 (falta la búsqueda) y HU41 (falta ajustar la vista a 768 px) |
+| Terminadas | 21 | HU01, HU04 a HU07, HU11 a HU13, HU16, HU19 a HU21, HU23, HU26, HU27, HU40, HU41 y HU44 a HU47 |
+| Incompletas | 0 | — |
 | Absorbidas | 9 | HU03, HU08, HU09, HU22, HU24, HU25, HU28, HU29 y HU42 |
 | Sin implementar | 18 | HU02, HU10, HU14, HU15, HU17, HU18, HU30 a HU39, HU43 y HU48 |
 
@@ -2169,6 +2170,7 @@ Estas son las últimas ejecuciones registradas. Indicamos el commit en cada fila
 | `26baf82` | 216 superadas | 166 superadas en 10 suites | 1.341 de 1.427 sentencias ejecutadas, un 94 % redondeado |
 | `de23032` | 217 superadas | 166 superadas en 10 suites | Sin medición publicada para esta revisión |
 | `d135b94` (14 dic.) | 218 superadas | 168 superadas en 10 suites | Sin medición publicada para esta revisión |
+| HU27 y HU41 (14 dic., sobre `f8ca3d1`) | 219 superadas | 171 superadas en 10 suites | Sin nueva medición |
 
 En el commit anterior a `d135b94` fallaba una prueba de Python. Habíamos quitado de Inicio el catálogo de módulos y la prueba seguía buscándolo, así que actualizamos la prueba.
 
