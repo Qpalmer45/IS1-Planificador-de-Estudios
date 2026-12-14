@@ -1,7 +1,7 @@
 # Evaluación INVEST de las historias de usuario
 
 **Proyecto:** IS1 – Planificador de Estudios (UCM)  
-**Fecha de revisión:** 24 de noviembre de 2026  
+**Fecha de revisión:** 14 de diciembre de 2026  
 **Fuente:** Product Backlog refinado (`HU01`–`HU48`), issues del repositorio y criterios ágiles de la asignatura.  
 **Alcance:** Calidad de redacción, independencia, tamaño, estimabilidad y verificabilidad de las historias del backlog tras su refinamiento y consolidación.
 
@@ -47,8 +47,8 @@
 | [HU25 Asignaturas estudiadas](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/issues/26) | — | — | — | — | — | — | **Absorbida en HU18.** Indicador semanal de materias distintas estudiadas integrado en `HU18`. |
 | [HU26 Temario por asignatura](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/issues/27) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | **Terminada.** CRUD de temas por asignatura propia con cambio reversible entre `pendiente` y `estudiado`. |
 | [HU27 Lista de To-Dos](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/issues/29) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | **Terminada.** Notas rápidas sin fecha límite, diferenciadas de `HU04` y verificadas con validaciones de API (`#34`, `#35`). |
-| [HU28 Filtrar To-Dos por estado](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/issues/36) | △ | ✅ | ✅ | ✅ | ✅ | ✅ | **Terminada.** Extensión incremental sobre `HU27` para filtrar todas, pendientes o completadas sin alterar SQLite. |
-| [HU29 Buscar To-Dos por título](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/issues/37) | △ | ✅ | ✅ | ✅ | ✅ | ✅ | **Preparada.** Extensión incremental sobre `HU27` independiente de `HU28`; búsqueda parcial insensible a mayúsculas. |
+| [HU28 Filtrar To-Dos por estado](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/issues/36) | — | — | — | — | — | — | **Absorbida en HU27.** El filtrado por estado está implementado y verificado en `HU27-CA04`. Su estimación se incluye en HU27 para evitar duplicidades. |
+| [HU29 Buscar To-Dos por título](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/issues/37) | — | — | — | — | — | — | **Absorbida en HU27.** La búsqueda parcial por título sin distinguir mayúsculas y su combinación con el filtro de estado están implementadas y verificadas en `HU27-CA05` y `HU27-CA06`. |
 | [HU30 Navegación por teclado](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/issues/38) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | **Preparada.** Mejora transversal de accesibilidad acotada al orden de tabulación, foco visible y gestión en modales. |
 | [HU31 Lectores de pantalla](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/issues/39) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | **Preparada.** Etiquetas asociadas, jerarquía semántica y anuncios de estado en vistas principales. |
 | [HU32 Modo de alto contraste](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/issues/40) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | **Preparada.** Selector persistente con ratios WCAG AA y coexistencia explícita con `HU40`. |
@@ -60,7 +60,7 @@
 | [HU38 Deshacer borrado To-Do](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/issues/46) | △ | ✅ | ✅ | ✅ | ✅ | ✅ | **Preparada.** Extensión sobre `HU27` con ventana temporal de restauración (`≥ 10 s`) y control de propiedad. |
 | [HU39 Aviso de cambios sin guardar](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/issues/47) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | **Preparada.** Diálogo de confirmación ante salida con cambios pendientes en formularios de `HU01`, `HU04` y `HU05`. |
 | [HU40 Modo claro y oscuro](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/issues/50) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | **Terminada.** Selector de tema en navegación con persistencia en `localStorage` y contraste verificado. |
-| [HU41 Ancho del panel principal](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/issues/51) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | **En revisión.** A 768 px, las métricas se muestran en tres columnas y el criterio pide dos. |
+| [HU41 Ancho del panel principal](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/issues/51) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | **Terminada.** Las métricas se muestran en una columna a 375 y 430 px, dos a 768 y 1366 px y cuatro a 1920 px. Se verificaron ambos modos de color sin solapamientos ni desbordamiento horizontal. |
 | [HU42 Horario semanal automático](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/issues/52) | — | — | — | — | — | — | **Absorbida en HU06, HU07 y HU11.** Cerrada como duplicada de historias ya implementadas. |
 | [HU43 Recuperación de contraseña](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/issues/53) | △ | ✅ | ✅ | △ | ✅ | ✅ | **Preparada.** Depende de `HU20`/`HU21` y de definir proveedor SMTP; tokens de un solo uso con caducidad de 30 min. |
 | [HU44 Retos diarios de ajedrez](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/issues/54) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | **Terminada.** Acotada a 5 retos diarios de mate en 1 jugada con respaldo local y validación en servidor. |

@@ -56,7 +56,7 @@ Respuesta a la RTF del Grupo 5 (observación 21). Para cada historia entregada s
 | HU46 2048 | Tablero de 16 celdas y movimientos | [mini-games.test.js](../../tests/mini-games.test.js): «2048 tiene 16 celdas y reinicio», «2048 responde a botones de movimiento» | Pasa |
 | HU47 Simon | Cuatro colores y arranque | [mini-games.test.js](../../tests/mini-games.test.js): «Simon tiene cuatro colores y empieza» | Pasa |
 
-HU02 (disponibilidad) queda fuera de la tabla hasta que el equipo decida su estado (RTF G4 G-02).
+HU02 (disponibilidad semanal) queda fuera de la tabla de funcionalidades entregadas porque permanece abierta y preparada para un desarrollo posterior. La aplicación permite configurar una franja horaria general y bloqueos puntuales, pero todavía no permite guardar franjas recurrentes diferentes para cada día de la semana.
 
 ## Reproducción
 
