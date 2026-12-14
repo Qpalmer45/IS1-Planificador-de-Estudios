@@ -20,7 +20,7 @@ Recorrido disponible: crear una cuenta → añadir asignaturas, temas, clases, t
 | RF02 | Iniciar/cerrar sesión y consultar usuario actual | HU21 | Implementado |
 | RF03 | Crear, consultar, editar, completar y borrar To-Dos rápidos | HU27 | Implementado |
 | RF04 | Crear, listar, consultar, renombrar y eliminar asignaturas propias | HU01, HU23 | Implementado |
-| RF05 | Configurar la franja diaria de estudio y los días no lectivos | HU02 | Implementado; los parámetros de planificación se conservan en el navegador |
+| RF05 | Configurar la disponibilidad de estudio y los días no lectivos | HU02, HU05, HU06 | Parcial. El generador permite una franja general y respeta los días no lectivos. Falta guardar franjas recurrentes distintas para cada día de la semana (HU02). |
 | RF06 | Registrar clases y considerarlas ocupadas | HU05 | Implementado |
 | RF07 | Guardar tareas, entregas y exámenes con fechas y estimación | HU03, HU04 | Implementado; un examen se asocia a una asignatura |
 | RF08 | Generar y mostrar sesiones de una semana | HU06, HU07, HU09 | Implementado como vista previa; las sesiones no se guardan en SQLite |

@@ -80,7 +80,7 @@ Una historia de usuario del Planificador de Estudios se considera terminada cuan
 
 [Wiki](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/wiki/Historias_de_usuarios.md)
 
-Recopilación del Product Backlog a partir de las [issues de GitHub](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/issues). Se conservan el valor, la estimación y los criterios de aceptación publicados en cada issue. En GitHub, el valor se expresa como nivel (por ejemplo, «Muy alto»); no se sustituye por una prioridad distinta.
+Recopilación del Product Backlog a partir de las [issues de GitHub](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/issues). Cada ficha recoge la definición vigente. Las issues conservan también decisiones y estimaciones anteriores. El valor expresa la utilidad de la historia y la prioridad indica el orden de ejecución cuando consta. Las historias absorbidas se estiman dentro de la historia que las integra.
 
 Para garantizar la coherencia funcional y el cumplimiento de los criterios **INVEST** (*Independent, Negotiable, Valuable, Estimable, Small, Testable*) a lo largo de todas las historias de usuario (`HU01`–`HU48`), se establecen las siguientes definiciones base del sistema:
 
@@ -107,7 +107,7 @@ Para garantizar la coherencia funcional y el cumplimiento de los criterios **INV
   
 - **Historia:** Como usuario, quiero añadir, editar y eliminar asignaturas para indicar qué materias tengo que estudiar.
   
-- **Alcance:** Incluye el alta, consulta, edición y borrado de asignaturas propias del usuario.
+- **Descripción:** El estudiante puede crear, consultar, renombrar y eliminar sus asignaturas. Al borrar una materia se conservan sus tareas y entregas sin asignatura. Si tiene exámenes, primero debe reasignarlos o eliminarlos.
  
 - **Valor y prioridad:** Muy alto. Es la entidad raíz del planificador sobre la que se vinculan clases, exámenes, temas y sesiones; prioridad máxima de ejecución.
  
@@ -119,7 +119,7 @@ Para garantizar la coherencia funcional y el cumplimiento de los criterios **INV
   - **CA03:** Al eliminar una asignatura propia, sus tareas y entregas se conservan sin asignatura. Si tiene exámenes, el sistema impide el borrado y mantiene todos los datos.
   - **CA04:** Cada usuario visualiza y gestiona únicamente sus propias asignaturas.
    
-- **Evidencias:** Implementado en `main` (`app.py`, `templates/index.html`, `static/app.js`) y verificado mediante `tests/test_app.py` y `tests/editar-asignaturas.test.js`. La [prueba de G5-04](../../tests/verificar_g5_04.py) comprueba ambos casos en una copia de la base de la versión `1654226`.
+- **Evidencias:** Implementado en `main` (`backend/asignaturas.py`, `templates/index.html`, `static/app.js`) y verificado mediante `tests/test_app.py` y `tests/editar-asignaturas.test.js`. La [prueba de G5-04](../../tests/verificar_g5_04.py) comprueba ambos casos en una copia de la base de la versión `1654226`.
 
 
 #### HU02 — Disponibilidad semanal
@@ -130,7 +130,7 @@ Para garantizar la coherencia funcional y el cumplimiento de los criterios **INV
  
 - **Historia:** Como usuario, quiero definir mi disponibilidad semanal recurrente mediante franjas horarias por día de la semana para que la aplicación sepa cuándo puedo estudiar habitualmente.
  
-- **Alcance:** Incluye la configuración de un patrón semanal recurrente (de lunes a domingo) con una o varias franjas horarias disponibles por día en SQLite, evolucionando el selector global único `Desde`/`Hasta` actual del generador. No incluye clases (`HU05`) ni bloqueos puntuales por fecha (`HU06`).
+- **Descripción:** Incluye la configuración de un patrón semanal recurrente (de lunes a domingo) con una o varias franjas horarias disponibles por día en SQLite, evolucionando el selector global único `Desde`/`Hasta` actual del generador. No incluye clases (`HU05`) ni bloqueos puntuales por fecha (`HU06`).
  
 - **Valor y prioridad:** Muy alto. Permite personalizar las horas disponibles de cada día de la semana sin depender de una misma franja global para los siete días; prioridad alta para el próximo incremento.
  
@@ -152,7 +152,7 @@ Para garantizar la coherencia funcional y el cumplimiento de los criterios **INV
  
 - **Historia:** Como usuario, quiero registrar exámenes asociados a una asignatura indicando su fecha para organizar mi preparación.
   
-- **Alcance:** Funcionalidad integrada íntegramente dentro de `HU04` (*Gestión de tareas, entregas y exámenes*). La antigua regla de «importancia» manual del examen se sustituyó en el modelo vigente por el objetivo semanal de la asignatura vinculada (`HU13`) y la proximidad de la fecha del examen en el generador (`HU06`). No se contabiliza estimación separada.
+- **Descripción:** Funcionalidad integrada íntegramente dentro de `HU04` (*Gestión de tareas, entregas y exámenes*). La antigua regla de «importancia» manual del examen se sustituyó en el modelo vigente por el objetivo semanal de la asignatura vinculada (`HU13`) y la proximidad de la fecha del examen en el generador (`HU06`). No se contabiliza estimación separada.
 
 - **Evidencias:** Consolidada en `HU04` (`#4`).
 
@@ -164,7 +164,7 @@ Para garantizar la coherencia funcional y el cumplimiento de los criterios **INV
   
 - **Historia:** Como usuario, quiero registrar, editar y eliminar tareas, entregas y exámenes para integrarlos en mi planificación.
   
-- **Alcance:** Incluye el CRUD completo de actividades académicas en SQLite por usuario: tareas y entregas (con o sin asignatura asociada, fecha límite, minutos estimados totales y objetivo semanal editable) y exámenes (vinculados obligatoriamente a una asignatura propia y con fecha de examen, sin objetivo de minutos independiente). No incluye prioridad manual por actividad (la urgencia se determina por fecha límite/proximidad) ni la lista rápida de To-Dos (`HU27`).
+- **Descripción:** El estudiante puede crear, consultar, editar y eliminar sus actividades académicas en SQLite. El sistema distingue entre tareas y entregas (con o sin asignatura asociada, fecha límite, minutos estimados totales y objetivo semanal editable) y exámenes (vinculados obligatoriamente a una asignatura propia y con fecha de examen, sin objetivo de minutos independiente). No incluye prioridad manual por actividad (la urgencia se determina por fecha límite/proximidad) ni la lista rápida de To-Dos (`HU27`).
   
 - **Valor y prioridad:** Muy alto. Alimenta directamente el motor de planificación semanal y los avisos de próximos eventos; prioridad alta.
 - **Estimación:** 2 días (orientativa; abarca formularios, endpoints, validaciones de fechas/pertenencia y pruebas).
@@ -175,7 +175,7 @@ Para garantizar la coherencia funcional y el cumplimiento de los criterios **INV
   - **CA03:** Al crear o modificar la fecha de una tarea, entrega o examen, el sistema admite la fecha local actual o futura y rechaza fechas anteriores al día actual (permitiendo editar otros campos de actividades ya vencidas sin obligar a cambiar su fecha, según `#48`).
   - **CA04:** Todas las operaciones validan la propiedad en el servidor (SQLite) y rechazan asociaciones o modificaciones sobre asignaturas o actividades de otros usuarios.
    
-- **Evidencias:** Implementado en `main` (`app.py`, `templates/index.html`, `static/app.js`) y verificado en la ejecución de pruebas (`157` Jest / `178` Python), incluyendo `tests/test_app.py`, `tests/test_objetivos_semanales.py` y `tests/examenes-form.test.js`.
+- **Evidencias:** Implementado en `main` (`backend/tareas.py`, `templates/index.html`, `static/app.js`) y verificado con `tests/test_app.py`, `tests/test_objetivos_semanales.py` y `tests/examenes-form.test.js`.
   
 #### HU05 — Horario de clases
 
@@ -185,7 +185,7 @@ Para garantizar la coherencia funcional y el cumplimiento de los criterios **INV
   
 - **Historia:** Como usuario, quiero introducir mi horario de clases para registrar mis horas lectivas ocupadas.
   
-- **Alcance:** Incluye el alta, consulta, edición y borrado de franjas de clases semanales recurrentes (de lunes a domingo) y de días o períodos no lectivos (festivos o vacaciones) en SQLite por cuenta. La exclusión efectiva de estas franjas al generar sesiones corresponde al motor de `HU06`.
+- **Descripción:** Incluye el alta, consulta, edición y borrado de franjas de clases semanales recurrentes (de lunes a domingo) y de días o períodos no lectivos (festivos o vacaciones) en SQLite por cuenta. La exclusión efectiva de estas franjas al generar sesiones corresponde al motor de `HU06`.
   
 - **Valor y prioridad:** Muy alto. Define las restricciones académicas fijas del estudiante; prioridad alta.
   
@@ -197,7 +197,7 @@ Para garantizar la coherencia funcional y el cumplimiento de los criterios **INV
   - **CA03:** El sistema valida que la hora de fin sea posterior a la de inicio (`fin > inicio`) y rechaza clases que se solapen en el mismo día.
   - **CA04:** Los datos persisten en SQLite asociados exclusivamente al usuario autenticado.
     
-- **Evidencias:** Implementado en `main` (`app.py`, `templates/index.html`, `static/app.js`) y verificado mediante `tests/test_app.py` y `tests/test_planificador.py`.
+- **Evidencias:** Implementado en `main` (`backend/horarios.py`, `templates/index.html`, `static/app.js`) y verificado mediante `tests/test_app.py` y `tests/test_planificador.py`.
 
 #### HU06 — Generación automática del plan de estudio
 
@@ -230,7 +230,7 @@ Para garantizar la coherencia funcional y el cumplimiento de los criterios **INV
   
 - **Historia:** Como usuario, quiero visualizar mi planificación mediante un calendario semanal con las horas de inicio y fin de cada sesión para saber qué debo estudiar en cada momento.
   
-- **Alcance:** Incluye la vista semanal de 7 días de las sesiones de estudio generadas por `HU06` (mostrada en *Plan de Estudio* y resumida en el bloque *Mi plan de estudio semanal* de *Inicio*), indicando en cada tarjeta su hora de inicio, hora de fin y asignatura o actividad asociada, así como los compromisos puntuales bloqueados. 
+- **Descripción:** Incluye la vista semanal de 7 días de las sesiones de estudio generadas por `HU06` (mostrada en *Plan de Estudio* y resumida en el bloque *Mi plan de estudio semanal* de *Inicio*), indicando en cada tarjeta su hora de inicio, hora de fin y asignatura o actividad asociada, así como los compromisos puntuales bloqueados.
   
 - **Valor y prioridad:** Muy alto. Permite consultar de forma clara y ordenada las sesiones de estudio de la semana; prioridad máxima.
   
@@ -252,7 +252,7 @@ Para garantizar la coherencia funcional y el cumplimiento de los criterios **INV
   
 - **Historia:** Como usuario, quiero que el planificador priorice automáticamente según proximidad de exámenes, plazos y dificultad/prioridad para optimizar mi estudio.
   
-- **Alcance:** Regla interna de ordenación y reparto consolidada íntegramente dentro del motor de `HU06`. No se contabiliza estimación separada.
+- **Descripción:** Regla interna de ordenación y reparto consolidada íntegramente dentro del motor de `HU06`. No se contabiliza estimación separada.
   
 - **Evidencias:** Consolidada en `HU06` (`#6`).
 
@@ -264,7 +264,7 @@ Para garantizar la coherencia funcional y el cumplimiento de los criterios **INV
   
 - **Historia:** Como usuario, quiero ver la hora de inicio y fin de cada sesión de estudio para seguir el horario generado.
   
-- **Alcance:** La visualización del intervalo horario (`HH:MM–HH:MM`) es un elemento inseparable de cada sesión en el calendario semanal; queda absorbida en `CA02` de `HU07` sin duplicar estimación.
+- **Descripción:** La visualización del intervalo horario (`HH:MM–HH:MM`) es un elemento inseparable de cada sesión en el calendario semanal; queda absorbida en `CA02` de `HU07` sin duplicar estimación.
   
 - **Evidencias:** Verificado en la vista semanal de `HU07` (`static/plan.js`, `tests/plan.test.js`).
 
@@ -276,7 +276,7 @@ Para garantizar la coherencia funcional y el cumplimiento de los criterios **INV
   
 - **Historia:** Como usuario, quiero mover o modificar sesiones planificadas cuando tenga un imprevisto para adaptar mi horario.
   
-- **Alcance:** Incluye el cambio de fecha, hora de inicio/fin o duración de una sesión individual persistida en SQLite, validando conflictos y conservando los cambios al regenerar otras partes del plan. No cubre el bloqueo previo de franjas antes de generar (ya resuelto en `HU06`).
+- **Descripción:** Incluye el cambio de fecha, hora de inicio/fin o duración de una sesión individual persistida en SQLite, validando conflictos y conservando los cambios al regenerar otras partes del plan. No cubre el bloqueo previo de franjas antes de generar (ya resuelto en `HU06`).
   
 - **Valor y prioridad:** Alto. Aporta flexibilidad tras generar el plan; prioridad media-alta para el incremento de seguimiento de sesiones.
   
@@ -298,7 +298,7 @@ Para garantizar la coherencia funcional y el cumplimiento de los criterios **INV
   
 - **Historia:** Como usuario, quiero configurar la duración de los descansos entre sesiones de estudio para adaptar el plan a mi ritmo.
   
-- **Alcance:** Incluye la selección de minutos de descanso entre bloques consecutivos de estudio en el formulario de planificación y su conservación en el navegador junto con los parámetros del plan. La inserción efectiva de los intervalos de separación entre sesiones corresponde al motor de `HU06`.
+- **Descripción:** Incluye la selección de minutos de descanso entre bloques consecutivos de estudio en el formulario de planificación y su conservación en el navegador junto con los parámetros del plan. La inserción efectiva de los intervalos de separación entre sesiones corresponde al motor de `HU06`.
   
 - **Valor y prioridad:** Alto. Mejora la viabilidad y el realismo del horario generado; implementada junto al núcleo planificador.
   
@@ -318,7 +318,7 @@ Para garantizar la coherencia funcional y el cumplimiento de los criterios **INV
   
 - **Historia:** Como usuario, quiero indicar la dificultad y prioridad de mis asignaturas para que el planificador distribuya mejor el tiempo de estudio disponible.
   
-- **Alcance:** Incluye la configuración y edición de los niveles de dificultad y prioridad en cada asignatura (`HU01`) guardados en SQLite por usuario. Las actividades académicas con plazo (`HU04`) se ordenan por proximidad de fecha límite sin campo de prioridad manual, y la prioridad de los To-Dos rápidos (`HU27`) es meramente visual y no interviene en el planificador. El reparto efectivo pertenece a `HU06`.
+- **Descripción:** Incluye la configuración y edición de los niveles de dificultad y prioridad en cada asignatura (`HU01`) guardados en SQLite por usuario. Las actividades académicas con plazo (`HU04`) se ordenan por proximidad de fecha límite sin campo de prioridad manual, y la prioridad de los To-Dos rápidos (`HU27`) es meramente visual y no interviene en el planificador. El reparto efectivo pertenece a `HU06`.
   
 - **Valor y prioridad:** Alto. Personaliza el reparto automático del tiempo sobrante entre materias.
 - **Estimación:** 1 día (orientativa; campos en modelo SQLite de asignaturas, formulario y validación).
@@ -328,7 +328,7 @@ Para garantizar la coherencia funcional y el cumplimiento de los criterios **INV
   - **CA02:** Los valores se persisten en SQLite asociados a la asignatura y al usuario autenticado, aplicando valores por defecto válidos si no se especifican.
   - **CA03:** Se rechazan niveles fuera de la escala permitida y se impide modificar asignaturas de otros usuarios.
    
-- **Evidencias:** Implementado en `main` (`app.py`, `templates/index.html`, `static/app.js`) y verificado en `tests/test_app.py`, `tests/editar-asignaturas.test.js` y `tests/test_reparto_horas.py`.
+- **Evidencias:** Implementado en `main` (`backend/asignaturas.py`, `templates/index.html`, `static/app.js`) y verificado en `tests/test_app.py`, `tests/editar-asignaturas.test.js` y `tests/test_reparto_horas.py`.
 
 #### HU13 — Horas deseadas por asignatura
 
@@ -338,7 +338,7 @@ Para garantizar la coherencia funcional y el cumplimiento de los criterios **INV
   
 - **Historia:** Como usuario, quiero fijar y cambiar los minutos semanales deseados de cada asignatura para que el planificador reserve esa dedicación.
   
-- **Alcance:** Incluye el campo de objetivo semanal en minutos (`0` a `10080`) al crear o editar una asignatura en SQLite, donde `0` indica reparto automático según tiempo disponible y prioridad/dificultad. Los exámenes vinculados (`HU04`) toman su tiempo de este objetivo sin sumar horas duplicadas. La asignación de bloques corresponde a `HU06`.
+- **Descripción:** Incluye el campo de objetivo semanal en minutos (`0` a `10080`) al crear o editar una asignatura en SQLite, donde `0` indica reparto automático según tiempo disponible y prioridad/dificultad. Los exámenes vinculados (`HU04`) toman su tiempo de este objetivo sin sumar horas duplicadas. La asignación de bloques corresponde a `HU06`.
   
 - **Valor y prioridad:** Muy alto. El objetivo expresa cuántos minutos queremos reservar a la materia si caben. Una vez cubierta esa reserva, la materia puede recibir tiempo adicional. Si los huecos son insuficientes, el plan indica cuántos minutos faltan.
   
@@ -349,7 +349,7 @@ Para garantizar la coherencia funcional y el cumplimiento de los criterios **INV
   - **CA02:** El sistema persiste el valor en SQLite por usuario y valida que sea un número entero entre `0` y `10080` (interpretando `0` como reparto automático).
   - **CA03:** Se rechazan valores negativos, decimales o superiores a `10080`, así como modificaciones sobre asignaturas de otros usuarios.
     
-- **Evidencias:** Implementado en `main` (`app.py`, `templates/index.html`, `static/app.js`) y verificado mediante `tests/test_objetivos_semanales.py` y `tests/editar-asignaturas.test.js`.
+- **Evidencias:** Implementado en `main` (`backend/asignaturas.py`, `templates/index.html`, `static/app.js`) y verificado mediante `tests/test_objetivos_semanales.py` y `tests/editar-asignaturas.test.js`.
 
 #### HU14 — Sesiones completadas y estado de seguimiento
 
@@ -359,11 +359,11 @@ Para garantizar la coherencia funcional y el cumplimiento de los criterios **INV
   
 - **Historia:** Como usuario, quiero registrar el resultado de mis sesiones de estudio como completadas o no realizadas para llevar un seguimiento real de mi planificación.
   
-- **Alcance:** Incluye el cambio de estado de cada sesión individual persistida en SQLite entre `pendiente`, `completada` y `no_realizada` (así como la reversión de estado en caso de error), reflejándose visualmente en el calendario (`HU07`). Requiere incorporar la persistencia individual de sesiones en SQLite en este incremento.
+- **Descripción:** Incluye el cambio de estado de cada sesión individual persistida en SQLite entre `pendiente`, `completada` y `no_realizada` (así como la reversión de estado en caso de error), reflejándose visualmente en el calendario (`HU07`). Requiere incorporar la persistencia individual de sesiones en SQLite en este incremento.
   
 - **Valor y prioridad:** Medio. Habilita el seguimiento del progreso real y alimenta las estadísticas (`HU18`) y la replanificación (`HU15`); prioridad media tras consolidar el núcleo de planificación.
   
-- **Estimación:** 1,5 días (orientativa; incluye persistencia individual de sesiones en SQLite, endpoints de cambio de estado y actualización visual).
+- **Estimación:** 1,5 días en el catálogo, contando la persistencia individual en SQLite, las rutas de cambio de estado y la actualización visual. La issue #14 recogía 1 día para marcar y mostrar el estado.
   
 - **Criterios de aceptación:**
   - **CA01:** El usuario puede marcar una sesión propia como `completada` o `no_realizada`, así como devolverla a `pendiente` si la marcó por error.
@@ -381,7 +381,7 @@ Para garantizar la coherencia funcional y el cumplimiento de los criterios **INV
   
 - **Historia:** Como usuario, quiero replanificar mis sesiones vencidas no realizadas en futuras franjas disponibles para recuperar el estudio pendiente.
   
-- **Alcance:** Incluye la detección explícita de sesiones en estado `no_realizada` o vencidas en estado `pendiente` (excluyendo sesiones futuras aún no llegadas) y su recolocación automática en huecos disponibles futuros respetando clases (`HU05`), disponibilidad (`HU02`), descansos (`HU11`) y fechas límite (`HU04`).
+- **Descripción:** Incluye la detección explícita de sesiones en estado `no_realizada` o vencidas en estado `pendiente` (excluyendo sesiones futuras aún no llegadas) y su recolocación automática en huecos disponibles futuros respetando clases (`HU05`), disponibilidad (`HU02`), descansos (`HU11`) y fechas límite (`HU04`).
   
 - **Valor y prioridad:** Medio. Permite recuperar estudio perdido sin rehacer manualmente todo el horario; prioridad media tras `HU14`.
   
@@ -403,7 +403,7 @@ Para garantizar la coherencia funcional y el cumplimiento de los criterios **INV
   
 - **Historia:** Como usuario, quiero configurar un perfil de aprendizaje con mis preferencias de estudio para personalizar la generación de mis sesiones.
   
-- **Alcance:** Incluye la configuración en SQLite por usuario de parámetros académicos de estudio: duración estándar preferida por bloque de estudio (en minutos) y franja horaria preferente de concentración (mañana, tarde o noche), sin duplicar la configuración de descansos (`HU11`) ni mezclarse con la personalización visual del avatar. Su aplicación efectiva en el reparto pertenece a `HU06`.
+- **Descripción:** Incluye la configuración en SQLite por usuario de parámetros académicos de estudio: duración estándar preferida por bloque de estudio (en minutos) y franja horaria preferente de concentración (mañana, tarde o noche), sin duplicar la configuración de descansos (`HU11`) ni mezclarse con la personalización visual del avatar. Su aplicación efectiva en el reparto pertenece a `HU06`.
   
 - **Valor y prioridad:** Medio. Adapta el tamaño y ubicación de las sesiones a los hábitos del estudiante; prioridad media-baja.
   
@@ -414,7 +414,7 @@ Para garantizar la coherencia funcional y el cumplimiento de los criterios **INV
   - **CA02:** Las preferencias se guardan en SQLite asociadas al usuario autenticado y se aplican como parámetros por defecto al generar nuevos planes (`HU06`).
   - **CA03:** Si el usuario no ha configurado un perfil personalizado, el sistema aplica valores predeterminados válidos sin errores y aísla los datos entre cuentas.
     
-- **Evidencias:** Implementado en `main` (`app.py`, `planificador.py`, `templates/index.html`, `static/plan.js`, `static/style.css`) y verificado mediante `tests/test_preferencias_estudio.py` y `tests/preferencias-estudio.test.js` (suite completa `npm run test:all` ejecutada con éxito).
+- **Evidencias:** Implementado en `main` (`backend/planificacion.py`, `planificador.py`, `templates/index.html`, `static/plan.js`, `static/style.css`) y verificado mediante `tests/test_preferencias_estudio.py` y `tests/preferencias-estudio.test.js` (suite completa `npm run test:all` ejecutada con éxito).
 
 #### HU17 — Importación del horario mediante imagen
 
@@ -424,7 +424,7 @@ Para garantizar la coherencia funcional y el cumplimiento de los criterios **INV
   
 - **Historia:** Como usuario, quiero subir una imagen de mi horario académico para que la aplicación detecte mis clases y pueda confirmarlas sin introducirlas una a una.
   
-- **Alcance:** Incluye la subida de una imagen (PNG/JPG/WebP), la extracción asistida de propuestas de asignaturas, días y franjas horarias, y una pantalla de revisión manual antes de guardarlas en el horario de clases (`HU05`). No garantiza reconocimiento automático sin confirmación del usuario.
+- **Descripción:** Incluye la subida de una imagen (PNG/JPG/WebP), la extracción asistida de propuestas de asignaturas, días y franjas horarias, y una pantalla de revisión manual antes de guardarlas en el horario de clases (`HU05`). No garantiza reconocimiento automático sin confirmación del usuario.
   
 - **Valor y prioridad:** Bajo. Comodidad opcional de incorporación inicial, dado que el horario puede registrarse manualmente en `HU05`; prioridad baja.
   
@@ -445,7 +445,7 @@ Para garantizar la coherencia funcional y el cumplimiento de los criterios **INV
   
 - **Historia:** Como usuario, quiero consultar un resumen semanal de mi actividad de estudio para conocer el tiempo dedicado por asignatura y mi grado de cumplimiento.
   
-- **Alcance:** Incluye un panel semanal (de lunes a domingo según fecha local) con cuatro indicadores calculados a partir de las sesiones persistidas en SQLite: tiempo total planificado en sesiones `completadas`, desglose por asignatura (agrupando tareas sin materia bajo «Sin asignatura»), recuento de sesiones `completadas` frente a `no_realizada`, y número y nombres de asignaturas distintas estudiadas. No incluye cronómetro de tiempo real (`#55`), gráficos avanzados ni históricos multianuales. Absorbe `HU22`, `HU24` y `HU25`.
+- **Descripción:** Incluye un panel semanal (de lunes a domingo según fecha local) con cuatro indicadores calculados a partir de las sesiones persistidas en SQLite: tiempo total planificado en sesiones `completadas`, desglose por asignatura (agrupando tareas sin materia bajo «Sin asignatura»), recuento de sesiones `completadas` frente a `no_realizada`, y número y nombres de asignaturas distintas estudiadas. No incluye cronómetro de tiempo real (`#55`), gráficos avanzados ni históricos multianuales. Absorbe `HU22`, `HU24` y `HU25`.
   
 - **Valor y prioridad:** Medio. Permite evaluar el cumplimiento semanal del plan; prioridad media tras disponer de sesiones con estado (`HU14`).
   
@@ -466,7 +466,7 @@ Para garantizar la coherencia funcional y el cumplimiento de los criterios **INV
   
 - **Historia:** Como usuario, quiero recibir recordatorios dentro de la aplicación sobre mis próximos exámenes, tareas y entregas para no olvidar fechas importantes.
   
-- **Alcance:** Incluye la generación y visualización de avisos internos en el panel *Inicio* para tareas, entregas y exámenes (`HU04`) próximos según el margen de antelación configurado por el usuario en SQLite (selector rápido en interfaz de mismo día, `1`, `3`, `7`, `14`, `30` o `60` días; validación en API entre `0` y `365` días; valor por defecto `7` días). No incluye notificaciones push, correos electrónicos ni recordatorios de sesiones de estudio individuales.
+- **Descripción:** Incluye la generación y visualización de avisos internos en el panel *Inicio* para tareas, entregas y exámenes (`HU04`) próximos según el margen de antelación configurado por el usuario en SQLite (selector rápido en interfaz de mismo día, `1`, `3`, `7`, `14`, `30` o `60` días; validación en API entre `0` y `365` días; valor por defecto `7` días). No incluye notificaciones push, correos electrónicos ni recordatorios de sesiones de estudio individuales.
   
 - **Valor y prioridad:** Bajo-medio. Facilita detectar entregas y exámenes cercanos desde el panel principal.
   
@@ -478,7 +478,7 @@ Para garantizar la coherencia funcional y el cumplimiento de los criterios **INV
   - **CA03:** El usuario puede modificar los días de antelación desde *Inicio* sin recargar la página, validándose en el servidor el rango entero `0–365` días y persistiendo la preferencia en SQLite por usuario.
   - **CA04:** Los recordatorios y su configuración están aislados por cuenta autenticada y no muestran eventos de otros usuarios.
     
-- **Evidencias:** Implementado en `main` (`app.py`, `templates/index.html`, `static/app.js`) y verificado mediante `tests/test_configuracion_recordatorios.py`, `tests/test_app.py` y `tests/examenes-form.test.js`.
+- **Evidencias:** Implementado en `main` (`backend/recordatorios.py`, `templates/index.html`, `static/app.js`) y verificado mediante `tests/test_configuracion_recordatorios.py`, `tests/test_app.py` y `tests/examenes-form.test.js`.
 
 #### HU20 — Registro de usuario
 
@@ -488,7 +488,7 @@ Para garantizar la coherencia funcional y el cumplimiento de los criterios **INV
 
 - **Historia:** Como usuario, quiero poder registrarme con una cuenta propia para guardar mi planificación y acceder a ella posteriormente.
 
-- **Alcance:** Incluye el alta de nuevas cuentas mediante nombre/usuario, correo electrónico y contraseña en SQLite, habilitando el aislamiento de todos los datos académicos y de planificación por usuario. No incluye recuperación de contraseña (`HU43`).
+- **Descripción:** Incluye el alta de nuevas cuentas mediante nombre/usuario, correo electrónico y contraseña en SQLite, habilitando el aislamiento de todos los datos académicos y de planificación por usuario. No incluye recuperación de contraseña (`HU43`).
 
 - **Valor y prioridad:** Alto (base transversal). Aunque no es una función específica de estudio, resulta indispensable para persistir y aislar los datos de cada estudiante.
 
@@ -499,7 +499,7 @@ Para garantizar la coherencia funcional y el cumplimiento de los criterios **INV
   - **CA02:** El sistema rechaza correos ya registrados o campos vacíos/inválidos mostrando mensajes comprensibles sin crear duplicados.
   - **CA03:** Las credenciales se almacenan de forma segura (hash de contraseña, nunca en texto plano) y todos los registros posteriores quedan vinculados exclusivamente a esa cuenta.
 
-- **Evidencias:** Implementado en `main` (`app.py`, `templates/login.html` / `templates/registro.html`) y verificado mediante `tests/test_app.py`.
+- **Evidencias:** Implementado en `main` (`backend/auth.py`, `templates/login.html` / `templates/registro.html`) y verificado mediante `tests/test_app.py`.
 
 #### HU21 — Inicio de sesión
 
@@ -509,9 +509,9 @@ Para garantizar la coherencia funcional y el cumplimiento de los criterios **INV
 
 - **Historia:** Como usuario, quiero iniciar y cerrar sesión para acceder de forma privada a mi cuenta y a mi planificación guardada.
 
-- **Alcance:** Incluye la autenticación mediante credenciales registradas, gestión de sesión de usuario en Flask, cierre de sesión y bloqueo de acceso a vistas y endpoints privados para usuarios no autenticados.
+- **Descripción:** Incluye la autenticación mediante credenciales registradas, gestión de sesión de usuario en Flask, cierre de sesión y bloqueo de acceso a vistas y endpoints privados para usuarios no autenticados.
 
-- **Valor y prioridad:** Alto (base transversal). Permite recuperar y proteger los datos privados de cada cuenta; implementada en Sprint 1.
+- **Valor y prioridad:** Alto (base transversal). Permite recuperar y proteger los datos privados de cada cuenta; entregada en el Sprint 2 junto con el registro.
 
 - **Estimación:** 1 día (orientativa; verificación de credenciales, sesión activa y control de acceso).
 
@@ -520,7 +520,7 @@ Para garantizar la coherencia funcional y el cumplimiento de los criterios **INV
   - **CA02:** Ante credenciales incorrectas o inexistentes, el sistema deniega el acceso e informa mediante un mensaje claro sin exponer datos internos.
   - **CA03:** El usuario puede cerrar sesión en cualquier momento; las rutas y APIs privadas rechazan peticiones sin sesión autenticada.
 
-- **Evidencias:** Implementado en `main` (`app.py`, `static/app.js`) y verificado mediante `tests/test_app.py`.
+- **Evidencias:** Implementado en `main` (`backend/auth.py`, `templates/login.html`, `static/app.js`) y verificado mediante `tests/test_app.py`.
 
 #### HU22 — Horas estudiadas semanalmente
 
@@ -530,7 +530,7 @@ Para garantizar la coherencia funcional y el cumplimiento de los criterios **INV
 
 - **Historia:** Como usuario, quiero consultar el total de horas estudiadas durante la semana para evaluar mi dedicación.
 
-- **Alcance:** Indicador consolidado íntegramente como criterio de aceptación dentro del panel semanal de `HU18` (*Estadísticas y seguimiento del estudio*). No se estima ni desarrolla por separado.
+- **Descripción:** Indicador consolidado íntegramente como criterio de aceptación dentro del panel semanal de `HU18` (*Estadísticas y seguimiento del estudio*). No se estima ni desarrolla por separado.
 
 - **Evidencias:** Absorbida documentalmente en `HU18` (`#18`).
 
@@ -542,7 +542,7 @@ Para garantizar la coherencia funcional y el cumplimiento de los criterios **INV
 
 - **Historia:** Como usuario, quiero disponer de un apartado individual para cada asignatura para consultar y organizar de forma separada la información de cada materia.
 
-- **Alcance:** Incluye una vista de detalle filtrada por asignatura accesible desde la lista de materias (`HU01`), mostrando sus parámetros configurados (`HU12`, `HU13`), temario (`HU26`) y actividades o exámenes vinculados (`HU04`).
+- **Descripción:** Incluye una vista de detalle filtrada por asignatura accesible desde la lista de materias (`HU01`), mostrando sus parámetros configurados (`HU12`, `HU13`), temario (`HU26`) y actividades o exámenes vinculados (`HU04`).
 
 - **Valor y prioridad:** Alto. Facilita organizar el contenido y seguimiento específico de cada materia.
 
@@ -553,7 +553,7 @@ Para garantizar la coherencia funcional y el cumplimiento de los criterios **INV
   - **CA02:** El apartado muestra exclusivamente la información, temas y actividades asociadas a la asignatura seleccionada.
   - **CA03:** El usuario solo puede acceder a los apartados de sus propias asignaturas, rechazándose el acceso a materias de otras cuentas.
 
-- **Evidencias:** Implementado en `main` (`app.py`, `templates/index.html`, `static/app.js`) y verificado mediante `tests/test_app.py`.
+- **Evidencias:** Implementado en `main` (`backend/asignaturas.py`, `templates/index.html`, `static/app.js`) y verificado mediante `tests/test_app.py`.
 
 #### HU24 — Seguimiento de sesiones de estudio
 
@@ -563,7 +563,7 @@ Para garantizar la coherencia funcional y el cumplimiento de los criterios **INV
 
 - **Historia:** Como usuario, quiero ver cuántas sesiones he completado y cuántas no he realizado en la semana para medir mi cumplimiento.
 
-- **Alcance:** Recuento de sesiones `completadas` y `no_realizada` consolidado dentro de `HU18` (*Estadísticas y seguimiento del estudio*), apoyándose en el registro de estado de `HU14`. No se estima por separado.
+- **Descripción:** Recuento de sesiones `completadas` y `no_realizada` consolidado dentro de `HU18` (*Estadísticas y seguimiento del estudio*), apoyándose en el registro de estado de `HU14`. No se estima por separado.
 
 - **Evidencias:** Absorbida documentalmente en `HU18` (`#18`).
 
@@ -575,7 +575,7 @@ Para garantizar la coherencia funcional y el cumplimiento de los criterios **INV
 
 - **Historia:** Como usuario, quiero consultar el número y nombre de las asignaturas distintas estudiadas en la semana para comprobar si reparto bien mi estudio.
 
-- **Alcance:** Indicador consolidado íntegramente dentro de `HU18` (*Estadísticas y seguimiento del estudio*). No se estima ni desarrolla por separado.
+- **Descripción:** Indicador consolidado íntegramente dentro de `HU18` (*Estadísticas y seguimiento del estudio*). No se estima ni desarrolla por separado.
 
 - **Evidencias:** Absorbida documentalmente en `HU18` (`#18`).
   
@@ -587,7 +587,7 @@ Para garantizar la coherencia funcional y el cumplimiento de los criterios **INV
 
 - **Historia:** Como usuario, quiero añadir y gestionar el temario de cada asignatura marcando los temas pendientes o estudiados para controlar los contenidos que me faltan por preparar.
 
-- **Alcance:** Incluye el alta, consulta, edición, borrado y cambio de estado (`pendiente` / `estudiado`, con posibilidad de reversión) de los temas asociados a cada asignatura propia dentro de su apartado individual (`HU23`) en SQLite.
+- **Descripción:** Incluye el alta, consulta, edición, borrado y cambio de estado (`pendiente` / `estudiado`, con posibilidad de reversión) de los temas asociados a cada asignatura propia dentro de su apartado individual (`HU23`) en SQLite.
 
 - **Valor y prioridad:** Alto. Permite desglosar el contenido de cada materia y seguir su avance.
 
@@ -598,7 +598,7 @@ Para garantizar la coherencia funcional y el cumplimiento de los criterios **INV
   - **CA02:** El usuario puede marcar cada tema como estudiado o devolverlo a pendiente, consultando claramente qué contenidos quedan por estudiar.
   - **CA03:** El sistema rechaza títulos vacíos y garantiza en SQLite que ningún usuario pueda consultar o modificar el temario de asignaturas ajenas.
 
-- **Evidencias:** Implementado en `main` (`app.py`, `templates/index.html`, `static/app.js`) y verificado mediante `tests/test_app.py`.
+- **Evidencias:** Implementado en `main` (`backend/asignaturas.py`, `templates/index.html`, `static/app.js`) y verificado mediante `tests/test_app.py`.
 
 #### HU27 — Lista de To-Dos
 
@@ -608,7 +608,7 @@ Para garantizar la coherencia funcional y el cumplimiento de los criterios **INV
 
 - **Historia:** Como usuario, quiero anotar y gestionar mis tareas rápidas sin fecha límite obligatoria y localizarlas por estado o por título para encontrar la que necesito cuando la lista crece.
 
-- **Alcance:** Incluye crear, editar, borrar y cambiar de forma reversible el estado de los To-Dos del usuario autenticado, guardados en SQLite. En la vista *To-Dos Rápidos*, el usuario puede filtrar por estado y buscar por título, por separado o a la vez. El filtro procede de `HU28` y la búsqueda de `HU29`. Las actividades académicas con fecha límite se gestionan en `HU04` y la planificación automática en `HU06`.
+- **Descripción:** El usuario puede crear, editar y borrar notas rápidas, marcarlas como completadas o devolverlas al estado pendiente. Las notas se guardan en SQLite por cuenta. En la vista *To-Dos Rápidos*, el usuario puede filtrar por estado y buscar por título, por separado o a la vez. El filtro procede de `HU28` y la búsqueda de `HU29`. Las actividades académicas con fecha límite se gestionan en `HU04` y la planificación automática en `HU06`.
 
 - **Valor y prioridad:** Medio. Facilita anotar recordatorios o tareas rápidas del día a día sin sobrecargar el planificador académico.
 
@@ -629,12 +629,14 @@ Para garantizar la coherencia funcional y el cumplimiento de los criterios **INV
 #### HU28 — Filtrar To-Dos por estado
 
 - **Issue:** [Issue #36](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/issues/36)
+- **Descripción:** El usuario elige entre todas las notas, las pendientes o las completadas. Este filtro actúa sobre la misma lista de HU27 y puede combinarse con la búsqueda.
 - **Estado:** Absorbida por `HU27`. El filtro por estado está implementado.
 - **Trazabilidad:** El filtro por estado se recoge en `HU27-CA04`. El resultado vacío y la conservación y el aislamiento de los datos se recogen en `HU27-CA07` y `HU27-CA08`. La estimación se registra en `HU27`.
 
 #### HU29 — Buscar To-Dos por título
 
 - **Issue:** [Issue #37](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/issues/37)
+- **Descripción:** El usuario localiza notas por parte del título, sin distinguir mayúsculas. Al limpiar el texto se mantiene el filtro de estado de HU27.
 - **Estado:** Absorbida por `HU27`. La búsqueda por título y su combinación con el filtro de estado están implementadas y verificadas.
 - **Trazabilidad:** La búsqueda parcial y su combinación con el filtro de estado se recogen en `HU27-CA05` y `HU27-CA06`. El resultado vacío y la conservación y el aislamiento de los datos se recogen en `HU27-CA07` y `HU27-CA08`. La estimación se incluye en `HU27`.
 
@@ -646,7 +648,7 @@ Para garantizar la coherencia funcional y el cumplimiento de los criterios **INV
 
 - **Historia:** Como usuario, quiero acceder y manejar las funciones principales mediante el teclado para poder usar el planificador con autonomía sin depender del ratón.
 
-- **Alcance:** Incluye el recorrido lógico mediante teclado y foco visible en las pantallas principales: menú lateral, autenticación (`HU20`, `HU21`), gestión de asignaturas (`HU01`), actividades (`HU04`), lista de To-Dos (`HU27`) y calendario semanal (`HU07`).
+- **Descripción:** Incluye el recorrido lógico mediante teclado y foco visible en las pantallas principales: menú lateral, autenticación (`HU20`, `HU21`), gestión de asignaturas (`HU01`), actividades (`HU04`), lista de To-Dos (`HU27`) y calendario semanal (`HU07`).
 
 - **Valor y prioridad:** Alto. Elimina una barrera crítica de acceso para usuarios que operan sin ratón; prioridad alta de accesibilidad.
 
@@ -667,7 +669,7 @@ Para garantizar la coherencia funcional y el cumplimiento de los criterios **INV
 
 - **Historia:** Como usuario, quiero que los controles y mensajes tengan nombres accesibles y una estructura semántica comprensible para poder utilizar el planificador mediante un lector de pantalla.
 
-- **Alcance:** Incluye la incorporación de etiquetas asociadas, jerarquía de encabezados, regiones ARIA de navegación y anuncios de estado en las vistas principales (acceso, asignaturas, tareas, To-Dos y calendario), sin alterar la lógica de negocio.
+- **Descripción:** Incluye la incorporación de etiquetas asociadas, jerarquía de encabezados, regiones ARIA de navegación y anuncios de estado en las vistas principales (acceso, asignaturas, tareas, To-Dos y calendario), sin alterar la lógica de negocio.
 
 - **Valor y prioridad:** Alto. Permite comprender y operar la interfaz a personas que dependen de tecnología asistiva; prioridad alta de accesibilidad.
 
@@ -686,9 +688,9 @@ Para garantizar la coherencia funcional y el cumplimiento de los criterios **INV
 
 - **Estado:** Preparada (Abierta)
 
-- **Historia: **Como usuario, quiero activar un modo de alto contraste para distinguir con claridad todos los textos, bordes y controles de la interfaz.
+- **Historia:** Como usuario, quiero activar un modo de alto contraste para distinguir con claridad todos los textos, bordes y controles de la interfaz.
 
-- **Alcance:** Incluye un selector accesible de modo de alto contraste aplicado a las vistas principales, formularios y calendario, conservando la preferencia en el navegador (`localStorage`) y coexistiendo con los temas claro y oscuro de `HU40`.
+- **Descripción:** Incluye un selector accesible de modo de alto contraste aplicado a las vistas principales, formularios y calendario, conservando la preferencia en el navegador (`localStorage`) y coexistiendo con los temas claro y oscuro de `HU40`.
 
 - **Valor y prioridad:** Medio. Mejora la legibilidad para baja visión sin modificar la lógica del planificador; prioridad media.
 
@@ -709,7 +711,7 @@ Para garantizar la coherencia funcional y el cumplimiento de los criterios **INV
 
 - **Historia:** Como usuario, quiero poder ampliar el texto o el zoom del navegador sin perder información ni funciones para leer cómodamente el horario y las tareas.
 
-- **Alcance:** Incluye el ajuste responsivo de contenedores, formularios, listas y calendario semanal (`HU07`) para soportar ampliación hasta el 200 % sin recortes ni solapamientos.
+- **Descripción:** Incluye el ajuste responsivo de contenedores, formularios, listas y calendario semanal (`HU07`) para soportar ampliación hasta el 200 % sin recortes ni solapamientos.
 
 - **Valor y prioridad:** Medio. Evita pérdida de contenido o controles inaccesibles al aumentar el tamaño de fuente; prioridad media.
 
@@ -730,7 +732,7 @@ Para garantizar la coherencia funcional y el cumplimiento de los criterios **INV
 
 - **Historia:** Como usuario, quiero que la interfaz reduzca los movimientos y transiciones visuales cuando así lo tenga configurado para utilizarla sin distracciones ni molestias.
 
-- **Alcance:** Incluye la detección de la preferencia del sistema operativo (`prefers-reduced-motion: reduce`) en las hojas de estilo de la aplicación para desactivar animaciones decorativas y transiciones no esenciales.
+- **Descripción:** Incluye la detección de la preferencia del sistema operativo (`prefers-reduced-motion: reduce`) en las hojas de estilo de la aplicación para desactivar animaciones decorativas y transiciones no esenciales.
 
 - **Valor y prioridad:** Medio. Reduce barreras visuales para usuarios sensibles al movimiento con un cambio acotado en estilos; prioridad media.
 
@@ -751,7 +753,7 @@ Para garantizar la coherencia funcional y el cumplimiento de los criterios **INV
 
 - **Historia:** Como usuario, quiero recibir mensajes claros y accesibles cuando introduzco datos incorrectos en un formulario para saber cómo corregirlos sin perder lo escrito.
 
-- **Alcance:** Incluye la validación comprensible y vinculación accesible de mensajes de error en los formularios principales (registro, inicio de sesión, asignaturas, horarios, tareas/exámenes y To-Dos).
+- **Descripción:** Incluye la validación comprensible y vinculación accesible de mensajes de error en los formularios principales (registro, inicio de sesión, asignaturas, horarios, tareas/exámenes y To-Dos).
 
 - **Valor y prioridad:** Alto. Evita bloqueos ante fallos de entrada de datos y mejora la usabilidad general y con tecnologías asistivas; prioridad alta.
 
@@ -772,7 +774,7 @@ Para garantizar la coherencia funcional y el cumplimiento de los criterios **INV
 
 - **Historia:** Como usuario, quiero descargar mi planificación en formato ICS para consultarla en mi aplicación de calendario habitual.
 
-- **Alcance:** Incluye la exportación unidireccional de las sesiones de estudio programadas en el período seleccionado a un archivo estándar `.ics`, sin sincronización bidireccional ni edición externa.
+- **Descripción:** Incluye la exportación unidireccional de las sesiones de estudio programadas en el período seleccionado a un archivo estándar `.ics`, sin sincronización bidireccional ni edición externa.
 
 - **Valor y prioridad:** Medio. Facilita consultar el horario desde calendarios externos (Google Calendar, Apple Calendar, Outlook) sin duplicar la planificación; prioridad media.
 
@@ -793,7 +795,7 @@ Para garantizar la coherencia funcional y el cumplimiento de los criterios **INV
 
 - **Historia:** Como usuario, quiero descargar mis asignaturas, tareas, exámenes y sesiones en un archivo estructurado para conservar una copia de mis datos.
 
-- **Alcance:** Incluye la exportación y descarga de los registros propios del usuario en formato JSON estructurado y versionado (asignaturas, clases, actividades académicas, To-Dos y sesiones disponibles). No incluye importación ni restauración automática.
+- **Descripción:** Incluye la exportación y descarga de los registros propios del usuario en formato JSON estructurado y versionado (asignaturas, clases, actividades académicas, To-Dos y sesiones disponibles). No incluye importación ni restauración automática.
 
 - **Valor y prioridad:** Medio. Garantiza portabilidad y control del usuario sobre su información académica; prioridad media.
 
@@ -814,9 +816,9 @@ Para garantizar la coherencia funcional y el cumplimiento de los criterios **INV
 
 - **Historia:** Como usuario, quiero deshacer inmediatamente la eliminación accidental de un To-Do para recuperar una tarea borrada por error.
 
-- **Alcance:** Incluye un mecanismo temporal de recuperación tras eliminar un elemento en la lista rápida de To-Dos (`HU27`), sin implementar una papelera general para el resto de entidades del sistema.
+- **Descripción:** Incluye un mecanismo temporal de recuperación tras eliminar un elemento en la lista rápida de To-Dos (`HU27`), sin implementar una papelera general para el resto de entidades del sistema.
 
-- **Valor y prioridad:** Medio. Evita la pérdida accidental de notas rápidas mediante una acción reversible sencilla; prioridad media-baja.
+- **Valor y prioridad:** Medio. Evita la pérdida accidental de notas rápidas mediante una acción reversible sencilla; prioridad media-baja en el catálogo. En la issue figuraba prioridad media.
 
 - **Estimación:** 2 días (orientativa; ventana temporal de reversión, restauración en SQLite y pruebas de concurrencia/permisos).
 
@@ -835,9 +837,9 @@ Para garantizar la coherencia funcional y el cumplimiento de los criterios **INV
 
 - **Historia:** Como usuario, quiero recibir un aviso antes de salir de un formulario con cambios sin guardar para no perder accidentalmente mi trabajo.
 
-- **Alcance:** Incluye la detección de modificaciones pendientes en los formularios principales de creación y edición (asignaturas `HU01`, actividades `HU04` y clases `HU05`), sin implementar autoguardado automático.
+- **Descripción:** Incluye la detección de modificaciones pendientes en los formularios principales de creación y edición (asignaturas `HU01`, actividades `HU04` y clases `HU05`), sin implementar autoguardado automático.
 
-- **Valor y prioridad:** Medio. Previene pérdidas accidentales de datos al editar formularios; prioridad media-baja.
+- **Valor y prioridad:** Medio. Previene pérdidas accidentales de datos al editar formularios; prioridad media-baja en el catálogo. En la issue figuraba prioridad media.
 
 - **Estimación:** 1 día (orientativa; seguimiento de estado modificado en formularios y diálogo reutilizable de confirmación).
 
@@ -856,9 +858,9 @@ Para garantizar la coherencia funcional y el cumplimiento de los criterios **INV
 
 - **Historia:** Como usuario, quiero alternar entre un tema claro y uno oscuro para utilizar el planificador cómodamente en distintas condiciones de iluminación.
 
-- **Alcance:** Incluye un control accesible en el menú lateral para cambiar instantáneamente entre tema claro y oscuro en todas las vistas principales, formularios, calendario y pantallas de acceso, conservando la preferencia en `localStorage` del navegador.
+- **Descripción:** Incluye un control accesible en el menú lateral para cambiar instantáneamente entre tema claro y oscuro en todas las vistas principales, formularios, calendario y pantallas de acceso, conservando la preferencia en `localStorage` del navegador.
 
-- **Valor y prioridad:** Medio. Mejora el confort visual y la personalización de la interfaz sin alterar la lógica del planificador.
+- **Valor y prioridad:** Medio. Mejora el confort visual y la personalización de la interfaz sin alterar la lógica del planificador. Prioridad media según la issue #50.
 
 - **Estimación:** 1 día (orientativa; variables de color CSS, control accesible y persistencia en navegador).
 
@@ -877,9 +879,9 @@ Para garantizar la coherencia funcional y el cumplimiento de los criterios **INV
 
 - **Historia:** Como usuario, quiero que el panel principal aproveche el espacio libre a la derecha del menú lateral para consultar las métricas, calendario y herramientas sin grandes franjas vacías.
 
-- **Alcance:** Incluye el ajuste de diseño fluido y rejillas adaptables en el área principal a la derecha de la barra lateral (panel *Inicio*, calendario, listas y formularios) para escritorio, tableta y móvil, sin modificar la lógica de datos ni el ancho fijo de la barra lateral en escritorio.
+- **Descripción:** Incluye el ajuste de diseño fluido y rejillas adaptables en el área principal a la derecha de la barra lateral (panel *Inicio*, calendario, listas y formularios) para escritorio, tableta y móvil, sin modificar la lógica de datos ni el ancho fijo de la barra lateral en escritorio.
 
-- **Valor y prioridad:** Medio-alto. Aprovecha el espacio útil en pantalla y mejora la lectura de tarjetas y columnas del calendario semanal.
+- **Valor y prioridad:** Medio-alto. Aprovecha el espacio útil en pantalla y mejora la lectura de tarjetas y columnas del calendario semanal. Prioridad media-alta según la issue #51.
 
 - **Estimación:** 0,5 días (orientativa; reglas CSS de rejilla fluida y comprobación en distintos anchos de ventana).
 
@@ -897,7 +899,7 @@ Para garantizar la coherencia funcional y el cumplimiento de los criterios **INV
 
 - **Historia:** Como usuario, quiero generar y visualizar mi horario semanal automático respetando descansos y horas de inicio y fin.
 
-- **Alcance:** Historia duplicada cuyo alcance ya está cubierto íntegramente por `HU06` (generación automática), `HU07` (calendario semanal con horas de inicio y fin absorbidas de `HU09`) y `HU11` (descansos entre sesiones). No se estima ni desarrolla por separado.
+- **Descripción:** Historia duplicada cuyo alcance ya está cubierto íntegramente por `HU06` (generación automática), `HU07` (calendario semanal con horas de inicio y fin absorbidas de `HU09`) y `HU11` (descansos entre sesiones). No se estima ni desarrolla por separado.
 
 - **Evidencias:** Consolidada en `HU06` (`#6`), `HU07` (`#7`) y `HU11` (`#11`).
 
@@ -909,7 +911,7 @@ Para garantizar la coherencia funcional y el cumplimiento de los criterios **INV
 
 - **Historia:** Como usuario, quiero solicitar un enlace temporal de un solo uso por correo electrónico cuando olvide mi contraseña para establecer una nueva y recuperar el acceso sin perder mis datos.
 
-- **Alcance:** Incluye el flujo completo de restablecimiento desde la pantalla de inicio de sesión (`HU21`): solicitud por correo sin revelar existencia de cuenta, envío de enlace con token criptográfico seguro de un solo uso y caducidad de 30 minutos, formulario de nueva contraseña con hash seguro e invalidación de sesiones previas.
+- **Descripción:** Incluye el flujo completo de restablecimiento desde la pantalla de inicio de sesión (`HU21`): solicitud por correo sin revelar existencia de cuenta, envío de enlace con token criptográfico seguro de un solo uso y caducidad de 30 minutos, formulario de nueva contraseña con hash seguro e invalidación de sesiones previas.
 
 - **Valor y prioridad:** Alto. Evita la pérdida permanente de acceso a cuentas con datos académicos guardados; prioridad alta tras las funciones centrales.
 
@@ -930,7 +932,7 @@ Para garantizar la coherencia funcional y el cumplimiento de los criterios **INV
 
 - **Historia:** Como usuario, quiero resolver una serie diaria de ejercicios de táctica de ajedrez (mate en una jugada) desde la sección de juegos mentales para activar mi concentración antes de estudiar.
 
-- **Alcance:** Incluye la presentación de 5 retos diarios de mate en una jugada dentro de la sección *Juegos mentales* (`#ajedrez`), obtenidos desde Flask mediante Chess Puzzle API (dataset Lichess) con caché diaria en memoria y cinco puzzles locales de reserva si el servicio externo falla o devuelve datos incompletos. Incluye tablero `8x8`, validación de jugadas en el servidor (`/api/ajedrez/comprobar`) sin exponer soluciones al cliente, pistas, reinicio por ejercicio y progreso diario (`0/5` a `5/5`) persistido en `localStorage` por usuario y fecha (`studyplan:chess-daily:api:v1`).
+- **Descripción:** Incluye la presentación de 5 retos diarios de mate en una jugada dentro de la sección *Juegos mentales* (`#ajedrez`), obtenidos desde Flask mediante Chess Puzzle API (dataset Lichess) con caché diaria en memoria y cinco puzzles locales de reserva si el servicio externo falla o devuelve datos incompletos. Incluye tablero `8x8`, validación de jugadas en el servidor (`/api/ajedrez/comprobar`) sin exponer soluciones al cliente, pistas, reinicio por ejercicio y progreso diario (`0/5` a `5/5`) persistido en `localStorage` por usuario y fecha (`studyplan:chess-daily:api:v1`).
 
 - **Valor y prioridad:** Bajo-medio. Herramienta opcional de activación cognitiva integrada en la aplicación.
 
@@ -941,7 +943,7 @@ Para garantizar la coherencia funcional y el cumplimiento de los criterios **INV
   - **CA02:** El usuario puede seleccionar pieza y casilla de destino, validándose la jugada en el servidor sin exponer las soluciones en el navegador; una jugada correcta muestra su notación/explicación y una incorrecta permite reintentar.
   - **CA03:** El usuario dispone de botón «Pista» y botón «Reintentar» (que reinicia solo el ejercicio seleccionado descontándolo hasta volver a resolverlo), guardándose el avance en `localStorage` por usuario y fecha local, y funcionando mediante 5 puzzles locales de respaldo si falla la API externa.
 
-- **Evidencias:** Implementado en `main` (`app.py`, `templates/index.html`, `static/daily-chess.js`, `static/style.css`) y verificado mediante `tests/test_chess_api.py` y `tests/daily-chess.test.js` (dentro de la suite `npm run test:all`: 157 pruebas Jest y 178 Python; pendiente validación en vivo frente a la API externa).
+- **Evidencias:** Implementado en `main` (`backend/juegos.py`, `templates/index.html`, `static/daily-chess.js`, `static/style.css`) y verificado mediante `tests/test_chess_api.py` y `tests/daily-chess.test.js`. La comprobación en vivo del proveedor externo queda aparte.
 
 #### HU45 — Resolver reto diario de Sudoku
 
@@ -951,7 +953,7 @@ Para garantizar la coherencia funcional y el cumplimiento de los criterios **INV
 
 - **Historia:** Como usuario, quiero resolver un Sudoku diario desde la sección de juegos mentales para ejercitar el razonamiento lógico en mis descansos de estudio.
 
-- **Alcance:** Incluye una tarjeta interactiva de Sudoku `9x9` dentro de *Juegos mentales*, generada de forma determinista por fecha en Flask (`GET /api/juegos/sudoku/diario`, eliminando 45 celdas sin enviar la solución al cliente), validación de solución en el servidor (`POST /api/juegos/sudoku/comprobar`, respetando pistas inmutables y reglas de filas, columnas y bloques `3x3`) y guardado de progreso en `localStorage` por usuario y fecha.
+- **Descripción:** Incluye una tarjeta interactiva de Sudoku `9x9` dentro de *Juegos mentales*, generada de forma determinista por fecha en Flask (`GET /api/juegos/sudoku/diario`, eliminando 45 celdas sin enviar la solución al cliente), validación de solución en el servidor (`POST /api/juegos/sudoku/comprobar`, respetando pistas inmutables y reglas de filas, columnas y bloques `3x3`) y guardado de progreso en `localStorage` por usuario y fecha.
 
 - **Valor y prioridad:** Bajo. Complemento opcional de descanso cognitivo sin dependencias de APIs externas.
 
@@ -962,7 +964,7 @@ Para garantizar la coherencia funcional y el cumplimiento de los criterios **INV
   - **CA02:** Al comprobar el tablero, el servidor valida formato, respeto a las pistas iniciales y cumplimiento de las reglas de filas, columnas y subcuadrículas `3x3` (admitiendo cualquier solución válida).
   - **CA03:** El avance del tablero se conserva en `localStorage` separado por usuario y fecha sin alterar los datos académicos de la cuenta.
 
-- **Evidencias:** Implementado en `main` (`app.py`, `templates/index.html`, `static/mini-games.js`, `static/style.css`) con pruebas en `tests/test_mini_games.py` y `tests/mini-games.test.js`.
+- **Evidencias:** Implementado en `main` (`backend/juegos.py`, `templates/index.html`, `static/mini-games.js`, `static/style.css`) con pruebas en `tests/test_mini_games.py` y `tests/mini-games.test.js`.
 
 #### HU46 — Jugar partida de 2048 en descansos
 
@@ -972,7 +974,7 @@ Para garantizar la coherencia funcional y el cumplimiento de los criterios **INV
 
 - **Historia:** Como usuario, quiero jugar partidas rápidas de 2048 desde la sección de juegos mentales para despejar la mente entre bloques de estudio.
 
-- **Alcance:** Incluye un tablero `4x4` de 2048 dentro de *Juegos mentales* implementado con Web APIs estándar del navegador, soporte para teclado y controles táctiles, reglas expuestas desde `GET /api/juegos/configuracion`, reinicio de partida y persistencia del estado y puntuación máxima en `localStorage` por usuario.
+- **Descripción:** Incluye un tablero `4x4` de 2048 dentro de *Juegos mentales* implementado con Web APIs estándar del navegador, soporte para teclado y controles táctiles, reglas expuestas desde `GET /api/juegos/configuracion`, reinicio de partida y persistencia del estado y puntuación máxima en `localStorage` por usuario.
 
 - **Valor y prioridad:** Bajo. Minijuego ligero ejecutado en cliente sin impacto en el motor de planificación.
 
@@ -993,7 +995,7 @@ Para garantizar la coherencia funcional y el cumplimiento de los criterios **INV
 
 - **Historia:** Como usuario, quiero entrenar mi memoria a corto plazo mediante secuencias progresivas de colores (Simon) en la sección de juegos mentales.
 
-- **Alcance:** Incluye un tablero interactivo de cuatro colores dentro de *Juegos mentales* que reproduce secuencias crecientes, verifica las pulsaciones del usuario, permite reiniciar ante fallo y conserva la ronda máxima alcanzada en `localStorage` por usuario.
+- **Descripción:** Incluye un tablero interactivo de cuatro colores dentro de *Juegos mentales* que reproduce secuencias crecientes, verifica las pulsaciones del usuario, permite reiniciar ante fallo y conserva la ronda máxima alcanzada en `localStorage` por usuario.
 
 - **Valor y prioridad:** Bajo. Minijuego opcional de memoria ejecutado en navegador sin servicios externos.
 
@@ -1004,7 +1006,7 @@ Para garantizar la coherencia funcional y el cumplimiento de los criterios **INV
   - **CA02:** Si el usuario pulsa un color incorrecto, se informa del fallo y se permite iniciar un nuevo intento conservando el récord alcanzado.
   - **CA03:** La mejor ronda alcanzada se guarda en `localStorage` asociada al usuario autenticado.
 
-- **Evidencias:** Implementado en `main` (`app.py`, `templates/index.html`, `static/mini-games.js`, `static/style.css`) con pruebas en `tests/test_mini_games.py` y `tests/mini-games.test.js`.
+- **Evidencias:** Implementado en `main` (`backend/juegos.py`, `templates/index.html`, `static/mini-games.js`, `static/style.css`) con pruebas en `tests/test_mini_games.py` y `tests/mini-games.test.js`.
 
 #### HU48 — Ranking privado de horas reales de estudio con amigos
 
@@ -1014,7 +1016,7 @@ Para garantizar la coherencia funcional y el cumplimiento de los criterios **INV
 
 - **Historia:** Como usuario, quiero conectar con amigos aprobados y consultar un ranking privado de nuestras horas reales de estudio para comparar nuestro avance y motivarnos respetando la privacidad de cada cuenta.
 
-- **Alcance:** Incluye tres capacidades diferenciadas pendientes de subdividir antes de su desarrollo: (1) gestión de solicitudes de amistad entre usuarios registrados, (2) registro en SQLite de sesiones reales de estudio cronometradas con control de pausas (sin contar horas meramente planificadas en `HU06`/`HU07`), y (3) clasificación privada semanal, mensual y acumulada únicamente entre amistades aceptadas que otorguen consentimiento explícito de visibilidad.
+- **Descripción:** Incluye tres capacidades diferenciadas pendientes de subdividir antes de su desarrollo: (1) gestión de solicitudes de amistad entre usuarios registrados, (2) registro en SQLite de sesiones reales de estudio cronometradas con control de pausas (sin contar horas meramente planificadas en `HU06`/`HU07`), y (3) clasificación privada semanal, mensual y acumulada únicamente entre amistades aceptadas que otorguen consentimiento explícito de visibilidad.
 
 - **Valor y prioridad:** Bajo-medio. Funcionalidad social opcional de motivación; prioridad baja frente al cierre y estabilización del núcleo académico.
 
@@ -1388,7 +1390,7 @@ No todo siguió ese camino. El filtro de To-Dos (HU28) se terminó el 3 de novie
 | Absorbidas | 9 | HU03, HU08, HU09, HU22, HU24, HU25, HU28, HU29 y HU42 |
 | Sin implementar | 18 | HU02, HU10, HU14, HU15, HU17, HU18, HU30 a HU39, HU43 y HU48 |
 
-Entre las 18 pendientes hay motivos distintos. HU10, HU14 y HU15 necesitan guardar cada sesión de estudio en la base de datos, algo que hoy no hacemos, y HU18 depende de ellas para contar horas estudiadas de verdad. Las de accesibilidad (HU30 a HU35) se quedaron fuera por falta de tiempo y por cómo nos organizamos, como explicamos en [historias fuera de la entrega](HU-fuera-de-la-entrega.md). HU43 requiere un servicio de correo, y HU48 habría que dividirla antes de poder planificarla.
+El [anexo de las 18 historias fuera de la entrega](HU-fuera-de-la-entrega.md) recoge qué falta en cada caso. HU10, HU14 y HU15 necesitan guardar cada sesión de estudio en la base de datos, algo que hoy no hacemos, y HU18 depende de ellas para contar horas estudiadas de verdad. Las de accesibilidad (HU30 a HU35) se quedaron fuera por falta de tiempo y por cómo nos organizamos, como se explica en el anexo. HU43 requiere un servicio de correo, y HU48 habría que dividirla antes de poder planificarla.
 
 Mirándolo ahora, añadimos historias con más facilidad de la que revisábamos las que ya teníamos. Las diez del 10 de noviembre siguen sin hacerse, y en el Sprint 5 entraron cuatro minijuegos mientras HU02, que es más importante para el planificador, seguía pendiente. En otro proyecto revisaríamos los duplicados antes de cada planning y no meteríamos una historia nueva en un sprint sin compararla antes con las prioritarias que siguen esperando.
 
@@ -1765,7 +1767,7 @@ HU07, el calendario semanal, ilustra cómo leer los documentos juntos. Aparece e
 
 **Issues.** Hay 55: 48 son historias de usuario, cinco son errores y las otras dos son un aviso al equipo y una mejora visual. Cuando una historia repetía otra, la cerrábamos como duplicada en vez de borrarla, para no perder el rastro. En [#34](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/issues/34) y [#35](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/issues/35) dejamos además un comentario con la prueba que demostraba el arreglo. Las asignamos a una persona sobre todo al principio, en seis historias; después el reparto se hizo hablando y no quedó escrito en la issue. Tampoco usamos etiquetas ni milestones, que nos habrían permitido filtrar por sprint.
 
-**Projects.** El tablero tenía las columnas `To Do`, `In Progress`, `In Review` y `Completed`. Las issues nuevas se añadían solas y, al cerrar una, su tarjeta pasaba a la última columna. El resto de movimientos los hacíamos a mano. Yong Sheng, como Scrum Master, fue quien más tarjetas movió al empezar y al cerrar los sprints.
+**Projects.** El [tablero del equipo](https://github.com/users/Qpalmer45/projects/2) es privado. Sus columnas son `Product backlog`, `Sprint backlog`, `In Progress`, `In revision` y `Done`. El 14 de diciembre devolvimos HU02 y HU17 a `Product backlog` porque seguían abiertas. De las 48 historias, 18 quedan en esa columna y 30 en `Done` (21 terminadas y 9 absorbidas). Las issues nuevas se añadían solas y, al cerrar una, su tarjeta pasaba a la última columna. El resto de movimientos los hacíamos a mano. Yong Sheng, como Scrum Master, fue quien más tarjetas movió al empezar y al cerrar los sprints.
 
 **Wiki.** Cada sprint tiene su página con el planning, la review y la retrospectiva, además de otra con su Sprint Backlog. También guardamos ahí los riesgos, el índice del backlog y las actas de las RTF. Al final pasamos lo importante a esta memoria, y la wiki queda como registro de lo que escribimos en su momento.
 
