@@ -84,7 +84,9 @@ Los To-Dos rápidos se guardan en `todos`; no son las tareas/entregas/exámenes 
 | `aula` | TEXT NOT NULL DEFAULT '' | Aula o ubicación de la clase (opcional) |
 | `fecha_creacion` | DATETIME DEFAULT CURRENT_TIMESTAMP | Momento de registro |
 
-### periodos_libres (HU02)
+### periodos_libres (días y períodos no lectivos)
+
+Estos registros tienen fechas de inicio y fin; no implementan las franjas recurrentes por día de HU02.
 
 | Columna | Tipo | Para qué sirve |
 |---|---|---|
@@ -136,7 +138,7 @@ Los valores de las consultas SQL se envían como parámetros `?`, evitando conca
 
 ## 5. Datos de desarrollo y pruebas
 
-La ruta de SQLite se configura con `PLANIFICADOR_DATABASE`; por defecto, la aplicación usa `todos.db` junto a `app.py`. El ejecutor `tests/run_tests.py` establece una ruta temporal antes de descubrir e importar las pruebas, y valida que la aplicación haya seleccionado ese archivo. La inicialización y las migraciones de importación se aplican así a la base temporal, no a la base de desarrollo. Las pruebas de migración verifican que un esquema anterior se actualiza sin perder usuarios, To-Dos ni asignaturas.
+Por defecto, el arranque local usa `todos.db` junto a `app.py`. Cuando Flask importa el módulo `app`, la ruta puede configurarse con `PLANIFICADOR_DATABASE`; `python app.py` utiliza la base por defecto. El ejecutor `tests/run_tests.py` establece una ruta temporal antes de descubrir e importar las pruebas, y valida que la aplicación haya seleccionado ese archivo. La inicialización y las migraciones de importación se aplican así a la base temporal, no a la base de desarrollo. Las pruebas de migración verifican que un esquema anterior se actualiza sin perder usuarios, To-Dos ni asignaturas.
 
 ## 6. Datos que no se persisten en SQLite
 

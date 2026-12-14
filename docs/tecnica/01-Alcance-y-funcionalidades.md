@@ -2,7 +2,7 @@
 
 Este documento recoge el alcance funcional de StudyPlan y su relación con las historias de usuario del [Product Backlog](../Indice-backlog.md). Distingue las funcionalidades implementadas, las parcialmente desarrolladas y aquellas que permanecen pendientes.
 
-Durante los sprints, el equipo fue concretando las necesidades del producto mediante las historias de usuario, sus criterios de aceptación y las decisiones tomadas en los eventos de Scrum. El Product Backlog es la referencia para organizar y priorizar el trabajo. Este documento resume las funcionalidades y los criterios de calidad de la entrega final.
+Durante los sprints, el equipo fue concretando las necesidades del producto mediante las historias de usuario, sus criterios de aceptación y las decisiones tomadas en los eventos de Scrum. El Product Backlog es la referencia para organizar y priorizar el trabajo. Este documento resume las funcionalidades y los criterios de calidad de la entrega final descrita en la [Memoria Final](../entrega-final/Memoria%20Final.md). El cierre distingue 21 historias terminadas, nueve absorbidas y 18 abiertas.
 
 ## 1. Objetivo del producto
 
@@ -36,6 +36,8 @@ Recorrido disponible: crear una cuenta → añadir asignaturas, temas, clases, t
 | HU16 | Elegir la duración preferida de las sesiones y la franja de concentración | Implementada |
 | HU17 | Importar horarios desde una imagen | Pendiente |
 | HU19 | Configurar recordatorios de entregas y exámenes | Implementada |
+| HU40, HU41 | Elegir el tema y consultar las métricas de Inicio en distintos anchos | Implementadas. Inicio mantiene métricas y resumen del plan; el catálogo de tarjetas de módulos se retiró. |
+| HU44 a HU47 | Retos de ajedrez, Sudoku, 2048 y Simon | Implementadas. El ajedrez tiene posiciones locales de reserva si no responde el proveedor. |
 
 El [catálogo de historias de usuario](../entrega-final/Historias-de-usuario.md) recoge las descripciones, el valor, las estimaciones y los criterios de aceptación. El [análisis INVEST](../Analisis-INVEST-Historias-de-Usuario.md) explica las decisiones de refinamiento.
 

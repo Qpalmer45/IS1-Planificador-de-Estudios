@@ -1,5 +1,9 @@
 # Memoria final
 
+**Para la evaluación:** [Abrir la app](#cómo-ejecutar-studyplan-en-local) · [Ver qué se entregó](Cierre-del-Sprint-Final.md) · [Ver las pruebas](#5-código) · [Ver las aportaciones](#7-descripción-del-trabajo-realizado-por-cada-miembro-del-grupo)
+
+[Extracto público del tablero con enlaces a issues](Extracto-del-tablero.md).
+
 ## 1. Introducción
 
 **StudyPlan — Planificador de Estudios** es la denominación del producto. Usamos «StudyPlan» para referirnos a la aplicación y «Planificador de Estudios» para identificar el proyecto académico.
@@ -42,7 +46,7 @@ La memoria se acompaña de enlaces a issues, commits, actas, documentos técnico
 | [Sprint 3](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/wiki/Sprint-3) | 20 oct. – 3 nov. | 14 días | Desarrollo de la gestión de asignaturas y sus apartados individuales. Incorporación de pruebas para comprobar funcionalidades de este sprint y de los anteriores. |
 | [Sprint 4](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/wiki/Sprint-4) | 3 – 17 nov. | 14 días | Gestión de tareas, entregas, horarios y recordatorios. Incorporación de la dificultad y la prioridad de las asignaturas como datos para la planificación. |
 | [Sprint 5](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/wiki/Sprint-5) | 17 nov. – 1 dic. | 14 días | Generación del plan semanal, reparto de horas y revisión de las historias de usuario a partir de las RTF. |
-| [Sprint Final · guía de trabajo](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/blob/main/docs/Guia_Sprint_Final_IS1.pdf) | Hasta el 18 dic. | — | Objetivos previstos: verificar las correcciones de las RTF, publicar la aplicación web y preparar la memoria de entrega. |
+| [Sprint Final · balance de cierre](Cierre-del-Sprint-Final.md) | 15 dic. (objetivo interno); 18 dic. (entrega oficial) | — | Verificar las correcciones de las RTF, preparar la memoria y entregar mediante una release de GitHub. El alojamiento público se aplazó; la aplicación se ejecuta en local. |
 
 Las duraciones se calcularon a partir de las fechas registradas. El Sprint 2 duró 18 días y los otros cuatro duraron 14. Según recordamos, la presentación se aplazó hasta la siguiente clase y se registró esa fecha como cierre. Véase la [nota sobre la duración del Sprint 2 en la Wiki](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/wiki/Sprint-2#duración-del-sprint-2). El [resumen de avance por sprint](Reflexion-final-estimaciones-Sprints-1-a-5.md) reúne la selección y el resultado documentados, incluidos los arrastres.
 
@@ -1753,6 +1757,8 @@ La verificación debe incluir criterios de aceptación, pruebas reproducibles, i
 
 **Próximos pasos:** normalizar estados de Issues, corregir hallazgos de RTF y priorizar persistencia de sesiones, disponibilidad recurrente detallada y accesibilidad.
 
+El [cierre del Sprint Final](Cierre-del-Sprint-Final.md) resume en una página lo planificado, lo entregado, lo que quedó fuera y lo aprendido, con las pruebas de HU27 y HU41.
+
 ### 2.8. Descripción del contenido del repositorio en GitHub
 
 La rama `main` reúne el código del Planificador, sus pruebas y la documentación que entregamos. Para revisar el proyecto se puede empezar por la [carpeta de entrega final](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/tree/main/docs/entrega-final), donde está esta memoria junto con los documentos que la respaldan. La [wiki del proyecto](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/wiki) permite seguir el trabajo en el orden en que lo organizamos por sprints. Para localizar la evidencia de una afirmación concreta, el punto de entrada más directo es el [índice de evidencias](Indice-de-evidencias.md).
@@ -1803,7 +1809,7 @@ HU07, el calendario semanal, ilustra cómo leer los documentos juntos. Aparece e
 
 **Issues.** Hay 55: 48 son historias de usuario, cinco son errores y las otras dos son un aviso al equipo y una mejora visual. Cuando una historia repetía otra, la cerrábamos como duplicada en vez de borrarla, para no perder el rastro. En [#34](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/issues/34) y [#35](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/issues/35) dejamos además un comentario con la prueba que demostraba el arreglo. Las asignamos a una persona sobre todo al principio, en seis historias; después el reparto se hizo hablando y no quedó escrito en la issue. Tampoco usamos etiquetas ni milestones, que nos habrían permitido filtrar por sprint.
 
-**Projects.** El [tablero del equipo](https://github.com/users/Qpalmer45/projects/2) es privado. Sus columnas son `Product backlog`, `Sprint backlog`, `In Progress`, `In revision` y `Done`. El 14 de diciembre devolvimos HU02 y HU17 a `Product backlog` porque seguían abiertas. De las 48 historias, 18 quedan en esa columna y 30 en `Done` (21 terminadas y 9 absorbidas). Las issues nuevas se añadían solas y, al cerrar una, su tarjeta pasaba a la última columna. El resto de movimientos los hacíamos a mano. Yong Sheng, como Scrum Master, fue quien más tarjetas movió al empezar y al cerrar los sprints.
+**Projects.** El [tablero del equipo](https://github.com/users/Qpalmer45/projects/2) es privado. El [extracto público del tablero](Extracto-del-tablero.md) resume el estado y enlaza issues que puede consultar el profesorado. Sus columnas son `Product backlog`, `Sprint backlog`, `In Progress`, `In revision` y `Done`. El 14 de diciembre devolvimos HU02 y HU17 a `Product backlog` porque seguían abiertas. De las 48 historias, 18 quedan en esa columna y 30 en `Done` (21 terminadas y 9 absorbidas). Las issues nuevas se añadían solas y, al cerrar una, su tarjeta pasaba a la última columna. El resto de movimientos los hacíamos a mano. Yong Sheng, como Scrum Master, fue quien más tarjetas movió al empezar y al cerrar los sprints.
 
 **Wiki.** Cada sprint tiene su página con el planning, la review y la retrospectiva, además de otra con su Sprint Backlog. También guardamos ahí los riesgos, el índice del backlog y las actas de las RTF. Al final pasamos lo importante a esta memoria, y la wiki queda como registro de lo que escribimos en su momento.
 
@@ -2474,6 +2480,12 @@ Preparé el [guion de defensa](https://github.com/Qpalmer45/IS1-Planificador-de-
 - **Decisión sobre el despliegue.** Participé en la decisión conjunta del equipo de no desplegar la aplicación en un servidor por el momento. La [guía de despliegue](../DESPLIEGUE_GRATUITO.md) queda como referencia si retomamos esa opción más adelante. Esta decisión se refiere al alojamiento de StudyPlan, no a la entrega del proyecto mediante una release en GitHub.
 
 - **Instrucciones de arranque para la evaluación.** Incorporé una [guía de ejecución local en el apartado 2.8](#cómo-ejecutar-studyplan-en-local). Dejé por escrito cómo descargar la versión de entrega, instalar las dependencias y arrancar en Windows, macOS o Linux, además de la URL que debe abrir el profesor y el primer acceso con una cuenta de prueba. Así se puede evaluar la aplicación sin depender de un despliegue público.
+
+- **Cierre del Sprint Final.** Reuní en [una página](Cierre-del-Sprint-Final.md) lo que planeamos, lo entregado, lo que quedó fuera y lo que aprendimos. Usé HU27 y HU41 como ejemplos, enlazando los cambios y las pruebas que documentó Antonio. También distinguí el objetivo interno del 15 de diciembre, la entrega oficial del 18 y el aplazamiento del alojamiento público.
+
+- **Entrada rápida para el profesorado.** Añadí al comienzo de la memoria los accesos al arranque local, al alcance entregado, a las pruebas y a las aportaciones. Para que el tablero privado no bloqueara la revisión, preparé un [extracto con issues públicas](Extracto-del-tablero.md) y comprobé que esas issues se podían abrir sin iniciar sesión.
+
+- **Coherencia de la documentación de `main`.** Con ayuda de ChatGPT contrasté la memoria con los documentos de sprints, historias, riesgos, pruebas, revisiones y manuales. Actualicé las diferencias de alcance y arranque, y separé las guías de trabajo de las evidencias del cierre. Los informes y las actas originales quedaron intactos.
 
 ##### Redacción y montaje de la memoria final
 

@@ -5,6 +5,8 @@
 **Fuente:** Product Backlog refinado (`HU01`–`HU48`), issues del repositorio y criterios ágiles de la asignatura.  
 **Alcance:** Calidad de redacción, independencia, tamaño, estimabilidad y verificabilidad de las historias del backlog tras su refinamiento y consolidación.
 
+La síntesis del [apartado 2.2.1 de la Memoria Final](entrega-final/Memoria%20Final.md#221-evaluación-de-las-historias-mediante-invest) parte de este análisis: 30 historias cumplen los seis criterios, nueve tienen algún criterio condicionado y nueve se evalúan en sus historias contenedoras.
+
 ## 1. Criterios y significado
 
 - **I – Independiente:** Historia desarrollable y desplegable de forma incremental sin bloqueos circulares. Las extensiones sobre entidades base (por ejemplo, filtros sobre listas ya creadas) se admiten como incrementos verticales siempre que no dependan mutuamente entre sí.

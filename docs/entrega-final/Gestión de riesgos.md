@@ -1,3 +1,15 @@
+# Gestión de riesgos
+
+Versión integrada en el [apartado 3.1 de la Memoria Final](Memoria%20Final.md#31-gestión-de-riesgos). El seguimiento por sprint distingue hechos observados, planes de contingencia y comprobaciones pendientes.
+
+[Wiki](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/wiki/Gesti%C3%B3n-del-riesgo)
+
+Documento de Gestión de Riesgos: Proyecto "Planificador de Estudios"
+**Asignatura:** Ingeniería del Software I (IS1) - UCM
+**Metodología:** Scrum (Sprints de 2 semanas)
+
+---
+
 ## 1. Introducción
 El presente documento define la **estrategia proactiva** de gestión de riesgos para el proyecto "Planificador de Estudios". Basándonos en las directrices de Boehm y la taxonomía del SEI, el objetivo es evitar desastres en el desarrollo mediante la identificación, análisis, priorización y control de los riesgos antes de que los trabajos técnicos estén demasiado avanzados. 
 
@@ -100,7 +112,7 @@ A continuación, se detalla el plan de acción para los cinco riesgos priorizado
 
 ### 5.5 Riesgo 5: [R9] Producto no acorde a la rúbrica (H)
 *   **5.5.1 Señal de alerta:** una RTF, la corrección de un sprint o el feedback en clase indica que falta algo que pide la guía de entrega.
-*   **5.5.2 Reducción:** en cada *Sprint Review* se repasa la guía de entrega del sprint y se comprueba que cada punto tiene su documento o su enlace. Los hallazgos de las RTF se registran en [Seguimiento de las RTF](../rtf/Seguimiento.md) con responsable y evidencia.
+*   **5.5.2 Reducción:** en cada *Sprint Review* se repasa la guía de entrega del sprint y se comprueba que cada punto tiene su documento o su enlace. Los hallazgos de las RTF se registran en [Seguimiento de las RTF](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/blob/main/docs/rtf/Seguimiento.md) con responsable y evidencia.
 *   **5.5.3 Supervisión:** el *Scrum Master* revisa en la *Sprint Retrospective* qué hallazgos siguen abiertos.
 *   **5.5.4 Responsable:** *Scrum Master*, con el apoyo del *Product Owner* para lo que afecte al backlog.
 *   **5.5.5 Gestión (Contingencia):** si a una semana de la entrega quedan puntos sin cubrir, el siguiente sprint prioriza esas correcciones sobre funcionalidad nueva; lo que no dé tiempo a corregir se justifica en la memoria con su motivo.

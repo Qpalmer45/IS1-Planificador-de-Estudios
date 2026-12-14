@@ -13,20 +13,20 @@ Necesitamos:
 
 ## 2. Descargar el proyecto
 
-En Git Bash o en el terminal podemos ejecutar:
+Para evaluar la entrega, abre [Releases de GitHub](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/releases), descarga **Source code (zip)** de la versión indicada y descomprímelo. Abre una terminal en la carpeta que contiene `app.py` y `requirements.txt`. No hace falta Git para usar el ZIP.
+
+Si estás desarrollando el proyecto, también puedes clonar el repositorio:
 
 ```bash
 git clone https://github.com/Qpalmer45/IS1-Planificador-de-Estudios.git
 cd IS1-Planificador-de-Estudios
 ```
 
-Si ya tenemos una copia del repositorio, entramos en esa carpeta y actualizamos `main` mediante `git pull`, siempre comprobando antes que no haya cambios locales sin guardar.
+Antes de actualizar un clon con `git pull`, comprueba si tienes cambios locales.
 
 ## 3. Instalar lo necesario para el servidor
 
-Es recomendable crear un entorno virtual para no mezclar las dependencias con otras asignaturas.
-
-En Windows PowerShell:
+**Windows (PowerShell)**
 
 ```powershell
 py -m venv .venv
@@ -34,30 +34,27 @@ py -m venv .venv
 .\.venv\Scripts\python.exe app.py
 ```
 
-En Linux o macOS:
+**macOS o Linux**
 
 ```bash
 python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-python app.py
+./.venv/bin/python -m pip install -r requirements.txt
+./.venv/bin/python app.py
 ```
 
-Si no usamos entorno virtual, también podemos ejecutar `pip install -r requirements.txt` y `python app.py` siempre que Python esté instalado y accesible en el terminal.
-
-Por defecto la aplicación se puede abrir en **http://127.0.0.1:5000**. Mientras usemos la web tenemos que dejar abierto el proceso del servidor. Para detenerlo, pulsamos **Ctrl+C** en el terminal.
+En la primera ejecución se instala Flask y se crea `todos.db` en la carpeta del proyecto. En los siguientes arranques basta con el último comando de tu sistema. Abre **http://127.0.0.1:5000** desde el mismo ordenador y deja la terminal abierta. Para detener Flask pulsa **Ctrl+C**. La [Memoria Final](../entrega-final/Memoria%20Final.md#cómo-ejecutar-studyplan-en-local) recoge el mismo recorrido breve para la evaluación.
 
 ## 4. Primer uso de la aplicación
 
 1. Entramos en la dirección local. Si no hemos iniciado sesión, la aplicación nos lleva a la pantalla de acceso.
 2. Pulsamos **Regístrate aquí**, escribimos nombre, correo y contraseña, y confirmamos la contraseña.
 3. Tras crear la cuenta entramos al panel principal.
-4. Desde **To-Dos** podemos crear, editar, completar, filtrar y borrar tareas rápidas.
+4. Desde **To-Dos** podemos crear, editar, completar y borrar tareas rápidas. El buscador encuentra coincidencias parciales por título sin distinguir mayúsculas y se combina con el filtro de estado.
 5. Desde **Asignaturas** podemos añadir materias, ajustar dificultad, prioridad y objetivo semanal, gestionar temas y abrir el apartado individual.
-6. Desde **Tareas** podemos registrar tareas, entregas y exámenes con plazo y estimación.
+6. Desde **Tareas** podemos registrar tareas y entregas con plazo y estimación. Un examen requiere una asignatura y su preparación usa las horas objetivo de esa materia.
 7. En **Horario** podemos registrar clases y períodos libres; se rechazan clases que se solapan.
 8. En **Plan de estudio** elegimos la semana, la franja diaria, duración y descanso; podemos añadir bloqueos puntuales y generar una vista previa semanal.
-9. El **Dashboard** muestra recordatorios configurables. En **Ajedrez** hay cinco ejercicios diarios; si falla Chess Puzzle API se utilizan puzzles locales de reserva. Los escudos requieren el proveedor de datos de ESPN.
+9. **Inicio** muestra recordatorios configurables, métricas y el resumen del último plan semanal. Las funciones se abren desde el menú: se retiró el catálogo de tarjetas, no los módulos. En **Ajedrez** hay cinco ejercicios diarios; si falla Chess Puzzle API se utilizan puzzles locales de reserva. Los escudos requieren el proveedor de datos de ESPN.
 10. Para salir utilizamos la opción de cerrar sesión. Después podemos entrar de nuevo con el correo y contraseña.
 
 El nombre es opcional a nivel de API, aunque el formulario lo presenta como campo de registro. Los datos de cuenta, asignaturas, horarios y actividades se guardan en SQLite y se asocian a la cuenta. Las preferencias y bloqueos del plan, y la vista previa generada, se guardan en `localStorage` del navegador: no se sincronizan entre dispositivos ni se guardan como sesiones en la base de datos.
@@ -91,7 +88,7 @@ Para lanzar las dos suites, después de instalar dependencias:
 npm.cmd run test:all
 ```
 
-En Linux/macOS el comando puede usarse como `npm` en lugar de `npm.cmd`. El 23 de noviembre de 2026, tras corregir los flujos de reparto y tareas/entregas, `npm.cmd run test:all` pasó con 157 pruebas de Jest (8 suites) y 178 pruebas de Python. Python mostró una advertencia no fatal de conexión SQLite abierta durante la ejecución; no hubo fallos. Estos resultados no certifican la integración en vivo con servicios externos ni la revisión visual en todos los navegadores.
+En Linux/macOS usa `npm` en lugar de `npm.cmd`. La [Memoria Final](../entrega-final/Memoria%20Final.md#53-resultados-y-límites) registra **219 pruebas Python y 171 Jest** tras integrar HU27 y HU41. Son resultados de esa revisión, no una confirmación de la etiqueta definitiva ni de los servicios externos en vivo.
 
 Hay información más detallada en [tests/README.md](../../tests/README.md).
 
@@ -111,6 +108,6 @@ Hay información más detallada en [tests/README.md](../../tests/README.md).
 
 ## 8. Aviso para el equipo
 
-`app.py` lee la clave de sesión de la variable de entorno `FLASK_SECRET_KEY`; si no existe, genera una aleatoria en cada arranque, de modo que al reiniciar el servidor local hay que volver a iniciar sesión. La depuración está desactivada por defecto; para activarla en local, definir `FLASK_DEBUG=1` antes de ejecutar `python app.py`. Para publicar la aplicación hay que definir `FLASK_SECRET_KEY` en el servidor y seguir [la guía de despliegue](../DESPLIEGUE_GRATUITO.md).
+`app.py` lee la clave de sesión de la variable de entorno `FLASK_SECRET_KEY`; si no existe, genera una aleatoria en cada arranque, de modo que al reiniciar el servidor local hay que volver a iniciar sesión. La depuración está desactivada por defecto; para activarla en local, definir `FLASK_DEBUG=1` antes de ejecutar `python app.py`. El equipo acordó no desplegar en un servidor por el momento. Si se retoma esa opción en el futuro, hay que definir `FLASK_SECRET_KEY` en el servidor y seguir [la guía de despliegue](../DESPLIEGUE_GRATUITO.md).
 
 Cuando cambiemos la interfaz o añadamos funciones, actualizaremos este manual con los pasos que realmente se pueden seguir.

@@ -51,8 +51,8 @@ No usamos React, Spring, Java ni un servidor de base de datos separado. La aplic
 1. El usuario elige la fecha inicial, la franja diaria, la duración de sesión y el descanso; los parámetros y bloqueos puntuales se guardan en `localStorage`.
 2. `static/plan.js` envía esos datos a `POST /api/plan/semana`.
 3. Flask obtiene las asignaturas, tareas planificadas, clases y días libres de la cuenta autenticada.
-4. `planificador.py` reparte sesiones en los huecos y devuelve siete días en JSON.
-5. El navegador presenta sesiones, bloqueos y descansos en orden horario, y conserva la vista previa en ese navegador.
+4. `planificador.py` genera siete días. Intenta cubrir los objetivos en minutos y reparte el tiempo sobrante según prioridad y dificultad. El resultado distingue objetivo, minutos asignados y déficit; un examen utiliza el objetivo de su asignatura en vez de sumar una reserva propia.
+5. El navegador presenta sesiones, bloqueos y descansos en orden horario, conserva la vista previa y actualiza el resumen de Inicio. La franja general y los bloqueos puntuales no equivalen a la disponibilidad recurrente de HU02.
 
 La respuesta declara `vista_previa: true`: las sesiones generadas no se guardan en SQLite y no existe todavía un flujo para completarlas o replanificarlas.
 
@@ -82,6 +82,8 @@ Las APIs de To-Dos y asignaturas usan `login_required`. Para acceder a una tarea
 Estas decisiones se revisarán si los requisitos cambian. Ahora mismo nos sirven para avanzar con una única rama `main`, como hemos acordado.
 
 ## 5. Decisiones y mejoras pendientes
+
+La versión de entrega se ejecuta en local. El equipo aplazó el alojamiento público y mantuvo la entrega mediante una release. Consulta el [arranque en la memoria](../entrega-final/Memoria%20Final.md#cómo-ejecutar-studyplan-en-local).
 
 El archivo `app.py` reúne por ahora muchas responsabilidades. Si sigue creciendo, puede tener sentido dividir rutas, acceso a datos y lógica de negocio, especialmente cuando llegue la generación de horarios.
 

@@ -58,7 +58,7 @@ Un To-Do tiene esta forma:
 }
 ```
 
-La fecha es solo un ejemplo de formato. El título para crear To-Dos debe tener de 1 a 200 caracteres después de eliminar espacios exteriores. Las operaciones de edición o borrado sobre un recurso no disponible devuelven 404.
+La búsqueda parcial por título y el filtro por estado (HU27, incluyendo HU28 y HU29) se combinan en la interfaz sobre la lista de To-Dos de la cuenta; no añaden un endpoint de búsqueda. La fecha es solo un ejemplo de formato. El título para crear To-Dos debe tener de 1 a 200 caracteres después de eliminar espacios exteriores. Las operaciones de edición o borrado sobre un recurso no disponible devuelven 404.
 
 Al actualizar `completada`, la API exige un booleano JSON (`true` o `false`); números y otros tipos se rechazan.
 
@@ -109,7 +109,9 @@ Ejemplo de bloque de clase:
 }
 ```
 
-## 7. Días y Períodos Libres (HU02 - Requieren sesión)
+## 7. Días y períodos no lectivos (requieren sesión)
+
+Estas rutas gestionan rangos por fecha que el plan trata como no lectivos. No implementan la disponibilidad recurrente por día de la HU02.
 
 | Método y ruta | Acción | Respuesta normal |
 |---|---|---|

@@ -1,6 +1,6 @@
 # Verificación de la release
 
-**Memoria, §§2.8 y 4.** La entrega oficial vence el **18 de diciembre de 2026** y se realiza con una release en GitHub. El **15 de diciembre** es el objetivo interno del Sprint Final. La URL pública es un objetivo del equipo; no sustituye la release ni la memoria.
+**Memoria, §§2.8 y 5.** La entrega oficial vence el **18 de diciembre de 2026** y se realiza con una release en GitHub. El **15 de diciembre** era el objetivo interno del Sprint Final. El equipo aplazó el alojamiento público; la evaluación se hace con el [arranque local](Memoria%20Final.md#cómo-ejecutar-studyplan-en-local).
 
 ## 1. Pruebas desde una copia limpia, en el commit candidato
 
@@ -26,6 +26,7 @@ El [ejecutor Python](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/b
 | Fecha | Código probado | Entorno | Backend | Frontend | Aislamiento y límites |
 |---|---|---|---:|---:|---|
 | 08/12/2026 | [`71afe39`](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/tree/71afe39b8b328c2b9cf9e389a8bb32c5b976f55f) | Python 3.12.16; Node.js 24.22.3 | 216/216 (`python tests/run_tests.py`) | 166/166; 10 suites (`npm run test:frontend`) | Copia temporal sin `todos.db` de desarrollo al terminar. No incluye validación de la URL pública. |
+| 14/12/2026 | HU27 y HU41 sobre `f8ca3d1`, integradas en [`dbb464c`](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/dbb464c9c267b4e22e73d20352a8ed7e6fcfd97f) | Ejecución registrada en [tests/README.md](../../tests/README.md#resultados-registrados) | 219/219 | 171/171; 10 suites | Son los resultados del cambio, no una confirmación de la etiqueta final. |
 
 | Requisito | Evidencia automatizada | Comprobación manual de la candidata |
 |---|---|---|
@@ -38,10 +39,10 @@ El [ejecutor Python](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/b
 
 ## 3. Lista de comprobación antes de publicar
 
-- [ ] El SHA desplegado, el SHA probado y el objetivo de la etiqueta coinciden. Si se repite el despliegue, repetir la comprobación de URL y persistencia.
-- [ ] La app arranca sin depuración en producción y usa una clave de sesión configurada fuera del código. No publicar secretos, bases de datos reales ni credenciales de prueba reutilizables.
+- [ ] El SHA probado y el objetivo de la etiqueta coinciden. Descargar el ZIP de la candidata, iniciar la app en local y comprobar el registro y el acceso a Inicio.
+- [ ] La app arranca en local sin depuración. No incluir secretos, bases de datos reales ni credenciales reutilizables en la release.
 - [ ] La memoria abre desde la release, enlaza evidencias accesibles al profesorado y contiene las RTF realizadas y recibidas, con acciones de seguimiento.
-- [ ] Desde una sesión sin permisos de edición se puede descargar el código y abrir la memoria. Si se ofrece una demo, comprobar la URL en otro dispositivo o sesión.
-- [ ] Registrar el resultado antes de publicar: etiqueta, SHA, fecha, resultado backend/frontend, URL si corresponde, pruebas manuales y revisor real. Mantener como pendientes los puntos que no se hayan ejecutado.
+- [ ] Desde una sesión sin iniciar sesión se puede descargar el código, abrir la memoria y consultar los enlaces públicos. Para el tablero privado, usar el [extracto con issues públicas](Extracto-del-tablero.md).
+- [ ] Registrar el resultado antes de publicar: etiqueta, SHA, fecha, resultado backend/frontend, arranque local, pruebas manuales y revisor real. Mantener como pendientes los puntos que no se hayan ejecutado.
 
 **Ficha del cierre:** `Etiqueta · SHA · fecha · backend · frontend · URL/arranque · resultado manual · revisión`. Un fallo repetible se registra con pasos, resultado esperado y observado antes de decidir si bloquea la release.

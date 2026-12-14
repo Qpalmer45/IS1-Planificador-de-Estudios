@@ -1,5 +1,8 @@
 # Cómo resolver los 19 hallazgos de la RTF del Planificador
 
+Esta guía recoge las acciones propuestas al recibir la RTF. El [apartado 3.2 de la Memoria Final](entrega-final/Memoria%20Final.md#32-revisiones-técnicas-formales) y el [registro de seguimiento](rtf/Seguimiento.md) describen las actuaciones actuales y distinguen las comprobaciones realizadas de las pendientes.
+
+
 Guía de trabajo para el equipo de IS1. La [RTF recibida](Informe-RTF-Planificador-de-Estudios.pdf) evalúa el commit `6169443` y propone aceptar con modificaciones, sin nueva RTF. El [guion de defensa](Guion_defensa_RTF_Planificador.pdf) sirve para la reunión. Esta guía sirve para hacer las correcciones y dejar una prueba de cada una. Las acciones descritas están propuestas, pendientes de comprobar en la versión que las implemente.
 
 ## Acta y seguimiento
@@ -43,7 +46,7 @@ Si hay trabajo local pendiente, consérvalo antes de actualizar. Con el árbol l
 
 1. Empieza por HU02, HU16, HU11 y HU45–HU47. Abre en paralelo [índice](Indice-backlog.md), [fichas de HU](entrega-final/Historias-de-usuario.md), [INVEST](Analisis-INVEST-Historias-de-Usuario.md), wiki e issue. Registra para cada HU dónde discrepan.
 2. Acordad una regla: la ficha en `docs/` recoge alcance y criterios, la issue recoge estado y evidencia, y la wiki enlaza. Si el índice conserva estados, asigna quién los actualiza al cerrar o reabrir una historia.
-3. Decide el estado con el PO comprobando criterios y entrega. En HU02, que la issue esté cerrada no resuelve por sí solo la contradicción con «Preparada». Si faltan criterios, registra cuáles. Si están cubiertos, enlaza demostración o pruebas.
+3. Decide el estado con el PO comprobando criterios y entrega. HU02 se reabrió: la franja global no permite configurar una disponibilidad distinta por día de la semana. Ese criterio queda abierto y no se da por satisfecho en la entrega.
 4. Extiende la comprobación al resto del índice y sustituye las copias desactualizadas por enlaces. **Cierre:** desde una HU elegida por otro compañero se llega a su estado, criterios y evidencia sin encontrar dos decisiones incompatibles.
 
 ### G-03 · Trabajo extra y funciones centrales pendientes

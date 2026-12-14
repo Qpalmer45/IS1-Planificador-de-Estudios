@@ -61,6 +61,38 @@ El 14/12/2026 se contrastaron las 48 historias con las issues y el [tablero priv
 | HU47 | [#58](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/issues/58) | Jugar reto de memoria secuencial (Simon) | Cerrada (completed) | Terminada | Bajo | Sin definir | 1 día | Sprint 5 | Cuenta del usuario para guardar el récord |  |
 | HU48 | [#55](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/issues/55) | Ranking privado de horas reales de estudio con amigos | Abierta | Propuesta | Bajo-medio | Baja | 5 días | Sin asignar | TR, AF | |
 
+## Evolución del Product Backlog
+
+Resumen del [apartado 2.6 de la Memoria Final](entrega-final/Memoria%20Final.md#26-product-backlog). Las fechas se refieren a las issues y a las fichas; no se confunde la historia absorbida con una funcionalidad independiente.
+
+### Cuándo entró cada historia
+
+| Fecha | Historias | Por qué entraron |
+| --- | --- | --- |
+| 30 sep. (Sprint 1) | HU01 a HU20 | Primera definición del producto: asignaturas, exámenes, tareas, disponibilidad, generación del plan, seguimiento y cuentas de usuario. |
+| 6 oct. (Sprint 2) | HU21 a HU27 | Separamos el inicio de sesión del registro, que estaban juntos en HU20. Añadimos el apartado de cada asignatura, el temario, la lista de To-Dos y tres historias de estadísticas. |
+| 2 nov. (Sprint 3) | HU28 y HU29 | Con la lista de To-Dos ya en uso, echamos en falta filtrarla y buscar en ella. |
+| 10 nov. (Sprint 4) | HU30 a HU39 | Hasta entonces no había ninguna historia de accesibilidad. Entraron seis, junto con la exportación de datos y dos mejoras para no perder cambios por error. |
+| 21 y 22 nov. (Sprint 5) | HU40 a HU44 | Surgieron al usar la aplicación: modo oscuro, aprovechar el ancho de la pantalla, recuperar la contraseña y el reto de ajedrez para los descansos. |
+| 23 y 24 nov. (Sprint 5) | HU45 a HU48 | Sudoku, 2048 y Simon completaron los juegos para los descansos. HU48, el ranking entre amigos, entró como propuesta. |
+
+### Qué historias cambiaron y por qué
+
+El problema principal del backlog inicial fueron las historias repetidas. El 19 de octubre Antonio lo avisó en la issue [#31](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/issues/31): teníamos las estadísticas repartidas en cuatro historias, y HU09 pedía mostrar las horas de cada sesión cuando un calendario sin horas no sirve de nada. Tardamos en hacerle caso. Las primeras duplicadas se cerraron el 10 de noviembre y la última, HU09, el 8 de diciembre.
+
+| Fecha | Cambio | Motivo |
+| --- | --- | --- |
+| 6 oct. | HU20 se divide en HU20 y HU21 | Registrarse e iniciar sesión se podían desarrollar y probar por separado. |
+| 10 nov. | HU22, HU24 y HU25 pasan a HU18 | Eran datos de una misma pantalla de estadísticas. |
+| 10 nov. | HU08 pasa a HU06 | Ordenar por prioridad es parte de lo que hace el generador del plan. |
+| 17 nov. | HU03 pasa a HU04 | Los exámenes se gestionan en el mismo sitio que las tareas y entregas. La issue cambió de título y la ficha se unificó el [23 de noviembre](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/dff440d7f6995cdb2512e068b87cea654e7769a8). |
+| 21 nov. | HU42 se cierra el mismo día que se crea | Repetía lo que ya pedían HU06, HU07 y HU11. |
+| 24 nov. | El ranking pasa de HU55 a HU48 | Se había numerado con el número de su issue, [#55](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/issues/55). Le dimos el identificador que le tocaba. |
+| 27 nov. | HU28 y HU29 pasan a HU27 | El filtro y la búsqueda actúan sobre la misma lista. La estimación de HU27 subió de [1 a 3 días](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/f7ab848ce331f7abffdf4c027e7f09ac36b56096). |
+| 8 dic. | HU09 pasa a HU07 | Las horas de inicio y fin son un criterio de aceptación del calendario. |
+| 8 dic. | HU02 y HU41 se reabren | Se habían dado por cerradas y, al repasar los criterios, faltaba algo en cada una: la disponibilidad que se repite cada semana en HU02 y la distribución a 768 px en HU41. |
+| 14 dic. | Cierre de HU27 y HU41 en el Sprint Final | Se completó la búsqueda por título combinada con el filtro de estado y se corrigió la distribución de las métricas a 768 px. |
+
 ## Revisión de estados (G4-G-02)
 
 - HU16 coincide como terminada en la ficha y en la issue #16.

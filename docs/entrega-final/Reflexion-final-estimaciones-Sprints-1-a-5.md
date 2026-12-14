@@ -1,5 +1,8 @@
 # Reflexión final sobre las estimaciones de esfuerzo (Sprints 1–5)
 
+Este documento desarrolla el [apartado 4 de la Memoria Final](Memoria%20Final.md#4-reflexión-sobre-las-estimaciones). Las duraciones registradas fueron de 14 días naturales salvo el Sprint 2 (18 días). Las estimaciones en días no permiten deducir horas reales ni el error porcentual de esfuerzo.
+
+
 ## 1. Contexto: Cómo se realizó la estimación inicial en `Historias_de_usuario.md`
 
 Al inicio del proyecto, durante la elaboración del *Product Backlog* inicial recogido en `Historias_de_usuario.md`, el equipo asignó a cada Historia de Usuario una **estimación de tiempo expresada en días** acompañada de una breve justificación cualitativa. Esa primera planificación se llevó a cabo en un momento en el que **todavía no se habían impartido los contenidos teóricos de estimación de proyectos software** y en el que el grupo carecía de experiencia previa desarrollando de forma conjunta bajo Scrum.
@@ -55,7 +58,7 @@ Con los conocimientos adquiridos en la asignatura y la experiencia acumulada tra
 | **Gestión de incertidumbre** | Sin margen explícito para imprevistos ni escenarios de riesgo. | Cálculo del **Valor Esperado ponderado** $VE = \frac{V_o + 4V_m + V_p}{6}$ junto con un *buffer* del 15–20 % para integración y depuración. |
 | **Momento y calibración** | Estimación fija al principio de todo el proyecto sin datos previos. | **Estimación progresiva (*Rolling Wave*)**: retrasar la estimación detallada hasta el *Sprint Planning* inmediato y calibrar la capacidad semanal usando la **velocidad histórica real** de los Sprints previos. |
 
-### 3.1. Por qué la unidad «día» no era adecuada para Sprints semanales
+### 3.1. Por qué «día» era una unidad ambigua para el trabajo del sprint
 En iteraciones de tan solo **7 días naturales**, el «día» es una unidad demasiado gruesa y ambigua:
 * En un sprint de siete días, un día natural representa aproximadamente el 14 % del calendario. El impacto sobre el esfuerzo disponible depende de las horas que pueda dedicar el equipo.
 * No permite distinguir si una historia exige 2 horas de programación o una jornada completa de 8 horas.
@@ -83,7 +86,7 @@ A pesar de las deficiencias del punto de partida, el ciclo iterativo de **Scrum*
 4. **Sprint 4 — Refinamiento INVEST y descomposición tras las RTFs:**
    * Gracias a las Revisiones Técnicas Formales (RTFs) cruzadas y a la auditoría **INVEST** del catálogo, se detectaron historias sobredimensionadas o solapadas (`HU03` absorbida en `HU04`, `HU08`/`HU42` en `HU06`/`HU07`). Al dividir y acotar mejor las historias, las estimaciones pasaron a hacerse sobre unidades más pequeñas, independientes y homogéneas.
 5. **Sprint 5 — Planificación calibrada por velocidad histórica y capacidad real:**
-   * En la última iteración, el equipo ya contaba con el registro histórico de cuatro Sprints anteriores y podía contrastar los compromisos anteriores con la disponibilidad prevista en diciembre. Esto dio más referencias para estimar el esfuerzo de estabilización del modo oscuro, la resolución de incidencias (`#48`), el ajuste final del algoritmo de reparto de horas y la consolidación de la suite completa de tests (335 pruebas automatizadas en total), logrando cumplir los objetivos comprometidos para el cierre del proyecto.
+   * En la última iteración, el equipo ya contaba con el registro histórico de cuatro Sprints anteriores y podía contrastar los compromisos anteriores con la disponibilidad prevista en diciembre. Esto dio más referencias para estimar el esfuerzo de estabilización del modo oscuro, la resolución de incidencias (`#48`), el ajuste final del algoritmo de reparto de horas y la consolidación de las suites de pruebas, cuyos resultados se registran por versión, logrando cumplir los objetivos comprometidos para el cierre del proyecto.
 
 ---
 

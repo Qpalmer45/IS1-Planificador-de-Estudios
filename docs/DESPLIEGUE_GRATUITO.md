@@ -1,13 +1,13 @@
 # Despliegue gratuito del Planificador de Estudios (IS1)
 
 **Fecha de revisión:** 4 de diciembre de 2026  
-**Estado:** guía de despliegue; NO significa que la aplicación esté ya publicada.  
+**Estado para la entrega final:** alojamiento público aplazado por decisión del equipo. Esta guía se conserva como referencia para una publicación futura. La entrega se realiza mediante una release de GitHub y se prueba con el [arranque local de la memoria](entrega-final/Memoria%20Final.md#cómo-ejecutar-studyplan-en-local).
 **Repositorio:** https://github.com/Qpalmer45/IS1-Planificador-de-Estudios  
 **Rama:** `main`.
 
 ## 1. Objetivo y solución elegida
 
-Queremos pasar de `http://127.0.0.1:5000` (solo accesible en el propio ordenador) a una URL pública que se pueda abrir desde cualquier dispositivo, sin mantener nuestro PC encendido.
+Si se retoma el despliegue, este procedimiento permite pasar de `http://127.0.0.1:5000` (solo accesible en el propio ordenador) a una URL pública sin mantener el equipo de desarrollo encendido.
 
 **Opción recomendada: PythonAnywhere, plan gratuito.** Ofrece alojamiento WSGI para Flask, una dirección del tipo `https://TU_USUARIO.pythonanywhere.com` y almacenamiento de archivos compatible con SQLite.
 
@@ -170,7 +170,7 @@ Luego abrir **Web** y pulsar **Reload**. No hacer `git reset --hard` ni comandos
 
 ### Riesgos técnicos pendientes antes de una publicación real
 
-1. **Seguridad:** clave de sesión hardcodeada; desplazarla a un secreto del entorno y auditar autorización, validación de entradas y CSRF.
+1. **Seguridad:** la clave fija ya se sustituyó en el código por `FLASK_SECRET_KEY`. Antes de desplegar habría que configurar y custodiar una clave real por entorno y revisar autorización, validación de entradas y CSRF.
 2. **Datos personales:** no trasladar una `todos.db` de pruebas con cuentas reales al repositorio ni a una demo pública; documentar quién administra los datos.
 3. **Dependencia externa:** las APIs de ajedrez y fútbol podrían no ser accesibles en el plan gratuito; el ajedrez tiene reserva local, los escudos pueden devolver error.
 4. **Cuotas:** CPU, disco y una única aplicación/worker; no está diseñado como infraestructura de producción a gran escala.

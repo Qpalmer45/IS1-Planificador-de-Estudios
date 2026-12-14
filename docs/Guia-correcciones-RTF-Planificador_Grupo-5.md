@@ -1,5 +1,8 @@
 # Guía de correcciones de la RTF del Planificador de Estudios
 
+Guía de trabajo que parte del acta de la revisión. Para el estado de cierre consulta [la Memoria Final](entrega-final/Memoria%20Final.md#32-revisiones-técnicas-formales) y el [registro por hallazgo](rtf/Seguimiento.md). El [informe original del Grupo 5](rtf/Informe_RTF_Planificador_de_Estudios_Grupo-5.pdf) ya está en el repositorio; el acta disponible sigue en borrador.
+
+
 Esta guía parte del acta de 31 observaciones sobre la revisión del 22/11/2026. Los números que aparecen abajo corresponden a esa acta. La guía de los 19 hallazgos del repositorio sirve de apoyo en los puntos que coinciden. La última base comprobada fue [main en a281705](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/tree/a281705), con 209 pruebas de Python y 166 de Jest en 10 suites.
 
 ## 1. Actualizar main y comprobar la base
@@ -56,7 +59,7 @@ El 13/12 se acordó tratar el objetivo como una reserva. Los resultados del caso
 
 ## 6. Completar Inicio y los recordatorios · puntos 17 y 18
 
-- **Tarjeta del plan.** En `templates/index.html`, actualizar la tarjeta «Plan de estudio automático» de Inicio y verificar en un navegador que su botón abre el plan. Commit sugerido · `fix: actualizar la tarjeta del plan semanal en Inicio`.
+- **Acceso al plan desde Inicio.** La primera corrección actualizó la tarjeta, pero en el Sprint Final se retiró el catálogo de módulos. Comprobar el resumen semanal y que «Ver plan completo» y el menú abren el planificador; no se espera encontrar la tarjeta antigua.
 - **Asignatura en los avisos.** En `app.py`, devolver la asignatura en los recordatorios cuando exista y pertenezca a la cuenta. Mostrarla en Inicio y describir el campo en `docs/tecnica/04-API.md`. Probar tarea, entrega, examen y actividad sin asignatura. Vincular la prueba a **HU19/CA02** y ratificar en el acta el alcance vigente de HU19. Commit sugerido · `fix: mostrar la asignatura en los recordatorios`.
 
 ## 7. Actualizar README, manuales y evidencias · puntos 5, 6, 10 y 19–24
@@ -90,4 +93,4 @@ La wiki tiene su propio historial Git. Enlazar sus cambios desde el registro de 
 
 | Punto del acta | Acuerdo o cambio | Commit o enlace | Prueba y resultado | Estado |
 |---|---|---|---|---|
-| 17 | Actualizar el rótulo de la tarjeta de Inicio | Por completar | Abrir Inicio y acceder al plan desde la tarjeta | Pendiente de implementación |
+| 17 | Acceso al plan desde Inicio | Catálogo retirado; se conserva resumen y acceso | Abrir el plan desde Inicio | [Estado y evidencias](rtf/Seguimiento.md#grupo-5--informe-del-2211-sobre-4e14f3a--acta-del-3011-sobre-1654226) |

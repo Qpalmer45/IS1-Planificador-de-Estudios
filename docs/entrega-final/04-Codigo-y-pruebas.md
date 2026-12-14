@@ -1,5 +1,8 @@
 # 4. Código y pruebas del Planificador de Estudios
 
+Este documento amplía el [apartado 5 de la Memoria Final](Memoria%20Final.md#5-código) y conserva la tabla de trazabilidad. Los recuentos se interpretan con el commit que se probó; no son resultados de cualquier versión de `main`.
+
+
 El generador puede responder correctamente a una petición y, aun así, proponer más horas de las que caben en la semana. Por eso el proyecto comprueba por separado el cálculo del plan, las operaciones que modifican datos y lo que ve el alumno en pantalla. Este apartado recoge el diseño de esas pruebas, su uso durante el desarrollo y los resultados obtenidos el 8 de diciembre sobre la [revisión examinada](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/tree/26baf822d76241a5338293ce93e35c86f7b75df6).
 
 ## Diseño y elección de casos
@@ -70,4 +73,4 @@ npm install --no-package-lock
 npm run test:frontend
 ```
 
-Para ejecutar el backend sin medir cobertura se utiliza `python tests/run_tests.py`. Los resultados anteriores corresponden al código del 8 de diciembre. La versión que finalmente se etiquete tendrá su propio registro en la [verificación de la release](Verificacion-de-la-release.md).
+Para ejecutar el backend sin medir cobertura se utiliza `python tests/run_tests.py`. El 94 % corresponde a la medición del 8 de diciembre; los 219 casos de Python y 171 de Jest son de la comprobación de HU27 y HU41 del 14 de diciembre, sin nueva medición de cobertura. La versión etiquetada tendrá su propio registro en [Verificación de la release](Verificacion-de-la-release.md).

@@ -4,6 +4,8 @@ El proyecto tiene pruebas del backend Python/Flask y pruebas del frontend JavaSc
 Las pruebas frontend usan un DOM simulado y respuestas HTTP falsas: no requieren
 un servidor Flask ni modifican `todos.db`.
 
+El [apartado de pruebas de la Memoria Final](../docs/entrega-final/Memoria%20Final.md#5-código) describe cómo se eligieron y usaron los casos. Para repetir el arranque en local no hace falta Node.js; para repetir Jest se necesita Node.js 20 o posterior. Antes de entregar, guardar la ejecución de la etiqueta en la [verificación de la release](../docs/entrega-final/Verificacion-de-la-release.md).
+
 ## Resultados registrados
 
 Esta es la tabla de referencia de los recuentos de pruebas (RTF G4 L-03 y G5 20). Si otro documento da una cifra distinta, manda esta. Las cifras de los informes RTF se refieren a la versión que revisó cada grupo y se conservan allí como históricas.

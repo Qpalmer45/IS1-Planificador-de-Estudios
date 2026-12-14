@@ -2,7 +2,7 @@
 
 **StudyPlan — Planificador de Estudios** es la denominación del producto. Usamos «StudyPlan» para referirnos a la aplicación y «Planificador de Estudios» para identificar el proyecto académico.
 
-**Estado al 8 de diciembre de 2026.** El Sprint 5 terminó el 1 de diciembre. El equipo prepara la entrega del 15 de diciembre durante el [Sprint Final](docs/Guia_Sprint_Final_IS1.pdf). El [índice de evidencias](docs/entrega-final/Indice-de-evidencias.md) reúne la documentación para la entrega.
+**Entrega final.** El 15 de diciembre era el objetivo interno del Sprint Final. La entrega oficial es el **18 de diciembre**, mediante una [release de GitHub](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/releases). El equipo aplazó el despliegue público; la aplicación se evalúa en local. Consulta el [cierre del Sprint Final](docs/entrega-final/Cierre-del-Sprint-Final.md) y el [índice de evidencias](docs/entrega-final/Indice-de-evidencias.md).
 
 ## Descripción
 
@@ -16,7 +16,7 @@ El objetivo del proyecto es crear un planificador de estudios capaz de generar a
 - Generar automáticamente planes de estudio personalizados.
 - Tener en cuenta clases, disponibilidad, exámenes y entregas.
 - Priorizar el estudio según las fechas límite, los exámenes y la prioridad y dificultad de cada asignatura.
-- Permitir modificar la planificación cuando sea necesario.
+- Permitir ajustar la franja, los bloqueos y las preferencias y volver a generar el plan. La edición de sesiones individuales queda fuera de esta entrega.
 
 ## Funcionalidades principales
 
@@ -25,7 +25,7 @@ El objetivo del proyecto es crear un planificador de estudios capaz de generar a
 - Introducción del horario semanal de clases y días no lectivos.
 - Generación automática del plan de estudio semanal.
 - Panel de recordatorios con antelación configurable por usuario.
-- Lista de To-Dos rápidos.
+- Lista de To-Dos rápidos con búsqueda parcial por título y filtro por estado.
 - Juegos para los descansos: ajedrez diario con reserva local, Sudoku, 2048 y Simon.
 
 ## Tecnologías
@@ -44,13 +44,11 @@ Pila tecnológica utilizada para la aplicación web:
 
 El proyecto se desarrolla utilizando **Scrum** con objetivos y fechas recogidos en los [backlogs de cada sprint](docs/sprint-backlogs/), organizando el trabajo mediante **GitHub Issues** y **GitHub Projects**.
 
-Flujo de trabajo:
-
-`Product Backlog → Sprint Backlog → To Do → In Progress → In Review → Completed`
+El [extracto público del tablero](docs/entrega-final/Extracto-del-tablero.md) resume el estado de las issues. Las columnas del tablero privado son `Product backlog → Sprint backlog → In Progress → In revision → Done`. `Done` incluye tanto historias terminadas como absorbidas.
 
 ## Product Backlog
 
-El Product Backlog está compuesto por las Historias de Usuario documentadas en el [catálogo de historias](docs/entrega-final/Historias-de-usuario.md) y vinculadas a las Issues de GitHub.
+El [Product Backlog](docs/Indice-backlog.md) reúne 48 historias: 21 terminadas, nueve absorbidas y 18 abiertas. El [catálogo](docs/entrega-final/Historias-de-usuario.md) indica los criterios de aceptación y enlaza las issues. El [anexo de alcance](docs/entrega-final/HU-fuera-de-la-entrega.md) documenta las 18 historias que quedan fuera.
 
 ## Equipo
 
@@ -62,38 +60,29 @@ El Product Backlog está compuesto por las Historias de Usuario documentadas en 
 
 ## Cómo poner en marcha la aplicación
 
-### Primera vez (Windows)
+**1. Preparar la carpeta.** En [Releases de GitHub](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/releases), elige la versión indicada en la entrega y descarga **Source code (zip)**. Descomprime el ZIP y abre una terminal en la carpeta que contiene `app.py` y `requirements.txt`. Para iniciar la aplicación solo hace falta **Python 3.10 o superior**; no hace falta instalar Node.js, abrir un IDE ni acceder a un servidor público.
 
-1. Instala **Python 3.10 o superior** y **Git**.
-2. Abre una terminal en la carpeta donde quieras guardar el proyecto y descárgalo:
+**2. Instalar las dependencias e iniciar la aplicación.** Ejecuta el bloque de tu sistema. Las dos primeras líneas solo hacen falta la primera vez en esa carpeta.
 
-   ```powershell
-   git clone https://github.com/Qpalmer45/IS1-Planificador-de-Estudios.git
-   cd IS1-Planificador-de-Estudios
-   ```
-
-3. Crea un entorno virtual e instala las dependencias:
-
-   ```powershell
-   py -m venv .venv
-   .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-   ```
-
-4. Arranca el servidor:
-
-   ```powershell
-   .\.venv\Scripts\python.exe app.py
-   ```
-
-5. Abre **http://127.0.0.1:5000** en el navegador. Para detener el servidor, pulsa **Ctrl + C** en la terminal.
-
-### Para abrirla otro día
-
-Abre la carpeta `IS1-Planificador-de-Estudios` en VS Code, abre la terminal y ejecuta:
+**Windows (PowerShell)**
 
 ```powershell
+py -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe app.py
 ```
+
+**macOS o Linux**
+
+```bash
+python3 -m venv .venv
+./.venv/bin/python -m pip install -r requirements.txt
+./.venv/bin/python app.py
+```
+
+**3. Abrir la aplicación.** Cuando la terminal muestre `Running on http://127.0.0.1:5000`, deja la terminal abierta y entra en [http://127.0.0.1:5000](http://127.0.0.1:5000) desde el navegador del mismo ordenador. La primera vez, crea una cuenta de prueba desde el formulario de registro. La base SQLite se crea en esa carpeta al arrancar; no hacen falta credenciales del equipo ni una base de datos externa. Desde Inicio se puede abrir To-Dos, Asignaturas, Horario o el Plan de Estudio.
+
+Para detener la aplicación pulsa **Ctrl+C** en la terminal. Si el puerto 5000 está ocupado, detén la otra instancia antes de volver a ejecutar el último comando. El [manual de instalación y uso](docs/tecnica/05-Manual-instalacion-y-uso.md) recoge instrucciones adicionales.
 
 ### Pruebas
 
@@ -161,7 +150,7 @@ La [RTF original del Grupo 5](docs/rtf/Informe_RTF_Planificador_de_Estudios_Grup
 - **Sprint 2 (Finalizado):**
   - **HU20 - Registro:** Creación de cuentas con hash seguro de contraseñas.
   - **HU21 - Inicio de sesión:** Autenticación con sesiones seguras y control de acceso.
-  - **HU27 - Lista de To-Dos:** Notas rápidas independientes con CRUD completo y filtros.
+  - **HU27 - Lista de To-Dos:** Primera versión de la lista de notas rápidas con CRUD. El filtro por estado y la búsqueda se incorporaron después.
   - **Dashboard:** Panel de inicio con barra de navegación, métricas y pestañas.
 - **Sprint 3 (Finalizado):**
   - **HU01 y HU23 - Gestión de asignaturas:** Creación, edición, borrado y apartado individual por materia.
@@ -174,15 +163,15 @@ La [RTF original del Grupo 5](docs/rtf/Informe_RTF_Planificador_de_Estudios_Grup
   - **HU26 - Temario por asignatura:** Gestión de temas pendientes dentro de cada materia.
   - **HU07 - Calendario semanal:** trasladada al Sprint 5.
 - **[Sprint 5](docs/sprint-backlogs/Sprint-5-Backlog.md) (finalizado, 17 de noviembre–1 de diciembre):** generación automática del plan semanal (HU06) y su vista de siete días (HU07), reparto por objetivos de asignatura (HU13), personalización visual y juegos para los descansos.
-- **Sprint Final (en curso):** seguimiento de las correcciones de las RTF, preparación de la memoria y [verificación de la versión candidata](docs/entrega-final/Verificacion-de-la-release.md). La ficha de cierre está pendiente.
-- **Alcance de la entrega:** las estadísticas de horas realmente estudiadas y las historias de accesibilidad excluidas se detallan en [HU fuera de la entrega](docs/entrega-final/HU-fuera-de-la-entrega.md).
+- **[Sprint Final](docs/entrega-final/Cierre-del-Sprint-Final.md):** búsqueda de To-Dos (HU27), distribución de métricas de Inicio (HU41), retirada de las tarjetas de módulos, seguimiento de RTF y memoria final. La verificación de la etiqueta y la publicación de la release se registran aparte.
+- **Alcance de la entrega:** [18 historias fuera de la entrega](docs/entrega-final/HU-fuera-de-la-entrega.md), incluida la disponibilidad recurrente por día, las estadísticas de horas realmente estudiadas y las mejoras específicas de accesibilidad.
 
 ## Estado actual y límites
 
 - Los parámetros, bloqueos y la vista previa del plan se conservan en `localStorage` del navegador; no se sincronizan entre dispositivos.
 - Todavía no se pueden completar sesiones, editar una sesión generada individualmente ni replanificar sesiones no realizadas.
 - Chess Puzzle API es la fuente principal del reto diario. Si falla o no devuelve cinco ejercicios válidos, Flask utiliza cinco puzzles locales de reserva. La prueba automatizada simula esta caída; no valida el proveedor en vivo.
-- `app.py` lee la clave de sesión de `FLASK_SECRET_KEY` (si falta, usa una aleatoria por arranque) y solo activa la depuración con `FLASK_DEBUG=1`. Para publicarla, seguir la [guía de despliegue](docs/DESPLIEGUE_GRATUITO.md).
+- `app.py` lee la clave de sesión de `FLASK_SECRET_KEY` (si falta, usa una aleatoria por proceso). La depuración está desactivada por defecto. La [guía de alojamiento](docs/DESPLIEGUE_GRATUITO.md) se conserva para un posible despliegue futuro.
 
 ## Contexto académico
 
