@@ -98,7 +98,7 @@ Si hay trabajo local pendiente, consérvalo antes de actualizar. Con el árbol l
 
 ### M-07 · Hacer verificables los requisitos no funcionales
 
-1. Abre [Requisitos y alcance](tecnica/01-Requisitos-y-alcance.md), sección 4. Para cada requisito redacta actividad, condiciones, métrica, umbral y procedimiento.
+1. Abre [Alcance y funcionalidades](tecnica/01-Alcance-y-funcionalidades.md), sección 4. Para cada criterio de calidad, indica la actividad, las condiciones, la métrica, el umbral y el procedimiento.
 2. Ejemplo para acordar con el PO: «Cuatro de cinco estudiantes nuevos generan su primer plan en menos de tres minutos sin ayuda». Para rendimiento fija volumen de tareas, entorno, número de repeticiones y umbral antes de medir.
 3. Ejecuta el protocolo con datos registrados. **Cierre:** otra persona puede repetirlo y decidir si el requisito se cumple. Una cifra propuesta sigue pendiente hasta su aceptación y medición.
 

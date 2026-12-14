@@ -4,7 +4,7 @@
 
 En esta carpeta dejamos los documentos que explican cómo está planteado el proyecto, qué partes funcionan actualmente y cómo ponerlo en marcha.
 
-1. [Requisitos y alcance](01-Requisitos-y-alcance.md): qué queremos conseguir y estado de los requisitos.
+1. [Alcance y funcionalidades](01-Alcance-y-funcionalidades.md): objetivo del producto, estado de las funcionalidades y criterios de calidad.
 2. [Arquitectura y diseño](02-Arquitectura-y-diseno.md): tecnologías, archivos y recorrido de una petición.
 3. [Base de datos](03-Base-de-datos.md): tablas SQLite y relaciones actuales.
 4. [API](04-API.md): rutas Flask, JSON, respuestas y errores.
