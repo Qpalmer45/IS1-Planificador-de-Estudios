@@ -1321,6 +1321,62 @@ La evolución detallada de las estimaciones, sus causas y la propuesta metodoló
 
 ### 2.6. Product Backlog
 
+Nuestro Product Backlog son las issues del repositorio. Empezó con 20 historias y terminó con 48 identificadores, aunque no todos son funcionalidades distintas: nueve acabaron absorbidos por otra historia. Las fechas de este apartado son las de creación y cierre de las issues y las de los commits que cambiaron las fichas. La lista completa, con estado, prioridad y dependencias, está en el [índice del backlog](../Indice-backlog.md).
+
+#### Cuándo entró cada historia
+
+| Fecha | Historias | Por qué entraron |
+| --- | --- | --- |
+| 30 sep. (Sprint 1) | HU01 a HU20 | Primera definición del producto: asignaturas, exámenes, tareas, disponibilidad, generación del plan, seguimiento y cuentas de usuario. |
+| 6 oct. (Sprint 2) | HU21 a HU27 | Separamos el inicio de sesión del registro, que estaban juntos en HU20. Añadimos el apartado de cada asignatura, el temario, la lista de To-Dos y tres historias de estadísticas. |
+| 2 nov. (Sprint 3) | HU28 y HU29 | Con la lista de To-Dos ya en uso, echamos en falta filtrarla y buscar en ella. |
+| 10 nov. (Sprint 4) | HU30 a HU39 | Hasta entonces no había ninguna historia de accesibilidad. Entraron seis, junto con la exportación de datos y dos mejoras para no perder cambios por error. |
+| 21 y 22 nov. (Sprint 5) | HU40 a HU44 | Surgieron al usar la aplicación: modo oscuro, aprovechar el ancho de la pantalla, recuperar la contraseña y el reto de ajedrez para los descansos. |
+| 23 y 24 nov. (Sprint 5) | HU45 a HU48 | Sudoku, 2048 y Simon completaron los juegos para los descansos. HU48, el ranking entre amigos, entró como propuesta. |
+
+#### Qué historias cambiaron y por qué
+
+El problema principal del backlog inicial fueron las historias repetidas. El 19 de octubre Antonio lo avisó en la issue [#31](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/issues/31): teníamos las estadísticas repartidas en cuatro historias, y HU09 pedía mostrar las horas de cada sesión cuando un calendario sin horas no sirve de nada. Tardamos en hacerle caso. Las primeras duplicadas se cerraron el 10 de noviembre y la última, HU09, el 8 de diciembre.
+
+| Fecha | Cambio | Motivo |
+| --- | --- | --- |
+| 6 oct. | HU20 se divide en HU20 y HU21 | Registrarse e iniciar sesión se podían desarrollar y probar por separado. |
+| 10 nov. | HU22, HU24 y HU25 pasan a HU18 | Eran datos de una misma pantalla de estadísticas. |
+| 10 nov. | HU08 pasa a HU06 | Ordenar por prioridad es parte de lo que hace el generador del plan. |
+| 17 nov. | HU03 pasa a HU04 | Los exámenes se gestionan en el mismo sitio que las tareas y entregas. La issue cambió de título y la ficha se unificó el [23 de noviembre](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/dff440d7f6995cdb2512e068b87cea654e7769a8). |
+| 21 nov. | HU42 se cierra el mismo día que se crea | Repetía lo que ya pedían HU06, HU07 y HU11. |
+| 24 nov. | El ranking pasa de HU55 a HU48 | Se había numerado con el número de su issue, [#55](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/issues/55). Le dimos el identificador que le tocaba. |
+| 27 nov. | HU28 y HU29 pasan a HU27 | El filtro y la búsqueda actúan sobre la misma lista. La estimación de HU27 subió de [1 a 3 días](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/f7ab848ce331f7abffdf4c027e7f09ac36b56096). |
+| 8 dic. | HU09 pasa a HU07 | Las horas de inicio y fin son un criterio de aceptación del calendario. |
+| 8 dic. | HU02 y HU41 se reabren | Se habían dado por cerradas y, al repasar los criterios, faltaba algo en cada una: la disponibilidad que se repite cada semana en HU02 y la distribución a 768 px en HU41. |
+
+Estos cambios también nos enseñaron a fijarnos en qué se había aceptado exactamente. HU27 se terminó en el Sprint 2 como una lista sencilla. Al absorber HU29 pasó a pedir también una búsqueda que no hemos implementado, así que hoy está a medias aunque lo entregado en octubre siga funcionando.
+
+#### Qué historias salieron hacia los sprints
+
+| Sprint | Historias seleccionadas | Qué volvió al backlog |
+| --- | --- | --- |
+| [Sprint 1](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/wiki/Sprint-1) | Ninguna: el trabajo fue escribir el propio backlog | — |
+| [Sprint 2](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/wiki/Sprint-2) | HU01, HU20, HU21, HU23 y HU27 | HU01 y HU23 |
+| [Sprint 3](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/wiki/Sprint-3) | HU01 y HU23 | — |
+| [Sprint 4](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/wiki/Sprint-4) | HU04, HU05, HU07, HU12, HU19 y HU26 | HU07 |
+| [Sprint 5](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/wiki/Sprint-5) | HU06, HU07, HU13, HU16, HU40, HU41 y HU44 a HU47 | HU41, al reabrirse el 8 de diciembre |
+
+No todo siguió ese camino. El filtro de To-Dos (HU28) se terminó el 3 de noviembre y los descansos entre sesiones (HU11) se hicieron con el generador, sin que ninguna de las dos apareciera en un Sprint Backlog. Con los minijuegos ocurrió algo parecido: las issues de HU45 a HU47 se crearon el 24 de noviembre, un día después de subir el código.
+
+#### Cómo queda el backlog al cierre
+
+| Situación | Número | Historias |
+| --- | ---: | --- |
+| Terminadas | 19 | HU01, HU04 a HU07, HU11 a HU13, HU16, HU19 a HU21, HU23, HU26, HU40 y HU44 a HU47 |
+| Incompletas | 2 | HU27 (falta la búsqueda) y HU41 (falta ajustar la vista a 768 px) |
+| Absorbidas | 9 | HU03, HU08, HU09, HU22, HU24, HU25, HU28, HU29 y HU42 |
+| Sin implementar | 18 | HU02, HU10, HU14, HU15, HU17, HU18, HU30 a HU39, HU43 y HU48 |
+
+Entre las 18 pendientes hay motivos distintos. HU10, HU14 y HU15 necesitan guardar cada sesión de estudio en la base de datos, algo que hoy no hacemos, y HU18 depende de ellas para contar horas estudiadas de verdad. Las de accesibilidad (HU30 a HU35) se quedaron fuera por falta de tiempo y por cómo nos organizamos, como explicamos en [historias fuera de la entrega](HU-fuera-de-la-entrega.md). HU43 requiere un servicio de correo, y HU48 habría que dividirla antes de poder planificarla.
+
+Mirándolo ahora, añadimos historias con más facilidad de la que revisábamos las que ya teníamos. Las diez del 10 de noviembre siguen sin hacerse, y en el Sprint 5 entraron cuatro minijuegos mientras HU02, que es más importante para el planificador, seguía pendiente. En otro proyecto revisaríamos los duplicados antes de cada planning y no meteríamos una historia nueva en un sprint sin compararla antes con las prioritarias que siguen esperando.
+
 ### 2.7. Sprint Backlog
 
 #### Sprint 1 — Sprint Backlog
