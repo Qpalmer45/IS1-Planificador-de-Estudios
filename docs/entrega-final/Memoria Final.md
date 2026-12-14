@@ -1163,6 +1163,14 @@ Durante este Sprint se han implementado las historias de usuario HU01 y HU23 sob
   * **Problemas con las Historias de Usuario (definición, *overlap* y dependencias):** Durante la revisión del backlog y la RTF se detectaron historias con definiciones ambiguas, solapamientos funcionales (*overlap*, como HU03 absorbida por HU04, HU08/HU42 absorbidas por HU06/HU07 o HU22/HU24/HU25 absorbidas por HU18) y dependencias cruzadas que vulneraban el criterio *Independent* de INVEST, exigiendo reestructurar y depurar el catálogo.
 * **Próximos pasos:** continuar con el desarrollo de la aplicación web, revisar la documentación de la wiki, y solucionar los problemas propuestos en la RTF.
 
+#### Sprint Final
+
+> Balance a partir de las evidencias del Sprint Final. No consta un acta de aceptación del Product Owner; este texto no sustituye a la review formal.
+
+* **Logros alcanzados:** se cerraron la búsqueda por título de To-Dos combinada con el filtro de estado (**HU27**) y el ajuste de las métricas de Inicio a dos columnas a 768 px (**HU41**). Los cambios se integraron en [`dbb464c`](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/dbb464c9c267b4e22e73d20352a8ed7e6fcfd97f), con **219 pruebas de Python y 171 de Jest** registradas para esa revisión. Inicio conserva el resumen del plan aunque se retiraron las tarjetas de módulos. Dejamos la aplicación preparada para evaluarse en local, ya que el equipo decidió aplazar el alojamiento público.
+* **Problemas encontrados:** la búsqueda se había incorporado al alcance de HU27 antes de estar disponible en la aplicación, y el ajuste de HU41 requería comprobar el ancho intermedio de 768 px. También quedaron comprobaciones de las RTF por cerrar, diferenciadas en el [seguimiento de hallazgos](../rtf/Seguimiento.md).
+* **Próximos pasos:** registrar las pruebas de la versión etiquetada y mantener visibles las historias fuera de alcance y las verificaciones pendientes. El [balance del Sprint Final](Cierre-del-Sprint-Final.md) reúne la evidencia del incremento.
+
 #### Cómo evolucionó el resultado de los sprints
 
 | Sprint | HU terminadas | HU que pasaron al siguiente | Pruebas al cierre |
@@ -1256,6 +1264,19 @@ Se han producido problemas sobre todo con las RTF (tanto las redactadas como las
 
 **A tener en cuenta para futuros Sprints**  
 Acercándonos ya al final del proyecto, nos queda pulir completamente nuestra metodología de trabajo y revisar que todo lo que tenemos está hecho de manera correcta con ayuda de las RTFs que nos hicieron los demás grupos.
+
+#### Sprint Final
+
+> Balance retrospectivo basado en el seguimiento del sprint. No consta un acta separada de la retrospectiva de cierre.
+
+**Puntos que salieron bien**  
+Las RTF nos ayudaron a convertir observaciones generales en comprobaciones concretas. En HU27 verificamos cómo se combinan la búsqueda y el estado; en HU41 comprobamos un ancho en el que el problema se podía reproducir. Enlazar esos casos con el backlog y la memoria hizo más fácil explicar por qué se dio por terminado cada cambio.
+
+**Problemas encontrados**  
+Algunas fichas y documentos quedaron desactualizados mientras cambiaba la aplicación. Eso obligó a volver sobre el catálogo y los anexos durante el cierre. Tampoco todos los cambios pasaron por una revisión de otra persona: la integración de G5-08 quedó registrada como excepción, con sus pruebas. Los resultados de una revisión anterior no acreditan por sí solos la versión que se entregará.
+
+**A tener en cuenta para futuros sprints**  
+Proponemos que, antes de mover una historia a `Done`, otra persona repita el caso de aceptación que quedaba pendiente y deje en la issue el resultado y el commit probado. Si no puede hacerse, dejaremos la comprobación como pendiente o registraremos explícitamente la excepción.
 
 #### Cómo evolucionó nuestra forma de trabajar
 

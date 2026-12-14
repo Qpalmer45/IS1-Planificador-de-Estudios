@@ -94,6 +94,15 @@ Lo que mejor funcionó fue ajustar el backlog a lo que realmente podíamos hacer
 
 Lo que no conseguimos resolver del todo fue el reparto del trabajo a lo largo del sprint: casi siempre arrancábamos despacio y acumulábamos tareas al final. Tampoco llegamos a aplicar la revisión del código por otro compañero que pedía nuestra Definition of Done. Y las RTF del Sprint 5 nos costaron más de lo esperado, tanto hacerlas como coordinarnos con los otros grupos.
 
-## Sprint Final · cierre documental
+## Sprint Final
 
-La memoria conserva las retrospectivas de los cinco primeros sprints y sus conclusiones. No se presenta aquí una retrospectiva de cierre que no conste en el registro. Las incidencias, excepciones a la revisión por pares y verificaciones del Sprint Final se pueden consultar en el [seguimiento de las RTF](../rtf/Seguimiento.md) y en la [verificación de la release](Verificacion-de-la-release.md).
+> Balance retrospectivo basado en el seguimiento del sprint. No consta un acta separada de la retrospectiva de cierre.
+
+**Puntos que salieron bien**  
+Las RTF nos ayudaron a convertir observaciones generales en comprobaciones concretas. En HU27 verificamos cómo se combinan la búsqueda y el estado; en HU41 comprobamos un ancho en el que el problema se podía reproducir. Enlazar esos casos con el backlog y la memoria hizo más fácil explicar por qué se dio por terminado cada cambio.
+
+**Problemas encontrados**  
+Algunas fichas y documentos quedaron desactualizados mientras cambiaba la aplicación. Eso obligó a volver sobre el catálogo y los anexos durante el cierre. Tampoco todos los cambios pasaron por una revisión de otra persona: la integración de G5-08 quedó registrada como excepción, con sus pruebas. Los resultados de una revisión anterior no acreditan por sí solos la versión que se entregará.
+
+**A tener en cuenta para futuros sprints**  
+Proponemos que, antes de mover una historia a `Done`, otra persona repita el caso de aceptación que quedaba pendiente y deje en la issue el resultado y el commit probado. Si no puede hacerse, dejaremos la comprobación como pendiente o registraremos explícitamente la excepción.

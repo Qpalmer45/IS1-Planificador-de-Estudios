@@ -136,6 +136,10 @@ En el Sprint 3 aprendimos de eso y elegimos menos trabajo: terminamos lo pendien
 
 En los Sprints 4 y 5 se nota el cambio: cinco historias en el Sprint 4 y la parte más difícil del proyecto, el plan semanal automático, en el Sprint 5. No todo mejoró: en el Sprint 4 todavía se nos quedó HU07 sin terminar por dedicar más tiempo del previsto al horario de clases. En el Sprint 5, además, las RTF nos hicieron ver que algunas historias estaban duplicadas o mal definidas, algo que en las reviews anteriores no habíamos detectado.
 
-## Sprint Final · seguimiento de la entrega
+## Sprint Final
 
-La Memoria Final documenta el cierre de HU27 (búsqueda por título y por estado) y HU41 (distribución de las métricas de Inicio) el 14 de diciembre, la retirada del catálogo de módulos de Inicio y el arranque en local. El [seguimiento de las RTF](../rtf/Seguimiento.md) distingue correcciones verificadas de comprobaciones todavía pendientes. La decisión fue no desplegar en un servidor por el momento; la entrega se hace con una release en GitHub. Este resumen no sustituye al acta de la review de cierre.
+> Balance a partir de las evidencias del Sprint Final. No consta un acta de aceptación del Product Owner; este texto no sustituye a la review formal.
+
+* **Logros alcanzados:** se cerraron la búsqueda por título de To-Dos combinada con el filtro de estado (**HU27**) y el ajuste de las métricas de Inicio a dos columnas a 768 px (**HU41**). Los cambios se integraron en [`dbb464c`](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/dbb464c9c267b4e22e73d20352a8ed7e6fcfd97f), con **219 pruebas de Python y 171 de Jest** registradas para esa revisión. Inicio conserva el resumen del plan aunque se retiraron las tarjetas de módulos. Dejamos la aplicación preparada para evaluarse en local, ya que el equipo decidió aplazar el alojamiento público.
+* **Problemas encontrados:** la búsqueda se había incorporado al alcance de HU27 antes de estar disponible en la aplicación, y el ajuste de HU41 requería comprobar el ancho intermedio de 768 px. También quedaron comprobaciones de las RTF por cerrar, diferenciadas en el [seguimiento de hallazgos](../rtf/Seguimiento.md).
+* **Próximos pasos:** registrar las pruebas de la versión etiquetada y mantener visibles las historias fuera de alcance y las verificaciones pendientes. El [balance del Sprint Final](Cierre-del-Sprint-Final.md) reúne la evidencia del incremento.
