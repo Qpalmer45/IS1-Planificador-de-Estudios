@@ -2553,6 +2553,8 @@ Preparé el [guion de defensa](https://github.com/Qpalmer45/IS1-Planificador-de-
 
 - **Organización de la documentación para la entrega.** Organicé los documentos de Scrum, las revisiones técnicas y los materiales de apoyo en carpetas. Preparé un [índice de documentación](../README.md) que explica qué hay en cada una y qué no es necesario revisar por separado, y actualicé los enlaces sin cambiar el código ni las pruebas.
 
+- **Publicación de la release Provisional.** El 14 de diciembre publiqué en GitHub una [versión de prueba de StudyPlan](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/releases/tag/provisional) con la etiqueta `provisional`, apuntando al commit `e0a6861`. La marqué como *pre-release* para distinguirla de la entrega oficial. Adjunté el [ZIP limpio](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/releases/download/provisional/StudyPlan-Provisional.zip), preparado con ayuda de ChatGPT, y dejé indicado en las notas que hay que usar ese fichero en lugar del ZIP automático de GitHub. El paquete se comprobó desde una extracción sin base de datos en Linux: arranque, registro, inicio de sesión y guardado de un To-Do, además de 219 pruebas de Python y 171 de Jest superadas.
+
 ##### Redacción y montaje de la memoria final
 
 Empecé incorporando al documento los apartados del enunciado. Después trabajé con los materiales que ya teníamos en la wiki y con los textos de mis compañeros. Mi parte consistió en reunirlos, contrastar las versiones y completar los puntos en los que faltaba explicar una decisión o aportar una evidencia. [Estructura inicial de la memoria](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/dd8fa62)
