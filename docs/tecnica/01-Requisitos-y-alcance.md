@@ -1,10 +1,12 @@
-# Requisitos y alcance de la aplicación
+# Alcance y funcionalidades de la aplicación
 
-## 1. Para qué estamos haciendo el proyecto
+Este documento recoge el alcance funcional de StudyPlan y su relación con las historias de usuario del [Product Backlog](../Indice-backlog.md). Distingue las funcionalidades implementadas, las parcialmente desarrolladas y aquellas que permanecen pendientes.
 
-En IS1 estamos desarrollando un planificador web de estudios. La idea es que un estudiante pueda introducir sus asignaturas, clases, exámenes, entregas y disponibilidad, y que la aplicación le ayude a repartir el tiempo sin tener que montar el horario desde cero.
+Durante los sprints, el equipo fue concretando las necesidades del producto mediante las historias de usuario, sus criterios de aceptación y las decisiones tomadas en los eventos de Scrum. El Product Backlog es la referencia para organizar y priorizar el trabajo. Este documento resume las funcionalidades y los criterios de calidad de la entrega final.
 
-El producto final que tenemos en mente es más amplio que la versión que hay ahora. Por eso separamos **lo que ya existe en el código** de **lo que sigue pendiente en el backlog**. Este documento no sustituye las historias de usuario de GitHub: las ordena para que sea más fácil entender el alcance.
+## 1. Objetivo del producto
+
+StudyPlan ayuda al estudiante a distribuir su tiempo de estudio a lo largo de la semana a partir de sus asignaturas, clases, exámenes, entregas y disponibilidad.
 
 ## 2. Usuarios y funcionamiento general
 
@@ -12,29 +14,34 @@ El usuario principal es un estudiante que necesita organizar su tiempo de estudi
 
 Recorrido disponible: crear una cuenta → añadir asignaturas, temas, clases, tareas y exámenes → configurar la franja diaria y generar una vista previa del plan semanal → consultar recordatorios. También hay To-Dos rápidos, bloqueos puntuales del plan, escudos deportivos y un reto diario de ajedrez.
 
-## 3. Requisitos funcionales
+## 3. Funcionalidades y relación con el Product Backlog
 
-| ID | Requisito | HU | Situación |
-|---|---|---|---|
-| RF01 | Registrar una cuenta con correo y contraseña | HU20 | Implementado |
-| RF02 | Iniciar/cerrar sesión y consultar usuario actual | HU21 | Implementado |
-| RF03 | Crear, consultar, editar, completar y borrar To-Dos rápidos | HU27 | Implementado |
-| RF04 | Crear, listar, consultar, renombrar y eliminar asignaturas propias | HU01, HU23 | Implementado |
-| RF05 | Configurar la disponibilidad de estudio y los días no lectivos | HU02, HU05, HU06 | Parcial. El generador permite una franja general y respeta los días no lectivos. Falta guardar franjas recurrentes distintas para cada día de la semana (HU02). |
-| RF06 | Registrar clases y considerarlas ocupadas | HU05 | Implementado |
-| RF07 | Guardar tareas, entregas y exámenes con fechas y estimación | HU03, HU04 | Implementado; un examen se asocia a una asignatura |
-| RF08 | Generar y mostrar sesiones de una semana | HU06, HU07, HU09 | Implementado como vista previa; las sesiones no se guardan en SQLite |
-| RF09 | Ponderar fechas próximas, dificultad y prioridad | HU08, HU12, HU13 | Implementado en el planificador |
-| RF10 | Configurar descansos y modificar sesiones manualmente | HU10, HU11 | Parcial: se configuran descansos y se regenera el plan; no hay edición individual de sesiones |
-| RF11 | Marcar sesiones realizadas y replanificar las no realizadas | HU14, HU15 | Pendiente; no hay sesiones persistidas |
-| RF12 | Consultar estadísticas de estudio y seguimiento semanal | HU18, HU22, HU24, HU25 | Parcial: hay métricas del panel, no un historial de sesiones estudiadas |
-| RF13 | Gestionar temario y preferencias por asignatura | HU16, HU26 | Implementado: temas, dificultad, prioridad y objetivo semanal |
-| RF14 | Importar horarios por imagen y recibir recordatorios | HU17, HU19 | Parcial: hay recordatorios configurables; no hay importación por imagen |
-| RF15 | Buscar y filtrar To-Dos rápidos | HU27 (absorbe HU28 y HU29) | Implementado. Se puede combinar la búsqueda parcial por título, sin distinguir mayúsculas, con el filtro de estado. |
+| Historias de usuario | Funcionalidad | Situación |
+|---|---|---|
+| HU20 | Registrar una cuenta con correo y contraseña | Implementada |
+| HU21 | Iniciar y cerrar sesión y consultar la cuenta activa | Implementada |
+| HU27 (incluye HU28 y HU29) | Crear, consultar, editar, completar, borrar, buscar y filtrar To-Dos rápidos | Implementada. La búsqueda parcial por título admite mayúsculas y minúsculas y se combina con el filtro de estado. |
+| HU01, HU23 | Crear, listar, consultar, renombrar y eliminar asignaturas propias | Implementada |
+| HU02, HU05, HU06 | Configurar la disponibilidad de estudio y los días no lectivos | Parcial. El generador permite una franja general y respeta los días no lectivos. Falta guardar franjas recurrentes distintas para cada día de la semana (HU02). |
+| HU05 | Registrar clases y reservar esos intervalos en el horario | Implementada |
+| HU04 (incluye HU03) | Registrar tareas, entregas y exámenes con sus fechas | Implementada. Las tareas y entregas tienen una estimación de tiempo. Cada examen se asocia a una asignatura. |
+| HU06, HU07 (incluye HU09) | Generar y mostrar sesiones de una semana | Implementada como vista previa. Las sesiones no se guardan en SQLite. |
+| HU06 (incluye HU08), HU12, HU13 | Repartir el tiempo según los plazos, la dificultad, la prioridad y los objetivos semanales | Implementada |
+| HU11 | Configurar descansos y regenerar el plan | Implementada |
+| HU10 | Editar sesiones individuales | Pendiente |
+| HU14, HU15 | Marcar sesiones realizadas y replanificar las pendientes | Pendiente. Requiere conservar cada sesión y su estado. |
+| HU18 (incluye HU22, HU24 y HU25) | Consultar estadísticas del tiempo realmente estudiado | Pendiente. El panel muestra métricas de planificación, pero todavía no hay un historial de sesiones realizadas. |
+| HU26 | Gestionar el temario de cada asignatura | Implementada |
+| HU12, HU13 | Configurar dificultad, prioridad y objetivo semanal por asignatura | Implementada |
+| HU16 | Elegir la duración preferida de las sesiones y la franja de concentración | Implementada |
+| HU17 | Importar horarios desde una imagen | Pendiente |
+| HU19 | Configurar recordatorios de entregas y exámenes | Implementada |
 
-En las historias originales están las descripciones, el valor, las estimaciones y los criterios de aceptación: [Historias de usuario](../entrega-final/Historias-de-usuario.md). Para el refinamiento INVEST tenemos [este análisis](../Analisis-INVEST-Historias-de-Usuario.md).
+El [catálogo de historias de usuario](../entrega-final/Historias-de-usuario.md) recoge las descripciones, el valor, las estimaciones y los criterios de aceptación. El [análisis INVEST](../Analisis-INVEST-Historias-de-Usuario.md) explica las decisiones de refinamiento.
 
-## 4. Requisitos no funcionales que debemos cuidar
+<a id="4-requisitos-no-funcionales-que-debemos-cuidar"></a>
+
+## 4. Criterios de calidad del producto
 
 - **Privacidad:** los datos privados se consultan y modifican usando la identidad de la sesión; ninguna petición debe permitir trabajar con datos ajenos.
 - **Seguridad de contraseñas:** no almacenar contraseñas en texto plano, sino su hash.
@@ -43,16 +50,16 @@ En las historias originales están las descripciones, el valor, las estimaciones
 - **Facilidad de uso:** formularios comprensibles y mensajes que ayuden a corregir un error.
 - **Mantenibilidad:** nombres claros, documentación coherente con el código y pruebas para la lógica importante.
 
-### Criterios de verificación de los requisitos no funcionales
+### Verificación de los criterios de calidad
 
-| ID | Requisito | Umbral de aceptación | Comprobación |
+| ID | Criterio de calidad | Umbral de aceptación | Comprobación |
 |---|---|---|---|
-| RNF01 | Privacidad | Cero lecturas o modificaciones de datos ajenos en los casos de aislamiento entre cuentas. | Ejecutar las pruebas con dos cuentas y comprobar los datos de ambas. |
-| RNF02 | Seguridad de contraseñas | El 100 % de las cuentas de prueba creadas por registro guarda un hash de la contraseña. | Revisar en SQLite los registros de cuentas ficticias y validar cada hash con su contraseña de prueba. |
-| RNF03 | Persistencia | Se conservan todos los datos guardados en el caso de prueba. | Comparar asignaturas, tareas y preferencias antes y después de cerrar sesión, reiniciar la aplicación y volver a entrar. |
-| RNF04 | Validación | Cero respuestas HTTP 500 en los casos de entrada inválida de las pruebas. | Revisar los códigos de respuesta y los mensajes de error de esos casos. |
-| RNF05 | Usabilidad | Cero solapamientos o desbordamientos horizontales en el panel principal a 375, 430, 768, 1366 y 1920 px. | Revisar cada anchura en modo claro y oscuro. |
-| RNF06 | Mantenibilidad | Cero fallos en las pruebas automatizadas y al menos un 90 % de cobertura de sentencias de Python. | Ejecutar Python y Jest y medir la cobertura de Python sobre la misma versión. |
+| CQ01 | Privacidad | Cero lecturas o modificaciones de datos ajenos en los casos de aislamiento entre cuentas. | Ejecutar las pruebas con dos cuentas y comprobar los datos de ambas. |
+| CQ02 | Seguridad de contraseñas | El 100 % de las cuentas de prueba creadas por registro guarda un hash de la contraseña. | Revisar en SQLite los registros de cuentas ficticias y validar cada hash con su contraseña de prueba. |
+| CQ03 | Persistencia | Se conservan todos los datos guardados en el caso de prueba. | Comparar asignaturas, tareas y preferencias antes y después de cerrar sesión, reiniciar la aplicación y volver a entrar. |
+| CQ04 | Validación | Cero respuestas HTTP 500 en los casos de entrada inválida de las pruebas. | Revisar los códigos de respuesta y los mensajes de error de esos casos. |
+| CQ05 | Usabilidad | Cero solapamientos o desbordamientos horizontales en el panel principal a 375, 430, 768, 1366 y 1920 px. | Revisar cada anchura en modo claro y oscuro. |
+| CQ06 | Mantenibilidad | Cero fallos en las pruebas automatizadas y al menos un 90 % de cobertura de sentencias de Python. | Ejecutar Python y Jest y medir la cobertura de Python sobre la misma versión. |
 
 Estos umbrales se fijan en el refinamiento final del 14/12/2026. Para acreditar su cumplimiento se debe identificar la versión comprobada en el [registro de pruebas](../../tests/README.md#resultados-registrados). Las mediciones anteriores solo describen la versión en que se obtuvieron.
 
@@ -64,6 +71,8 @@ Los objetivos semanales de asignaturas y actividades compiten por las franjas co
 
 La importación de horarios desde imágenes y las estadísticas basadas en un historial real de estudio siguen pendientes. Los To-Dos rápidos (HU27) son independientes de las tareas, entregas y exámenes planificables (HU04).
 
-## 6. Cómo se validarán los requisitos
+## 6. Verificación de las funcionalidades
 
-Cada requisito debe relacionarse con una HU y pruebas o demostración de aceptación. El 23 de noviembre de 2026, tras corregir los flujos de reparto y tareas/entregas, `npm.cmd run test:all` pasó con 157 pruebas Jest y 178 pruebas Python. La integración externa de ajedrez y escudos no se prueba en vivo; la documentación de pruebas recoge otras limitaciones.
+Para comprobar cada funcionalidad, el equipo contrasta el comportamiento de la aplicación con los criterios de aceptación de la historia correspondiente. La [tabla de trazabilidad](../entrega-final/04-Codigo-y-pruebas.md#trazabilidad-entre-historias-y-pruebas) relaciona las historias entregadas con las pruebas y sus resultados.
+
+El 23 de noviembre de 2026, tras corregir los flujos de reparto y tareas/entregas, `npm.cmd run test:all` pasó con 157 pruebas Jest y 178 pruebas Python. La integración externa de ajedrez y escudos no se prueba en vivo; la documentación de pruebas recoge otras limitaciones.
