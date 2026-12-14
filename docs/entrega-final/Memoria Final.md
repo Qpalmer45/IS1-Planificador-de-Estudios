@@ -2628,6 +2628,8 @@ Amplié mi ficha con casos concretos de objetivos semanales, exámenes, bloqueos
 
 Detallé también mi trabajo documental por sprint: la propuesta inicial y el tablero, la guía del prototipo de To-Dos, las primeras páginas de la wiki, el registro de pruebas y pendientes del Sprint 3, los documentos técnicos y el análisis INVEST, y los seguimientos de interfaz, minijuegos y evidencias del Sprint 5. En cada caso distinguí lo incorporado de lo verificado y mantuve separada mi documentación del desarrollo realizado por otros compañeros. [Detalle documental por sprints](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/43bff0c1149fc100e02ba77a4b3f46187ace8863)
 
+Contrasté el historial de los récords de los minijuegos y corregí la ficha de Pablo para respetar su autoría exacta: él añadió el mejor tiempo de Sudoku, la puntuación máxima de 2048 y la visualización y actualización del récord de Simon, cuyo guardado ya existía antes; después incorporó la animación al superar una marca. [Corrección de autoría](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/dfe5ed9e54fc58b439c2808e8d4ac7949b88d1d3)
+
 Dejé constancia de mi participación en la decisión conjunta de aplazar el alojamiento público, distinguiéndola de la entrega del proyecto mediante una release de GitHub y conservando la guía de despliegue como referencia futura. [Decisión compartida sobre el despliegue](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/2acc8772f973f9492fd40f8c435d10990b4bd8f5)
 
 ##### Documentación para quienes continuaban el desarrollo
