@@ -71,26 +71,31 @@
 
 ## 3. Conclusiones del refinamiento INVEST
 
-1. **Eliminación de duplicidades mediante consolidación:** Siete historias (`HU03`, `HU08`, `HU09`, `HU22`, `HU24`, `HU25` y `HU42`) se han absorbido formalmente en sus historias contenedoras (`HU04`, `HU06`, `HU07` y `HU18`), evitando estimaciones dobles y criterios contradictorios.
-2. **Desacoplamiento entre configuración y motor:** Las reglas de planificación (`HU02`, `HU05`, `HU11`, `HU12`, `HU13` y `HU16`) se especifican y prueban como configuración persistente por usuario, mientras que el cálculo de horarios y resolución de conflictos se concentra en `HU06`.
+De las 48 historias, 30 cumplen los seis criterios y 9 tienen algún criterio condicionado. Las otras 9 se integraron en historias existentes y se evalúan dentro de ellas. De las 21 historias entregadas, solo `HU06` mantiene un criterio condicionado, la independencia (apartado 4.4).
+
+1. **Historias absorbidas.** `HU03` se integró en `HU04`, `HU08` en `HU06`, `HU09` en `HU07` y `HU22`, `HU24` y `HU25` en `HU18`. El filtro de `HU28` y la búsqueda de `HU29` se entregaron dentro de `HU27`. `HU42` duplicaba funciones de `HU06`, `HU07` y `HU11`. Cada función se estima una sola vez.
+2. **Configuración y motor.** `HU05`, `HU11`, `HU12`, `HU13` y `HU16` aportan datos que ajustan el cálculo de `HU06`. Las franjas recurrentes por día de `HU02` siguen pendientes.
 3. **Control de tamaño (`Small`) en ampliaciones recientes:** Los tres minijuegos incorporados en *Juegos mentales* (`Sudoku diario`, `2048` y `Simon`) se separaron de `HU44` en historias independientes (`HU45`–`HU47`). Del mismo modo, `HU48` (`#55`) queda marcada para subdividirse en tres historias atómicas antes de planificarse.
-4. **Criterios verificables (`Testable`) homogéneos:** Todas las historias vigentes incluyen escenarios de éxito, validación de entradas inválidas o límites, comportamiento ante estados vacíos y aislamiento estricto de datos por cuenta autenticada.
+4. **Criterios verificables.** La columna T indica si se puede comprobar el comportamiento esperado. El resultado de las pruebas de las historias entregadas se recoge en la [tabla de trazabilidad](entrega-final/04-Codigo-y-pruebas.md#trazabilidad-entre-historias-y-pruebas).
 
-# 4. Plan de resolución para los criterios condicionados (`△`)
+## 4. Refinamiento de las historias con criterios condicionados (`△`)
 
-En un backlog evolutivo estructurado por incrementos verticales (*vertical slicing*), la presencia puntual de criterios marcados como condicionados (`△`) responde a dependencias funcionales naturales entre entregas o a incertidumbres técnicas acotadas, y no a defectos estructurales del producto. Para llevar el 100 % de las historias pendientes al cumplimiento pleno de **INVEST** antes de comprometerlas en futuros sprints, se establecen tres estrategias de resolución:
+Ocho historias abiertas requieren refinamiento antes de planificarlas. Los apartados 4.1 a 4.3 describen propuestas de trabajo futuro. El apartado 4.4 explica la valoración de `HU06`, ya entregada.
 
-### 4.1. Desacoplamiento mediante contratos de datos (`HU10`, `HU14`, `HU15`, `HU18`, `HU28`, `HU29`, `HU38`, `HU43`)
-Las extensiones funcionales sobre entidades ya existentes —como filtrar (`HU28`), buscar (`HU29`) o deshacer el borrado (`HU38`) sobre la lista de To-Dos (`HU27`), así como gestionar el ciclo de vida de las sesiones persistidas (`HU10`, `HU14`, `HU15`, `HU18`) o restablecer contraseñas (`HU43`)— mantienen una dependencia secuencial respecto a su entidad base, pero **carecen de bloqueos mutuos o dependencias circulares** entre sí.
-- **Acción correctiva:** Cada historia se desarrolla y verifica de forma autónoma frente a un contrato de datos explícito en SQLite mediante datos de prueba aislados (*fixtures* y *mocks*), permitiendo que distintos miembros del equipo trabajen en paralelo sobre ellas una vez disponible la entidad base.
+### 4.1. Dependencias funcionales
+
+- **Sesiones de estudio.** Para editar una sesión (`HU10`) o registrar su estado (`HU14`) hay que poder identificarla y conservarla. La replanificación (`HU15`) y las estadísticas (`HU18`) necesitan además los estados registrados por `HU14`.
+- **Funciones sobre datos existentes.** Deshacer un borrado (`HU38`) requiere una tarea rápida de `HU27`. La recuperación de contraseña (`HU43`) utiliza las cuentas y el acceso de `HU20` y `HU21`. Estas funciones de base ya se entregaron.
+
+Para probar cada cambio por separado se pueden preparar cuentas, tareas y sesiones de ejemplo. Así se comprueba cada criterio sin repetir el flujo completo. Las dependencias funcionales siguen siendo relevantes al integrar el cambio.
 
 ### 4.2. Reducción de incertidumbre técnica mediante *Spikes* (`HU17`, `HU43`)
 Las historias `HU17` (importación del horario mediante imagen) y `HU43` (recuperación segura de contraseña) presentan el criterio **Estimable (`E`)** condicionado únicamente por la elección previa de componentes externos (librería de reconocimiento óptico OCR en `HU17` y proveedor de envío de correo SMTP en `HU43`).
-- **Acción correctiva:** Antes de incorporar cada historia a un sprint, se ejecuta una tarea técnica exploratoria acotada en tiempo (*Spike* de 4 horas) para validar la librería OCR sobre capturas reales de horarios académicos y definir la configuración SMTP mediante variables de entorno, consolidando así una estimación definitiva.
+- **Acción correctiva:** Antes de incorporar cada historia a un sprint, se propone ejecutar una tarea técnica exploratoria acotada en tiempo (*Spike* de 4 horas) para validar la librería OCR sobre capturas reales de horarios académicos y definir la configuración SMTP mediante variables de entorno, y revisar las estimaciones con los resultados.
 
 ### 4.3. Subdivisión de historias compuestas en entregas atómicas (`HU48` / Issue #55)
 La propuesta `HU48` (*Ranking privado de horas reales de estudio con amigos*) agrupa tres capacidades funcionales de distinta naturaleza que exceden el tamaño recomendable para un único sprint (`Small`) y dificultan su estimación conjunta (`Estimable`).
-- **Acción correctiva:** Antes de su planificación, se descompone en tres historias independientes con valor propio para el usuario:
+- **Acción correctiva:** Se propone separar tres incrementos antes de planificar la historia. Los dos primeros pueden desarrollarse en paralelo. La clasificación necesita tanto las amistades aceptadas como los tiempos registrados.
   1. **Gestión de amistades entre usuarios:** Envío, aceptación y rechazo de solicitudes de amistad entre cuentas registradas (1,5 días).
   2. **Registro cronometrado de sesiones reales de estudio:** Cronómetro con control de pausas que persiste el tiempo efectivo estudiado en SQLite, aportando valor individual al estudiante con independencia de la red social (2 días).
   3. **Ranking privado entre amigos:** Clasificación semanal, mensual y acumulada calculada en servidor exclusivamente entre amistades aceptadas con consentimiento activo de privacidad (1,5 días).
