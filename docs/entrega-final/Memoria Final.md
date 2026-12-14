@@ -2261,6 +2261,30 @@ También recurrí a ChatGPT para entender qué había que observar al probar un 
 
 En la RTF de UniMovil fui jefe de revisión y registrador. ChatGPT me ayudó con la revisión del código y a redactar algunas observaciones del informe. Al revisar el borrador vi que la parte técnica tenía demasiado peso, así que pedí que se diera prioridad a la documentación de gestión. También fijé el alcance en los sprints 1 a 9 porque el 10 seguía abierto. En la reunión repasamos los hallazgos con el grupo de UniMovil y dejé constancia de los acuerdos en el acta. [Acta de la revisión](../rtf/Acta_RTF_UniMovil_Grupo-6.md) · [Informe documental de UniMovil](../rtf/RTF_UniMovil_Revision_Documental.pdf)
 
+#### Antonio Bucciarelli Imbrondone
+
+Durante el desarrollo del proyecto utilicé principalmente ChatGPT y Gemini. Al principio recurrí a estas herramientas sobre todo para el desarrollo del código, ya que tenía conocimientos de programación, pero poca experiencia trabajando con una aplicación web en la que tuviese que conectar el frontend con un servidor Flask y una base de datos SQLite.
+
+Uno de los primeros problemas que tuve que resolver fue la incorporación del registro y el inicio de sesión de los usuarios. Hasta ese momento, la aplicación disponía de una lista de To-Dos, pero al introducir las cuentas necesitábamos que cada usuario tuviera acceso únicamente a sus propias tareas. Utilicé la IA para ayudarme a entender cómo gestionar las sesiones en Flask, cómo relacionar las tareas con el identificador de cada usuario y cómo modificar las peticiones que se realizaban desde JavaScript. A partir de esas propuestas fui adaptando el código a la estructura que ya teníamos en el proyecto.
+
+Una de las cosas que aprendí durante este proceso fue la importancia de comprobar qué ocurría cuando intervenían varios usuarios. Podía registrarme, iniciar sesión y crear una tarea correctamente, pero eso todavía no demostraba que otra cuenta no pudiera acceder a ella. Para comprobarlo incorporé pruebas que simulaban dos usuarios distintos y verificaban que cada uno pudiera consultar y modificar únicamente sus propios To-Dos.
+
+[Implementación de la autenticación](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/677152c) · [Integración y pruebas de HU20, HU21 y HU27](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/ec77360)
+
+Más adelante también utilicé la IA como apoyo para desarrollar las historias relacionadas con la dificultad y la prioridad de las asignaturas (HU12) y las preferencias de estudio (HU16). En esta última surgían situaciones que no eran tan evidentes cuando redactamos la historia. Por ejemplo, si un estudiante indicaba que prefería estudiar por la tarde y tenía libre de 13:00 a 16:00, necesitábamos decidir cómo aprovechar ese intervalo sin perder la hora disponible antes de las 14:00. Este tipo de situaciones me sirvió para concretar mejor lo que esperaba del algoritmo y plantear pruebas que permitieran comprobar su comportamiento.
+
+[Desarrollo de HU12](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/ae5c930) · [Priorización de franjas de concentración](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/f8981dc)
+
+Durante las últimas semanas del proyecto, el uso que hice de la IA cambió bastante. Empecé a utilizar ChatGPT con acceso al repositorio de GitHub para revisar la documentación, contrastar las historias de usuario con el código desarrollado y localizar contradicciones entre las issues, el Product Backlog y la memoria final.
+
+Un ejemplo fue la revisión de las historias relacionadas con los To-Dos. Al analizar HU27, HU28 y HU29 vimos que el filtrado por estado y la búsqueda por título podían recogerse como criterios de aceptación de la misma funcionalidad. Posteriormente, al revisar la implementación, también detectamos que todavía quedaba por completar la búsqueda por título, por lo que fue necesario modificar el código y añadir sus correspondientes pruebas antes de considerar terminada la funcionalidad.
+
+[Consolidación de las historias](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/f7ab848) · [Implementación de la búsqueda y sus pruebas](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/dbb464c)
+
+Por último, utilicé ChatGPT para revisar las observaciones recibidas en las revisiones técnicas formales y comparar la documentación que habíamos elaborado con las instrucciones de la entrega final. En varias ocasiones tuve que pedirle que volviera a comprobar sus propuestas porque algunas conclusiones no coincidían con el estado real del repositorio. Esto me hizo darme cuenta de que, cuanto más contexto proporcionaba y más concretas eran las instrucciones, más útiles resultaban las respuestas. También aprendí que una propuesta podía estar bien redactada y, aun así, describir incorrectamente lo que habíamos desarrollado.
+
+[Revisión de los requisitos y las RTF](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/361c757) · [Actualización del análisis INVEST](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/605d320)
+
 #### Yong Sheng Zhou Zhou
 
 Utilicé Copilot, Gemini y Claude para preparar primeras versiones de código, entender funciones y depurar errores. Cuando una operación pasaba por varios ficheros, les daba el fragmento y les pedía que siguieran el dato desde la pantalla hasta SQLite. Después repasaba la función con esa explicación delante. Si un comentario decía que ya se había validado un dato, buscaba la condición concreta que lo comprobaba antes de dejar el comentario en el código.
@@ -2402,7 +2426,7 @@ También documenté una parte de la entrega que al trabajar en local apenas se v
 
 En conjunto, participé en definir qué se iba a entregar, convertirlo en trabajo que pudiera seguir el equipo, desarrollar una parte importante de la aplicación y dejar constancia de cómo se probó. Mi aportación al Planificador no se limita al código del motor ni a la redacción final: empezó al montar el proyecto y las historias, pasó por los incrementos de cada sprint y continuó con las revisiones y la preparación de la entrega.
 
-### 7.2. Antonio Bucciarelli Imbrondone — Desarrollo y revisión del backlog
+### 7.2. Antonio Bucciarelli Imbrondone — Desarrollo, pruebas, refinamiento del Product Backlog y revisiones técnicas
 
 #### Sprint 1
 
@@ -2415,6 +2439,12 @@ El 18 de octubre revisé en la wiki la documentación del primer sprint.
 En el Sprint 2 me ocupé de un cambio que afectaba a toda la aplicación. Hasta entonces bastaba con enseñar una lista de To-Dos. Al introducir cuentas, había que saber a quién pertenecía cada tarea. Implementé el registro, el inicio de sesión y la gestión de la sesión en Flask. Modifiqué el esquema de datos y la API para asociar los To-Dos con su usuario. Preparé también las pantallas de registro y acceso para que ese recorrido pudiera hacerse desde el navegador. [Cuentas y API de To-Dos](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/677152cfe88277dec94be61d2bd4626bb205d6b5) · [Formulario de registro](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/0b8d8baf6de9dc4238078b3ef18cafa0a4f35cda)
 
 Al registrar una cuenta, Flask guardaba el hash de la contraseña y dejaba el identificador de usuario en la sesión. Ese mismo identificador se utilizaba al crear una tarea y al consultar la lista. Así se podía seguir un recorrido completo: registrarse, crear un pendiente, salir y recuperar la lista al volver a entrar. También distinguí dos errores que requerían mensajes diferentes en el formulario. Intentar registrarse con un correo ya utilizado devolvía un conflicto, mientras que intentar entrar con credenciales incorrectas devolvía un error de autenticación. [Implementación de ambos casos](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/677152cfe88277dec94be61d2bd4626bb205d6b5)
+
+**Primeras pruebas de autenticación y aislamiento de datos.** Junto con la implementación del registro, el inicio de sesión y la integración de los To-Dos, incorporé pruebas unitarias utilizando `unittest` y el cliente de pruebas de Flask. Comprobé el registro correcto de una cuenta, el rechazo de correos duplicados, las validaciones del formulario, el inicio de sesión con credenciales correctas e incorrectas y la protección de las rutas que requerían autenticación. También preparé pruebas para crear, consultar, modificar y eliminar tareas rápidas. Una de las comprobaciones más importantes consistió en utilizar dos clientes diferentes para verificar que las tareas creadas desde una cuenta no estuvieran disponibles para la otra.
+
+Con estos cambios quedaron integradas las primeras funcionalidades de autenticación y gestión de tareas rápidas, sobre las que posteriormente se fueron incorporando el resto de las funcionalidades personalizadas de la aplicación.
+
+[Integración de HU20, HU21 y HU27 y primeras pruebas](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/ec77360)
 
 En la documentación del arranque dejé indicado hasta dónde habíamos llegado. Ya estaban definidos el objetivo, el alcance y la tecnología, pero aún quedaban por verificar las pruebas y reunir las evidencias de las reuniones. El siguiente paso que anoté fue concreto: conectar las primeras vistas con la API de Flask. Esa anotación permite entender por qué la autenticación y los To-Dos aparecen juntos en el incremento siguiente.
 
@@ -2436,11 +2466,25 @@ Comprobé también el paso de esta información al planificador. Que la etiqueta
 
 En el Sprint 5 añadí otra decisión del estudiante mediante la HU16. Si indicaba que se concentraba mejor en una franja concreta, el planificador debía favorecer los huecos de esa franja. Implementé esa priorización y escribí pruebas tanto para la API y el motor como para el recorrido de preferencias en la interfaz. [Prioridad de los huecos](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/f8981dc929d481a325e89547035162e18dbaa673) · [Pruebas de API](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/37ec89651bf34849b24bec80f4d8bd8b98efb638) · [Prueba del formulario](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/69fb4e619adaa58f96202183f76062c805bf3305)
 
-Revisé el catálogo historia por historia para aclarar los criterios y evitar que el mismo trabajo figurara varias veces. Un ejemplo fue la incorporación de HU28 y HU29 a HU27, que también reflejé en el análisis INVEST. [Consolidación de HU27](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/f7ab848ce331f7abffdf4c027e7f09ac36b56096)
-
 **Qué ocurre cuando un hueco abarca dos franjas.** Al llevar las preferencias al motor apareció un caso que el formulario por sí solo no resolvía. Si alguien prefería estudiar por la tarde y tenía libre de 13:00 a 16:00, parte de ese hueco pertenecía a la mañana. Separé el tramo a partir de las 14:00 para que el motor pudiera aprovechar primero las dos horas de tarde y conservar el resto del hueco para el reparto cuando correspondiera. Para quien no eligiera franja dejé el orden cronológico. Las sesiones asignadas se volvían a ordenar por hora al mostrarse. [División de huecos y orden de las sesiones](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/f8981dc929d481a325e89547035162e18dbaa673)
 
 **Del formulario al horario.** Probé por separado qué recibía una cuenta sin preferencias guardadas, qué ocurría al actualizar una elección anterior y qué recuperaba el generador al volver a entrar. En el navegador comprobé que la franja seleccionada viajara con la petición de generar el plan. En la API cubrí duraciones inferiores a 15 minutos, superiores a 240 y entradas como decimales o texto. Así pudimos distinguir un fallo al guardar la preferencia de otro que solo apareciera al generar la semana. [Casos de la API](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/37ec89651bf34849b24bec80f4d8bd8b98efb638) · [Recorrido de preferencias en Jest](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/69fb4e619adaa58f96202183f76062c805bf3305)
+
+**Revisión y refinamiento del Product Backlog.** Durante la última parte del sprint dediqué una parte importante de mi trabajo a revisar las historias de usuario que habíamos ido incorporando al proyecto. Al leerlas conjuntamente encontré diferencias en la terminología, funcionalidades que aparecían descritas en varias historias y criterios de aceptación que necesitaban concretarse para poder comprobarlos.
+
+Empecé por establecer definiciones comunes para conceptos como las sesiones de estudio, las tareas, las entregas y los exámenes. Después revisé las historias individualmente, ajustando su descripción, sus criterios de aceptación y la relación que mantenían con otras funcionalidades del sistema. También participé en la incorporación y revisión de las historias que ampliaron el catálogo hasta HU48.
+
+Una de las decisiones que tomé durante este proceso fue integrar el registro de exámenes de HU03 dentro de HU04. También revisé la relación entre la generación automática del horario y su visualización, así como las historias relacionadas con el seguimiento del estudio. En el caso de los To-Dos, incorporé el filtrado y la búsqueda de HU28 y HU29 como criterios de aceptación de HU27, evitando mantener estimaciones independientes para funcionalidades que formaban parte de la misma lista.
+
+Reflejé estas decisiones en el análisis INVEST y revisé las evidencias asociadas a las historias para que pudiera distinguirse qué funcionalidades estaban desarrolladas, cuáles seguían pendientes y cuáles habían quedado integradas en otras historias.
+
+[Definiciones comunes](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/e6f62f7) · [Consolidación de HU03](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/dff440d) · [Incorporación de HU48](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/9ef3397) · [Revisión de criterios y evidencias](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/c281f6c)
+
+**Revisiones técnicas formales.** Participé junto con Pablo Hernández y Andrés Fernández en la revisión técnica formal del proyecto Buscador de Sombras. Revisamos la documentación de la wiki y el código disponible en el repositorio, contrastando las historias de usuario y sus criterios de aceptación con las funcionalidades desarrolladas. También examinamos la documentación de los sprints y el seguimiento de riesgos para identificar aquellos aspectos que necesitaban evidencias adicionales.
+
+En cuanto a las revisiones que recibimos sobre nuestro propio proyecto, participé en la preparación y actualización de las actas de los grupos 4 y 5 y en la elaboración de la guía de correcciones correspondiente al Grupo 5. Este trabajo permitió organizar las observaciones recibidas y dejar documentada la respuesta del equipo ante los problemas señalados.
+
+[Guía de correcciones del Grupo 5](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/fa52c41) · [Documentación del Grupo 4](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/47c7d6e) · [Actualización del acta del Grupo 5](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/3b8ae8a)
 
 **Qué versión se enseñó en cada sprint.** Para el seguimiento de la RTF reconstruí una tabla con las fechas de cierre, el commit de referencia y los cambios incorporados en los cuatro primeros sprints. Anoté aparte las ediciones de la wiki y las issues abiertas en cada periodo. El 30 de noviembre el quinto incremento seguía en curso, así que identifiqué su referencia como provisional. Esto permitía que otro integrante localizara, por ejemplo, la versión disponible al cerrar el Sprint 4 sin confundirla con las correcciones que entraron después. [Reconstrucción de las líneas base](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/187e0a9c689100af8895b81fa450a506bc0142bd)
 
@@ -2457,6 +2501,34 @@ Otro punto de la revisión afectaba a cómo describíamos la independencia de HU
 **Dos historias con decisiones de cierre distintas.** Al actualizar las fichas de HU41 y HU46 dejé constancia de la versión y los tamaños de pantalla revisados en Chromium. En HU41 los módulos cabían sin solaparse en móvil, tableta y escritorio, pero había un detalle a 768 píxeles: las métricas aparecían en tres columnas y el criterio de aceptación pedía dos. Registré el ancho exacto y lo que faltaba repetir, y la historia quedó en revisión. Para HU46, el juego 2048, documenté qué se había comprobado con teclado y controles táctiles, además de la fusión de fichas, el reinicio, la persistencia y el récord. En ese caso las evidencias sí permitían reflejar el cierre en la ficha y en el tablero. [Comprobaciones y estado de ambas historias](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/7fe09af)
 
 Al justificar el alcance final expliqué también por qué editar sesiones, marcarlas como completadas y replanificar las pendientes seguían abiertas. Las tres dependen de qué información conservamos de una semana a la siguiente. Editar una sesión presupone que podemos recuperar esa sesión concreta; replanificar presupone, además, que sabemos cuáles siguen pendientes. Dejé esa relación escrita junto a la decisión del equipo sobre las funciones que ya estaban integradas. Es una valoración hecha durante el cierre, y así quedó fechada en el documento. [Decisión de alcance de la entrega](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/73873c5)
+
+**Corrección de la distribución del panel principal (HU41).** En una primera comprobación detecté que, a 768 píxeles de anchura, las métricas del panel principal se distribuían en tres columnas cuando el criterio de aceptación establecía dos. Por este motivo mantuve la historia en revisión hasta resolver la diferencia.
+
+El 14 de diciembre modifiqué las reglas de distribución de las métricas y actualicé las pruebas correspondientes. Comprobé el resultado en Chromium utilizando los modos claro y oscuro, con anchuras de 375, 430, 768, 1366 y 1920 píxeles. La distribución final mostraba una, dos o cuatro columnas según el espacio disponible, sin solapamientos ni desbordamientos horizontales. Una vez comprobado el resultado, actualicé el estado de la historia y sus evidencias.
+
+**Finalización de la búsqueda y el filtrado de To-Dos (HU27).** Durante la revisión final de las historias comprobé que la búsqueda por título, que habíamos incorporado documentalmente a HU27, todavía necesitaba completarse en la aplicación. Implementé la búsqueda parcial sin distinguir entre mayúsculas y minúsculas y permití combinarla con los filtros de tareas pendientes y completadas.
+
+Añadí pruebas en Jest para comprobar situaciones concretas. Por ejemplo, si el usuario seleccionaba las tareas completadas y después realizaba una búsqueda, al borrar el texto debía seguir viendo únicamente las tareas completadas. También comprobé que apareciera un mensaje cuando no hubiese coincidencias y que desapareciera al introducir una búsqueda válida. Otra comprobación consistió en verificar que estas operaciones de filtrado no generaran peticiones innecesarias al servidor.
+
+Tras incorporar los cambios de HU27 y HU41, la ejecución conjunta de las pruebas registró 219 pruebas de Python y 171 de Jest superadas.
+
+[Implementación y pruebas de HU27 y HU41](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/dbb464c)
+
+**Revisión definitiva del alcance y las historias de usuario.** Durante el cierre del proyecto volví a contrastar las 48 historias de usuario con las issues de GitHub, el Product Backlog, la documentación técnica y la memoria final. Revisé las descripciones y los estados de las historias, actualicé las evidencias disponibles y documenté las razones por las que determinadas funcionalidades habían quedado fuera de la entrega.
+
+El resultado de esta revisión permitió distinguir 21 historias terminadas, 9 absorbidas y 18 abiertas. Entre otras decisiones, aclaré la situación de HU02, ya que disponer de una franja horaria general no equivalía a permitir que el usuario configurase una disponibilidad diferente para cada día de la semana.
+
+También actualicé el análisis INVEST para que recogiera las últimas modificaciones del catálogo. Revisé las dependencias funcionales, las incertidumbres relacionadas con la estimación y las historias que necesitaban dividirse antes de abordarse en futuros sprints. Finalmente, incorporé a la memoria el apartado 2.2.1 con los resultados de la evaluación y un enlace al análisis completo.
+
+[Revisión de las 48 historias](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/94f0192) · [Actualización de INVEST](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/605d320) · [Incorporación a la memoria](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/d005d30)
+
+**Seguimiento de las correcciones y requisitos de calidad.** En la última revisión de los hallazgos de los grupos 4 y 5 contrasté las observaciones que seguían pendientes con las modificaciones incorporadas al repositorio. Revisé la correspondencia entre las cifras de pruebas, la documentación de las historias entregadas y las evidencias disponibles en la Wiki y en la memoria.
+
+Para responder a la observación sobre los requisitos no funcionales, incorporé seis criterios medibles relacionados con la privacidad, la seguridad de las contraseñas, la persistencia, la validación de entradas, la usabilidad y la mantenibilidad. Para cada uno indiqué la condición que debía cumplirse y la forma de comprobarla.
+
+También aclaré la denominación de StudyPlan, documenté la personalización del avatar como una mejora adicional y amplié la explicación sobre el seguimiento de riesgos y la interpretación de las contribuciones individuales. Finalmente, actualicé el registro de las RTF, diferenciando los hallazgos que ya disponían de evidencia suficiente de aquellos que todavía requerían una comprobación o confirmación del equipo.
+
+[Actualización de los requisitos y seguimiento de las RTF](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/361c757)
 
 ### 7.3. Yong Sheng Zhou Zhou — Scrum Master y desarrollo
 
