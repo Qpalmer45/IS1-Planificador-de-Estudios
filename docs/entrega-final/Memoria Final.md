@@ -46,6 +46,20 @@ Las duraciones se calcularon a partir de las fechas registradas. El Sprint 2 dur
 
 [Wiki](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/wiki/Home)
 
+#### Cómo nos coordinamos
+
+Somos cinco y coincidimos en clase, así que muchas decisiones se tomaron hablando. Los Daily Scrum eran conversaciones cortas entre clases o de camino a otra facultad, no reuniones fijas. Cuando no coincidíamos usábamos el grupo de WhatsApp para decir qué llevaba cada uno, avisar de errores y preguntar dudas.
+
+| Herramienta | Para qué la usamos |
+| --- | --- |
+| WhatsApp | Contacto entre reuniones, avisos de errores y acuerdos rápidos. |
+| GitHub Issues | Una ficha por historia de usuario y por cada error que queríamos dejar registrado. |
+| GitHub Projects | Ver en qué columna estaba cada historia: por hacer, en progreso, en revisión o completada. |
+| Wiki de GitHub | Planning, review y retrospectiva de cada sprint. |
+| Repositorio (Git) | Código, pruebas y documentación. |
+
+El punto débil fue que lo hablado en persona o por WhatsApp no siempre se pasó a GitHub. Al preparar esta memoria tuvimos que reconstruir algunas decisiones a partir de commits y fechas de issues. En el apartado [2.8](#28-descripción-del-contenido-del-repositorio-en-github) contamos con más detalle cómo usamos cada función de GitHub.
+
 #### Definición de «Terminado» (Definition of Done)
 
 Una historia de usuario del Planificador de Estudios se considera terminada cuando cumple todos los criterios aplicables de esta lista.
