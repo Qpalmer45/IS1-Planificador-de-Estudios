@@ -101,6 +101,14 @@ Para garantizar la coherencia funcional y el cumplimiento de los criterios **INV
 
 * **Independencia y trazabilidad (INVEST):** Aunque las funcionalidades siguen un flujo lógico de datos (gestión de cuenta $\rightarrow$ asignaturas y restricciones $\rightarrow$ motor de planificación $\rightarrow$ visualización y seguimiento), cada historia se especifica y verifica de forma autocontenida mediante datos de prueba aislados, evitando mezclar criterios de aceptación entre historias distintas.
 
+#### 2.2.1. Evaluación de las historias mediante INVEST
+
+Durante el refinamiento del Product Backlog revisamos las 48 historias de usuario con los criterios INVEST. Esta revisión nos ayudó a detectar dependencias, evitar estimaciones duplicadas y decidir qué historias convenía dividir antes de planificarlas.
+
+De las 48 historias, **30 cumplen los seis criterios**, **9 tienen algún criterio condicionado** y **9 se integraron en otras historias**. Por ejemplo, incorporamos el filtro por estado (HU28) y la búsqueda por título (HU29) a la lista de tareas rápidas (HU27). Así, la estimación de HU27 incluye ambas funciones.
+
+De las 21 historias entregadas, solo HU06 presenta independencia parcial. Para generar sesiones de estudio, el planificador necesita una asignatura, una tarea planificable o una entrega planificable. Esta dependencia está documentada en el [análisis INVEST de las historias de usuario](../Analisis-INVEST-Historias-de-Usuario.md), que recoge la evaluación de cada historia y las propuestas de refinamiento para las que siguen abiertas.
+
 #### HU01 — Gestión de asignaturas
 
 - **Issue:** [Issue #1](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/issues/1)
