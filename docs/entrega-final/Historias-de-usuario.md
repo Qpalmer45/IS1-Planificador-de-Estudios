@@ -1,6 +1,6 @@
 # Historias de usuario
 
-Catálogo correspondiente al [apartado 2.2 de la Memoria Final](Memoria%20Final.md#22-historias-de-usuario). El [análisis INVEST](../Analisis-INVEST-Historias-de-Usuario.md) recoge la evaluación de las 48 historias; el [índice del backlog](../Indice-backlog.md) distingue las entregadas, absorbidas y abiertas.
+Catálogo correspondiente al [apartado 2.2 de la Memoria Final](Memoria%20Final.md#22-historias-de-usuario). El [análisis INVEST](../scrum/Analisis-INVEST-Historias-de-Usuario.md) recoge la evaluación de las 48 historias; el [índice del backlog](../scrum/Indice-backlog.md) distingue las entregadas, absorbidas y abiertas.
 
 [Wiki](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/wiki/Historias_de_usuarios.md)
 
@@ -29,7 +29,7 @@ Durante el refinamiento del Product Backlog revisamos las 48 historias de usuari
 
 De las 48 historias, **30 cumplen los seis criterios**, **9 tienen algún criterio condicionado** y **9 se integraron en otras historias**. Por ejemplo, incorporamos el filtro por estado (HU28) y la búsqueda por título (HU29) a la lista de tareas rápidas (HU27). Así, la estimación de HU27 incluye ambas funciones.
 
-De las 21 historias entregadas, solo HU06 presenta independencia parcial. Para generar sesiones de estudio, el planificador necesita una asignatura, una tarea planificable o una entrega planificable. Esta dependencia está documentada en el [análisis INVEST de las historias de usuario](../Analisis-INVEST-Historias-de-Usuario.md), que recoge la evaluación de cada historia y las propuestas de refinamiento para las que siguen abiertas.
+De las 21 historias entregadas, solo HU06 presenta independencia parcial. Para generar sesiones de estudio, el planificador necesita una asignatura, una tarea planificable o una entrega planificable. Esta dependencia está documentada en el [análisis INVEST de las historias de usuario](../scrum/Analisis-INVEST-Historias-de-Usuario.md), que recoge la evaluación de cada historia y las propuestas de refinamiento para las que siguen abiertas.
 
 ## HU01 — Gestión de asignaturas
 

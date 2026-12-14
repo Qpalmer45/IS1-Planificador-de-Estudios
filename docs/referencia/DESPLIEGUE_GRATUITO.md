@@ -1,7 +1,7 @@
 # Despliegue gratuito del Planificador de Estudios (IS1)
 
 **Fecha de revisión:** 4 de diciembre de 2026  
-**Estado para la entrega final:** alojamiento público aplazado por decisión del equipo. Esta guía se conserva como referencia para una publicación futura. La entrega se realiza mediante una release de GitHub y se prueba con el [arranque local de la memoria](entrega-final/Memoria%20Final.md#cómo-ejecutar-studyplan-en-local).
+**Estado para la entrega final:** alojamiento público aplazado por decisión del equipo. Esta guía se conserva como referencia para una publicación futura. La entrega se realiza mediante una release de GitHub y se prueba con el [arranque local de la memoria](../entrega-final/Memoria%20Final.md#cómo-ejecutar-studyplan-en-local).
 **Repositorio:** https://github.com/Qpalmer45/IS1-Planificador-de-Estudios  
 **Rama:** `main`.
 

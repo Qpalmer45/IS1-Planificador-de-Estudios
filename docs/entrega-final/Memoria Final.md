@@ -2,7 +2,7 @@
 
 **Para la evaluación:** [Abrir la app](#cómo-ejecutar-studyplan-en-local) · [Ver qué se entregó](Cierre-del-Sprint-Final.md) · [Ver las pruebas](#5-código) · [Ver las aportaciones](#7-descripción-del-trabajo-realizado-por-cada-miembro-del-grupo)
 
-[Extracto público del tablero con enlaces a issues](Extracto-del-tablero.md).
+[Extracto público del tablero con enlaces a issues](Extracto-del-tablero.md) · [Índice de la documentación por carpetas](../README.md).
 
 ## 1. Introducción
 
@@ -111,7 +111,7 @@ Durante el refinamiento del Product Backlog revisamos las 48 historias de usuari
 
 De las 48 historias, **30 cumplen los seis criterios**, **9 tienen algún criterio condicionado** y **9 se integraron en otras historias**. Por ejemplo, incorporamos el filtro por estado (HU28) y la búsqueda por título (HU29) a la lista de tareas rápidas (HU27). Así, la estimación de HU27 incluye ambas funciones.
 
-De las 21 historias entregadas, solo HU06 presenta independencia parcial. Para generar sesiones de estudio, el planificador necesita una asignatura, una tarea planificable o una entrega planificable. Esta dependencia está documentada en el [análisis INVEST de las historias de usuario](../Analisis-INVEST-Historias-de-Usuario.md), que recoge la evaluación de cada historia y las propuestas de refinamiento para las que siguen abiertas.
+De las 21 historias entregadas, solo HU06 presenta independencia parcial. Para generar sesiones de estudio, el planificador necesita una asignatura, una tarea planificable o una entrega planificable. Esta dependencia está documentada en el [análisis INVEST de las historias de usuario](../scrum/Analisis-INVEST-Historias-de-Usuario.md), que recoge la evaluación de cada historia y las propuestas de refinamiento para las que siguen abiertas.
 
 #### HU01 — Gestión de asignaturas
 
@@ -1372,7 +1372,7 @@ La evolución detallada de las estimaciones, sus causas y la propuesta metodoló
 
 ### 2.6. Product Backlog
 
-Nuestro Product Backlog son las issues del repositorio. Empezó con 20 historias y terminó con 48 identificadores, aunque no todos son funcionalidades distintas: nueve acabaron absorbidos por otra historia. Las fechas de este apartado son las de creación y cierre de las issues y las de los commits que cambiaron las fichas. La lista completa, con estado, prioridad y dependencias, está en el [índice del backlog](../Indice-backlog.md).
+Nuestro Product Backlog son las issues del repositorio. Empezó con 20 historias y terminó con 48 identificadores, aunque no todos son funcionalidades distintas: nueve acabaron absorbidos por otra historia. Las fechas de este apartado son las de creación y cierre de las issues y las de los commits que cambiaron las fichas. La lista completa, con estado, prioridad y dependencias, está en el [índice del backlog](../scrum/Indice-backlog.md).
 
 #### Cuándo entró cada historia
 
@@ -1761,7 +1761,7 @@ Según la Wiki, el sprint logró implementar el núcleo de generación y visuali
 - HU40/HU41: tema visual y aprovechamiento del espacio.
 - HU44–HU47: minijuegos incluidos en el alcance del sprint.
 
-**Limitaciones a registrar:** el plan permanece como vista previa en `localStorage`; no se gestionan sesiones individuales persistentes en SQLite (HU10/HU14/HU15). La API externa de ajedrez puede fallar; existe fallback. El [índice del backlog](../Indice-backlog.md), cuya foto es del 25/11, precede al cierre de Sprint 5 y contiene estados que deben revisarse frente a las fichas/Issues actuales.
+**Limitaciones a registrar:** el plan permanece como vista previa en `localStorage`; no se gestionan sesiones individuales persistentes en SQLite (HU10/HU14/HU15). La API externa de ajedrez puede fallar; existe fallback. El [índice del backlog](../scrum/Indice-backlog.md), cuya foto es del 25/11, precede al cierre de Sprint 5 y contiene estados que deben revisarse frente a las fichas/Issues actuales.
 
 ##### Riesgos y control de calidad
 | Riesgo | Medida |
@@ -1842,7 +1842,7 @@ HU07, el calendario semanal, ilustra cómo leer los documentos juntos. Aparece e
 
 El [README](../../README.md) explica cómo poner en marcha la aplicación. [app.py](../../app.py) es el punto de entrada de Flask, [backend](../../backend) reúne los módulos del servidor y [planificador.py](../../planificador.py) contiene la lógica de reparto de las sesiones. Para seguir una acción desde el navegador se pueden consultar las plantillas en [templates](../../templates) y el JavaScript y los estilos en [static](../../static). Los casos automatizados de Python y JavaScript están en [tests](../../tests), y la [documentación técnica](../tecnica) amplía la información sobre la aplicación y su API.
 
-Los materiales de las revisiones técnicas se consultan también fuera de la carpeta de entrega final. En [docs](..) figuran las actas de las revisiones recibidas de los grupos [4](../Acta_RTF_Planificador_de_Estudios_Grupo-4.md) y [5](../Acta_RTF_Planificador_de_Estudios_Grupo-5.md), además de las guías de corrección. La carpeta [rtf](../rtf) reúne los informes de revisión y el [registro de seguimiento](../rtf/Seguimiento.md), donde se puede comprobar el estado de cada hallazgo.
+Los materiales de las revisiones técnicas se consultan también fuera de la carpeta de entrega final. En [docs](..) figuran las actas de las revisiones recibidas de los grupos [4](../rtf/Acta_RTF_Planificador_de_Estudios_Grupo-4.md) y [5](../rtf/Acta_RTF_Planificador_de_Estudios_Grupo-5.md), además de las guías de corrección. La carpeta [rtf](../rtf) reúne los informes de revisión y el [registro de seguimiento](../rtf/Seguimiento.md), donde se puede comprobar el estado de cada hallazgo.
 
 ## 3. Otras tareas de gestión del proyecto
 
@@ -2113,9 +2113,9 @@ UniMovil incorporó las correcciones y documentó su verificación en el [PR #91
 
 #### RTF que recibimos y acciones correctivas
 
-**Grupo 4.** Están el [informe recibido](../Informe-RTF-Planificador-de-Estudios.pdf) y el [acta de la reunión del 30/11](../Acta_RTF_Planificador_de_Estudios_Grupo-4.md). (Falta confirmar y adjuntar la versión firmada del acta, si existe; la copia disponible indica que la firma quedó pendiente.)
+**Grupo 4.** Están el [informe recibido](../Informe-RTF-Planificador-de-Estudios.pdf) y el [acta de la reunión del 30/11](../rtf/Acta_RTF_Planificador_de_Estudios_Grupo-4.md). (Falta confirmar y adjuntar la versión firmada del acta, si existe; la copia disponible indica que la firma quedó pendiente.)
 
-**Grupo 5 (22/11; contraste y reunión del 30/11).** Ya está incorporado el [informe original](../rtf/Informe_RTF_Planificador_de_Estudios_Grupo-5.pdf), emitido por el Grupo RENFE-IS-1 sobre el commit `4e14f3a` y la wiki a 17/11. Registra 31 hallazgos (1 crítico, 14 importantes y 16 leves) y recomienda rechazar esa versión y repetir una revisión breve de los problemas críticos e importantes una vez corregidos. El informe deja pendientes los datos de jefatura, registro, fecha y duración de la reunión. El [acta del 30/11](../Acta_RTF_Planificador_de_Estudios_Grupo-5.md) documenta las respuestas del equipo al contrastar la versión `1654226`, pero sigue siendo un borrador con posturas pendientes de ratificación y sin firmas. La [guía de correcciones](../Guia-correcciones-RTF-Planificador_Grupo-5.md) detalla las acciones y comprobaciones. Falta confirmar si existe un acta definitiva y ratificada e incorporarla si se cerró.
+**Grupo 5 (22/11; contraste y reunión del 30/11).** Ya está incorporado el [informe original](../rtf/Informe_RTF_Planificador_de_Estudios_Grupo-5.pdf), emitido por el Grupo RENFE-IS-1 sobre el commit `4e14f3a` y la wiki a 17/11. Registra 31 hallazgos (1 crítico, 14 importantes y 16 leves) y recomienda rechazar esa versión y repetir una revisión breve de los problemas críticos e importantes una vez corregidos. El informe deja pendientes los datos de jefatura, registro, fecha y duración de la reunión. El [acta del 30/11](../rtf/Acta_RTF_Planificador_de_Estudios_Grupo-5.md) documenta las respuestas del equipo al contrastar la versión `1654226`, pero sigue siendo un borrador con posturas pendientes de ratificación y sin firmas. La [guía de correcciones](../rtf/guias/Guia-correcciones-RTF-Planificador_Grupo-5.md) detalla las acciones y comprobaciones. Falta confirmar si existe un acta definitiva y ratificada e incorporarla si se cerró.
 
 En el [registro de seguimiento](../rtf/Seguimiento.md) dejamos por escrito qué se corrigió, con qué prueba se comprobó y qué queda pendiente. Por ejemplo, cerramos las incidencias [#34](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/issues/34) y [#35](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/issues/35) con el commit y la prueba de cada una. También verificamos en una copia de SQLite que, al borrar una asignatura, no se pierden sus tareas y entregas (G5-04). Para G5-08 fijamos el objetivo semanal como reserva. Con una única asignatura y un objetivo de 95 minutos, el plan asignó 1.655 minutos en una semana amplia y 60 en una semana con una hora disponible. En el segundo caso comunicó un déficit de 35 minutos. La vista del plan muestra el objetivo y los minutos asignados a cada materia e indica el tiempo adicional cuando supera la reserva. Integramos esta mejora tras superar 23 pruebas Python y 19 de Jest. El seguimiento recoge la excepción a la revisión por pares (G4-G-01/G5-14).
 
@@ -2537,7 +2537,7 @@ Preparé el [guion de defensa](https://github.com/Qpalmer45/IS1-Planificador-de-
 
 - **Simplificación de Inicio.** Retiré las tarjetas del catálogo de módulos sin quitar la navegación a las funcionalidades ni el resumen del plan semanal. Andrés actualizó después la prueba del panel para que comprobara el resumen en vez de exigir las tarjetas retiradas. [Cambio de Inicio](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/c1aaf63882503e9970d2901913728726774e0bc9) · [Actualización de la prueba](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/d135b94c8301b6191402a704e6689343c9ae59f5)
 
-- **Decisión sobre el despliegue.** Participé en la decisión conjunta del equipo de no desplegar la aplicación en un servidor por el momento. La [guía de despliegue](../DESPLIEGUE_GRATUITO.md) queda como referencia si retomamos esa opción más adelante. Esta decisión se refiere al alojamiento de StudyPlan, no a la entrega del proyecto mediante una release en GitHub.
+- **Decisión sobre el despliegue.** Participé en la decisión conjunta del equipo de no desplegar la aplicación en un servidor por el momento. La [guía de despliegue](../referencia/DESPLIEGUE_GRATUITO.md) queda como referencia si retomamos esa opción más adelante. Esta decisión se refiere al alojamiento de StudyPlan, no a la entrega del proyecto mediante una release en GitHub.
 
 - **Instrucciones de arranque para la evaluación.** Incorporé una [guía de ejecución local en el apartado 2.8](#cómo-ejecutar-studyplan-en-local). Dejé por escrito cómo descargar la versión de entrega, instalar las dependencias y arrancar en Windows, macOS o Linux, además de la URL que debe abrir el profesor y el primer acceso con una cuenta de prueba. Así se puede evaluar la aplicación sin depender de un despliegue público.
 
@@ -2550,6 +2550,8 @@ Preparé el [guion de defensa](https://github.com/Qpalmer45/IS1-Planificador-de-
 - **Portada de la wiki y ruta de evidencias.** El 6 de diciembre convertí la [portada de la wiki](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/wiki/Home/8df25a69ff5ccde2027aa08937fe04c8d6376699) en una guía de lectura: tabla con las fechas y el resultado de cada sprint, enlaces a los backlogs y accesos al catálogo, riesgos, estimaciones, aplicación y revisiones recibidas. El 8 de diciembre añadí [«Leer antes de entregar»](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/wiki/Leer-antes-de-entregar/2aa3bac0177a8f71dbb58ec406c6d38a4ad16e3b) para relacionar los apartados exigidos con las evidencias del repositorio y publiqué también en la wiki la [lista de verificación de la release](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/wiki/Verificaci%C3%B3n-Release/847c5c5fbcf8a4b1853fc9a3b06959ff06d55836). Esa lista indicaba que los resultados debían asociarse a una revisión concreta; no daba por comprobada la etiqueta final.
 
 - **Review y retrospectiva de cierre.** Redacté el balance del último sprint a partir de los cierres de HU27 y HU41 y de las evidencias de la entrega, sin presentarlo como un acta de reunión. Mantuve el formato de los sprints anteriores y cerré ambos textos con una conclusión del proyecto: qué quedó verificado, qué falta para acreditar la entrega y qué limitaciones tuvo la revisión por otra persona. Lo dejé reflejado en la [review](Sprint%20reviews.md#sprint-final), en la [retrospectiva](Sprint%20retrospectives.md#sprint-final) y en el [balance del sprint](Cierre-del-Sprint-Final.md).
+
+- **Organización de la documentación para la entrega.** Organicé los documentos de Scrum, las revisiones técnicas y los materiales de apoyo en carpetas. Preparé un [índice de documentación](../README.md) que explica qué hay en cada una y qué no es necesario revisar por separado, y actualicé los enlaces sin cambiar el código ni las pruebas.
 
 ##### Redacción y montaje de la memoria final
 

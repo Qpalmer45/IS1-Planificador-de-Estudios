@@ -8,7 +8,7 @@ Esta guía tiene como objetivo facilitar la verificación funcional y técnica d
 
 ## 2. Requisitos previos y arranque de la aplicación
 
-Usa el [arranque local del apartado 2.8 de la Memoria Final](entrega-final/Memoria%20Final.md#cómo-ejecutar-studyplan-en-local), con comandos para PowerShell y macOS/Linux. La aplicación no requiere Node.js para iniciarse. No se ofrece un servidor público de la entrega.
+Usa el [arranque local del apartado 2.8 de la Memoria Final](../../entrega-final/Memoria%20Final.md#cómo-ejecutar-studyplan-en-local), con comandos para PowerShell y macOS/Linux. La aplicación no requiere Node.js para iniciarse. No se ofrece un servidor público de la entrega.
 
 ## 3. Usuario de prueba
 
@@ -47,12 +47,12 @@ Para verificar la integridad del código mediante las baterías de pruebas unita
 npm.cmd install --no-package-lock
 npm.cmd run test:frontend
 ```
-**Resultado esperado:** Todas las suites descubiertas por Jest deben pasar. Consulta los [resultados por versión](../tests/README.md#resultados-registrados). Las respuestas del frontend están simuladas; esto no comprueba proveedores externos en vivo.
+**Resultado esperado:** Todas las suites descubiertas por Jest deben pasar. Consulta los [resultados por versión](../../../tests/README.md#resultados-registrados). Las respuestas del frontend están simuladas; esto no comprueba proveedores externos en vivo.
 
 ---
 
 ## 6. Documentación adicional del repositorio
 
 - `README.md`: Visión general del proyecto, pila tecnológica y estado por Sprints.
-- [Catálogo de historias](entrega-final/Historias-de-usuario.md): Definición y criterios de aceptación del Product Backlog.
+- [Catálogo de historias](../../entrega-final/Historias-de-usuario.md): Definición y criterios de aceptación del Product Backlog.
 - `docs/tecnica/README.md`: Documentación técnica detallada (arquitectura, modelo de datos SQLite y endpoints REST).

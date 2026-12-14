@@ -16,6 +16,6 @@ HU05 permite registrar clases y días o períodos no lectivos. El plan usa una f
 
 Otros documentos útiles:
 - [Historias de usuario](../entrega-final/Historias-de-usuario.md)
-- [Análisis INVEST](../Analisis-INVEST-Historias-de-Usuario.md)
+- [Análisis INVEST](../scrum/Analisis-INVEST-Historias-de-Usuario.md)
 - [Pruebas](../../tests/README.md)
 - [README principal](../../README.md)

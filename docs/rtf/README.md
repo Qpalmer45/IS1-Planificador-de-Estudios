@@ -9,8 +9,8 @@ El [apartado 3.2 de la Memoria Final](../entrega-final/Memoria%20Final.md#32-rev
 
 | Revisión | Versión revisada | Documentos |
 |---|---|---|
-| **Grupo 4** · 29/11/2026 · 19 hallazgos (3 graves, 7 moderados, 9 leves) | `6169443` | [Informe original](../Informe-RTF-Planificador-de-Estudios.pdf) · [Acta de la reunión del 30/11](../Acta_RTF_Planificador_de_Estudios_Grupo-4.md) · [Guía de resolución por hallazgo](../Guia-resolucion-RTF.md) · [Guion de defensa](../Guion_defensa_RTF_Planificador.pdf) |
-| **Grupo 5** · 22/11/2026 · 31 observaciones (1 crítica, 14 importantes, 16 leves) | `4e14f3a`, contrastada el 30/11 sobre `1654226` | [Informe original](Informe_RTF_Planificador_de_Estudios_Grupo-5.pdf) · [Acta de la reunión del 30/11](../Acta_RTF_Planificador_de_Estudios_Grupo-5.md) (borrador, sin firmas) · [Guía de correcciones](../Guia-correcciones-RTF-Planificador_Grupo-5.md) |
+| **Grupo 4** · 29/11/2026 · 19 hallazgos (3 graves, 7 moderados, 9 leves) | `6169443` | [Informe original](../Informe-RTF-Planificador-de-Estudios.pdf) · [Acta de la reunión del 30/11](Acta_RTF_Planificador_de_Estudios_Grupo-4.md) · [Guía de resolución por hallazgo](guias/Guia-resolucion-RTF.md) · [Guion de defensa](../referencia/Guion_defensa_RTF_Planificador.pdf) |
+| **Grupo 5** · 22/11/2026 · 31 observaciones (1 crítica, 14 importantes, 16 leves) | `4e14f3a`, contrastada el 30/11 sobre `1654226` | [Informe original](Informe_RTF_Planificador_de_Estudios_Grupo-5.pdf) · [Acta de la reunión del 30/11](Acta_RTF_Planificador_de_Estudios_Grupo-5.md) (borrador, sin firmas) · [Guía de correcciones](guias/Guia-correcciones-RTF-Planificador_Grupo-5.md) |
 
 El informe original identifica la versión revisada (`4e14f3a` y la wiki del 17/11), los 31 hallazgos y la decisión propuesta de rechazar esa versión y repetir una revisión breve tras corregir los problemas críticos e importantes. El acta del 30/11 recoge el contraste posterior sobre `1654226`, pero sigue siendo un borrador sin firmas.
 

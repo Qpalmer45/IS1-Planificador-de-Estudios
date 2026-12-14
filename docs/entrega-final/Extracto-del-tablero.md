@@ -12,4 +12,4 @@ El tablero de GitHub Projects del equipo es privado. Este extracto no cambia sus
 | HU41 · Aprovechar el ancho de Inicio | [#51](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/issues/51) | Terminada tras corregir y verificar la distribución de las métricas. |
 | HU42 · Generar y visualizar el horario | [#52](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/issues/52) | Cerrada como duplicada: está absorbida por HU06, HU07 y HU11. |
 
-El [índice del backlog](../Indice-backlog.md) contiene el estado de las 48 historias; los [Sprint Backlogs](Sprint%20backlogs.md) conservan qué se seleccionó en cada sprint.
+El [índice del backlog](../scrum/Indice-backlog.md) contiene el estado de las 48 historias; los [Sprint Backlogs](Sprint%20backlogs.md) conservan qué se seleccionó en cada sprint.

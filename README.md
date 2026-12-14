@@ -4,6 +4,8 @@
 
 **Entrega final.** El 15 de diciembre era el objetivo interno del Sprint Final. La entrega oficial es el **18 de diciembre**, mediante una [release de GitHub](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/releases). El equipo aplazó el despliegue público; la aplicación se evalúa en local. Consulta el [cierre del Sprint Final](docs/entrega-final/Cierre-del-Sprint-Final.md) y el [índice de evidencias](docs/entrega-final/Indice-de-evidencias.md).
 
+El [índice de documentación](docs/README.md) explica qué hay en cada carpeta y qué materiales son de consulta opcional.
+
 ## Descripción
 
 Aplicación web desarrollada para la asignatura **Ingeniería del Software I**.
@@ -48,7 +50,7 @@ El [extracto público del tablero](docs/entrega-final/Extracto-del-tablero.md) r
 
 ## Product Backlog
 
-El [Product Backlog](docs/Indice-backlog.md) reúne 48 historias: 21 terminadas, nueve absorbidas y 18 abiertas. El [catálogo](docs/entrega-final/Historias-de-usuario.md) indica los criterios de aceptación y enlaza las issues. El [anexo de alcance](docs/entrega-final/HU-fuera-de-la-entrega.md) documenta las 18 historias que quedan fuera.
+El [Product Backlog](docs/scrum/Indice-backlog.md) reúne 48 historias: 21 terminadas, nueve absorbidas y 18 abiertas. El [catálogo](docs/entrega-final/Historias-de-usuario.md) indica los criterios de aceptación y enlaza las issues. El [anexo de alcance](docs/entrega-final/HU-fuera-de-la-entrega.md) documenta las 18 historias que quedan fuera.
 
 ## Equipo
 
@@ -137,11 +139,11 @@ La documentación detallada se encuentra en [docs/tecnica/](docs/tecnica/README.
 
 ### Revisiones técnicas formales (RTF)
 
-Para la verificación funcional y pruebas paso a paso de la aplicación, consulta la [Guía de Revisión Técnica Formal (RTF)](docs/guia-revision-rtf.md).
+Para la verificación funcional y pruebas paso a paso de la aplicación, consulta la [Guía de Revisión Técnica Formal (RTF)](docs/rtf/guias/guia-revision-rtf.md).
 
-El [informe de RTF del Grupo 4](docs/Informe-RTF-Planificador-de-Estudios.pdf) recoge la revisión recibida. Consulta también el [acta del Grupo 4](docs/Acta_RTF_Planificador_de_Estudios_Grupo-4.md) y la [guía de resolución de hallazgos](docs/Guia-resolucion-RTF.md).
+El [informe de RTF del Grupo 4](docs/Informe-RTF-Planificador-de-Estudios.pdf) recoge la revisión recibida. Consulta también el [acta del Grupo 4](docs/rtf/Acta_RTF_Planificador_de_Estudios_Grupo-4.md) y la [guía de resolución de hallazgos](docs/rtf/guias/Guia-resolucion-RTF.md).
 
-La [RTF original del Grupo 5](docs/rtf/Informe_RTF_Planificador_de_Estudios_Grupo-5.pdf) y el [acta de la reunión](docs/Acta_RTF_Planificador_de_Estudios_Grupo-5.md) recogen la otra revisión recibida. El acta disponible es un borrador; las acciones propuestas se detallan en la [guía de correcciones](docs/Guia-correcciones-RTF-Planificador_Grupo-5.md).
+La [RTF original del Grupo 5](docs/rtf/Informe_RTF_Planificador_de_Estudios_Grupo-5.pdf) y el [acta de la reunión](docs/rtf/Acta_RTF_Planificador_de_Estudios_Grupo-5.md) recogen la otra revisión recibida. El acta disponible es un borrador; las acciones propuestas se detallan en la [guía de correcciones](docs/rtf/guias/Guia-correcciones-RTF-Planificador_Grupo-5.md).
 
 ## Estado del proyecto
 
@@ -171,7 +173,7 @@ La [RTF original del Grupo 5](docs/rtf/Informe_RTF_Planificador_de_Estudios_Grup
 - Los parámetros, bloqueos y la vista previa del plan se conservan en `localStorage` del navegador; no se sincronizan entre dispositivos.
 - Todavía no se pueden completar sesiones, editar una sesión generada individualmente ni replanificar sesiones no realizadas.
 - Chess Puzzle API es la fuente principal del reto diario. Si falla o no devuelve cinco ejercicios válidos, Flask utiliza cinco puzzles locales de reserva. La prueba automatizada simula esta caída; no valida el proveedor en vivo.
-- `app.py` lee la clave de sesión de `FLASK_SECRET_KEY` (si falta, usa una aleatoria por proceso). La depuración está desactivada por defecto. La [guía de alojamiento](docs/DESPLIEGUE_GRATUITO.md) se conserva para un posible despliegue futuro.
+- `app.py` lee la clave de sesión de `FLASK_SECRET_KEY` (si falta, usa una aleatoria por proceso). La depuración está desactivada por defecto. La [guía de alojamiento](docs/referencia/DESPLIEGUE_GRATUITO.md) se conserva para un posible despliegue futuro.
 
 ## Contexto académico
 

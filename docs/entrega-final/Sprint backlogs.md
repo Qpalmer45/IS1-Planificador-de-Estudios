@@ -332,7 +332,7 @@ Según la Wiki, el sprint logró implementar el núcleo de generación y visuali
 - HU40/HU41: tema visual y aprovechamiento del espacio.
 - HU44–HU47: minijuegos incluidos en el alcance del sprint.
 
-**Limitaciones a registrar:** el plan permanece como vista previa en `localStorage`; no se gestionan sesiones individuales persistentes en SQLite (HU10/HU14/HU15). La API externa de ajedrez puede fallar; existe fallback. El [índice del backlog](../Indice-backlog.md), cuya foto es del 25/11, precede al cierre de Sprint 5 y contiene estados que deben revisarse frente a las fichas/Issues actuales.
+**Limitaciones a registrar:** el plan permanece como vista previa en `localStorage`; no se gestionan sesiones individuales persistentes en SQLite (HU10/HU14/HU15). La API externa de ajedrez puede fallar; existe fallback. El [índice del backlog](../scrum/Indice-backlog.md), cuya foto es del 25/11, precede al cierre de Sprint 5 y contiene estados que deben revisarse frente a las fichas/Issues actuales.
 
 ### Riesgos y control de calidad
 | Riesgo | Medida |

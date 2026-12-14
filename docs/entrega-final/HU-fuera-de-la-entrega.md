@@ -3,7 +3,7 @@
 Este anexo desarrolla las 18 historias abiertas del [apartado 2.6 de la Memoria Final](Memoria%20Final.md#26-product-backlog). Las nueve absorbidas se contabilizan aparte; una historia absorbida no se considera automáticamente descartada.
 
 
-Al 14/12/2026 quedan 18 historias abiertas en el [índice del backlog](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/blob/main/docs/Indice-backlog.md). El [catálogo](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/blob/main/docs/entrega-final/Historias-de-usuario.md) conserva sus criterios de aceptación. Las nueve historias absorbidas se contabilizan aparte.
+Al 14/12/2026 quedan 18 historias abiertas en el [índice del backlog](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/blob/main/docs/scrum/Indice-backlog.md). El [catálogo](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/blob/main/docs/entrega-final/Historias-de-usuario.md) conserva sus criterios de aceptación. Las nueve historias absorbidas se contabilizan aparte.
 
 | Historia de usuario | Trabajo pendiente | Referencia |
 |---|---|---|
