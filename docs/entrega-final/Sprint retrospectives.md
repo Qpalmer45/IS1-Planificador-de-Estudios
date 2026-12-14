@@ -96,7 +96,7 @@ Lo que no conseguimos resolver del todo fue el reparto del trabajo a lo largo de
 
 ## Sprint Final
 
-> Balance retrospectivo basado en el seguimiento del sprint. No consta un acta separada de la retrospectiva de cierre.
+> Balance retrospectivo del **último sprint del proyecto**, basado en el seguimiento documentado. No consta un acta separada de la reunión.
 
 **Puntos que salieron bien**  
 Las RTF nos ayudaron a convertir observaciones generales en comprobaciones concretas. En HU27 verificamos cómo se combinan la búsqueda y el estado; en HU41 comprobamos un ancho en el que el problema se podía reproducir. Enlazar esos casos con el backlog y la memoria hizo más fácil explicar por qué se dio por terminado cada cambio.
@@ -104,5 +104,5 @@ Las RTF nos ayudaron a convertir observaciones generales en comprobaciones concr
 **Problemas encontrados**  
 Algunas fichas y documentos quedaron desactualizados mientras cambiaba la aplicación. Eso obligó a volver sobre el catálogo y los anexos durante el cierre. Tampoco todos los cambios pasaron por una revisión de otra persona: la integración de G5-08 quedó registrada como excepción, con sus pruebas. Los resultados de una revisión anterior no acreditan por sí solos la versión que se entregará.
 
-**A tener en cuenta para futuros sprints**  
-Proponemos que, antes de mover una historia a `Done`, otra persona repita el caso de aceptación que quedaba pendiente y deje en la issue el resultado y el commit probado. Si no puede hacerse, dejaremos la comprobación como pendiente o registraremos explícitamente la excepción.
+**Conclusión del proyecto**  
+Terminamos con una forma más clara de acreditar lo que habíamos hecho: cada corrección importante debía tener un criterio comprobable, una prueba y un commit de referencia. La revisión por otra persona fue la parte que menos consolidamos. Al cerrar el proyecto dejamos distinguidas las comprobaciones realizadas, las pendientes y las excepciones registradas.

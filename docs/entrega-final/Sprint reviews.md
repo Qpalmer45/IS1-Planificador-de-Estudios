@@ -138,8 +138,8 @@ En los Sprints 4 y 5 se nota el cambio: cinco historias en el Sprint 4 y la part
 
 ## Sprint Final
 
-> Balance a partir de las evidencias del Sprint Final. No consta un acta de aceptación del Product Owner; este texto no sustituye a la review formal.
+> Balance documentado de la review del **último sprint del proyecto**. No consta un acta de aceptación del Product Owner.
 
 * **Logros alcanzados:** se cerraron la búsqueda por título de To-Dos combinada con el filtro de estado (**HU27**) y el ajuste de las métricas de Inicio a dos columnas a 768 px (**HU41**). Los cambios se integraron en [`dbb464c`](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/dbb464c9c267b4e22e73d20352a8ed7e6fcfd97f), con **219 pruebas de Python y 171 de Jest** registradas para esa revisión. Inicio conserva el resumen del plan aunque se retiraron las tarjetas de módulos. Dejamos la aplicación preparada para evaluarse en local, ya que el equipo decidió aplazar el alojamiento público.
 * **Problemas encontrados:** la búsqueda se había incorporado al alcance de HU27 antes de estar disponible en la aplicación, y el ajuste de HU41 requería comprobar el ancho intermedio de 768 px. También quedaron comprobaciones de las RTF por cerrar, diferenciadas en el [seguimiento de hallazgos](../rtf/Seguimiento.md).
-* **Próximos pasos:** registrar las pruebas de la versión etiquetada y mantener visibles las historias fuera de alcance y las verificaciones pendientes. El [balance del Sprint Final](Cierre-del-Sprint-Final.md) reúne la evidencia del incremento.
+* **Conclusión de la review:** el último sprint dejó cerrado el alcance del incremento, con la búsqueda de To-Dos, el ajuste de Inicio y un recorrido de evaluación en local. El [balance del Sprint Final](Cierre-del-Sprint-Final.md) separa las historias entregadas de las que quedaron fuera. Registrar las pruebas de la etiqueta y las verificaciones pendientes de las RTF forma parte del cierre de la entrega, no de otro sprint.

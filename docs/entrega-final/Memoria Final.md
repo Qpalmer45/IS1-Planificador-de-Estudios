@@ -1165,11 +1165,11 @@ Durante este Sprint se han implementado las historias de usuario HU01 y HU23 sob
 
 #### Sprint Final
 
-> Balance a partir de las evidencias del Sprint Final. No consta un acta de aceptación del Product Owner; este texto no sustituye a la review formal.
+> Balance documentado de la review del **último sprint del proyecto**. No consta un acta de aceptación del Product Owner.
 
 * **Logros alcanzados:** se cerraron la búsqueda por título de To-Dos combinada con el filtro de estado (**HU27**) y el ajuste de las métricas de Inicio a dos columnas a 768 px (**HU41**). Los cambios se integraron en [`dbb464c`](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/dbb464c9c267b4e22e73d20352a8ed7e6fcfd97f), con **219 pruebas de Python y 171 de Jest** registradas para esa revisión. Inicio conserva el resumen del plan aunque se retiraron las tarjetas de módulos. Dejamos la aplicación preparada para evaluarse en local, ya que el equipo decidió aplazar el alojamiento público.
 * **Problemas encontrados:** la búsqueda se había incorporado al alcance de HU27 antes de estar disponible en la aplicación, y el ajuste de HU41 requería comprobar el ancho intermedio de 768 px. También quedaron comprobaciones de las RTF por cerrar, diferenciadas en el [seguimiento de hallazgos](../rtf/Seguimiento.md).
-* **Próximos pasos:** registrar las pruebas de la versión etiquetada y mantener visibles las historias fuera de alcance y las verificaciones pendientes. El [balance del Sprint Final](Cierre-del-Sprint-Final.md) reúne la evidencia del incremento.
+* **Conclusión de la review:** el último sprint dejó cerrado el alcance del incremento, con la búsqueda de To-Dos, el ajuste de Inicio y un recorrido de evaluación en local. El [balance del Sprint Final](Cierre-del-Sprint-Final.md) separa las historias entregadas de las que quedaron fuera. Registrar las pruebas de la etiqueta y las verificaciones pendientes de las RTF forma parte del cierre de la entrega, no de otro sprint.
 
 #### Cómo evolucionó el resultado de los sprints
 
@@ -1267,7 +1267,7 @@ Acercándonos ya al final del proyecto, nos queda pulir completamente nuestra me
 
 #### Sprint Final
 
-> Balance retrospectivo basado en el seguimiento del sprint. No consta un acta separada de la retrospectiva de cierre.
+> Balance retrospectivo del **último sprint del proyecto**, basado en el seguimiento documentado. No consta un acta separada de la reunión.
 
 **Puntos que salieron bien**  
 Las RTF nos ayudaron a convertir observaciones generales en comprobaciones concretas. En HU27 verificamos cómo se combinan la búsqueda y el estado; en HU41 comprobamos un ancho en el que el problema se podía reproducir. Enlazar esos casos con el backlog y la memoria hizo más fácil explicar por qué se dio por terminado cada cambio.
@@ -1275,8 +1275,8 @@ Las RTF nos ayudaron a convertir observaciones generales en comprobaciones concr
 **Problemas encontrados**  
 Algunas fichas y documentos quedaron desactualizados mientras cambiaba la aplicación. Eso obligó a volver sobre el catálogo y los anexos durante el cierre. Tampoco todos los cambios pasaron por una revisión de otra persona: la integración de G5-08 quedó registrada como excepción, con sus pruebas. Los resultados de una revisión anterior no acreditan por sí solos la versión que se entregará.
 
-**A tener en cuenta para futuros sprints**  
-Proponemos que, antes de mover una historia a `Done`, otra persona repita el caso de aceptación que quedaba pendiente y deje en la issue el resultado y el commit probado. Si no puede hacerse, dejaremos la comprobación como pendiente o registraremos explícitamente la excepción.
+**Conclusión del proyecto**  
+Terminamos con una forma más clara de acreditar lo que habíamos hecho: cada corrección importante debía tener un criterio comprobable, una prueba y un commit de referencia. La revisión por otra persona fue la parte que menos consolidamos. Al cerrar el proyecto dejamos distinguidas las comprobaciones realizadas, las pendientes y las excepciones registradas.
 
 #### Cómo evolucionó nuestra forma de trabajar
 
@@ -2549,6 +2549,8 @@ Preparé el [guion de defensa](https://github.com/Qpalmer45/IS1-Planificador-de-
 
 - **Portada de la wiki y ruta de evidencias.** El 6 de diciembre convertí la [portada de la wiki](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/wiki/Home/8df25a69ff5ccde2027aa08937fe04c8d6376699) en una guía de lectura: tabla con las fechas y el resultado de cada sprint, enlaces a los backlogs y accesos al catálogo, riesgos, estimaciones, aplicación y revisiones recibidas. El 8 de diciembre añadí [«Leer antes de entregar»](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/wiki/Leer-antes-de-entregar/2aa3bac0177a8f71dbb58ec406c6d38a4ad16e3b) para relacionar los apartados exigidos con las evidencias del repositorio y publiqué también en la wiki la [lista de verificación de la release](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/wiki/Verificaci%C3%B3n-Release/847c5c5fbcf8a4b1853fc9a3b06959ff06d55836). Esa lista indicaba que los resultados debían asociarse a una revisión concreta; no daba por comprobada la etiqueta final.
 
+- **Review y retrospectiva de cierre.** Redacté el balance del último sprint a partir de los cierres de HU27 y HU41 y de las evidencias de la entrega, sin presentarlo como un acta de reunión. Mantuve el formato de los sprints anteriores y cerré ambos textos con una conclusión del proyecto: qué quedó verificado, qué falta para acreditar la entrega y qué limitaciones tuvo la revisión por otra persona. Lo dejé reflejado en la [review](Sprint%20reviews.md#sprint-final), en la [retrospectiva](Sprint%20retrospectives.md#sprint-final) y en el [balance del sprint](Cierre-del-Sprint-Final.md).
+
 ##### Redacción y montaje de la memoria final
 
 Empecé incorporando al documento los apartados del enunciado. Después trabajé con los materiales que ya teníamos en la wiki y con los textos de mis compañeros. Mi parte consistió en reunirlos, contrastar las versiones y completar los puntos en los que faltaba explicar una decisión o aportar una evidencia. [Estructura inicial de la memoria](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/dd8fa62)
@@ -2569,6 +2571,8 @@ Incorporé en el 2.8 una guía reproducible para descargar la versión de entreg
 
 Para el cierre del Sprint Final añadí accesos rápidos al arranque, al alcance, a las pruebas y a las aportaciones; enlacé el balance del sprint y preparé un extracto público del tablero con issues accesibles. También contrasté la memoria con los documentos de sprints, historias, riesgos, pruebas, RTF y manuales, respetando los informes y actas originales y diferenciando las guías de trabajo de las evidencias de cierre. [Cierre y coherencia documental](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/65c57fcdd1070fe7258a9599347779ecf2f3fc0c)
 
+Corregí la explicación de HU18 en el Product Backlog: las estadísticas necesitan sesiones persistidas y su estado de realización (HU14), no las funciones de editar o replanificar sesiones (HU10 y HU15). Así queda claro qué trabajo hace falta para medir lo realizado, en vez de contar las horas solo planificadas. [Corrección del backlog](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/ee5c7b78f196e611704cf17679dabd245c87fbbd)
+
 ###### 3. Riesgos y revisiones técnicas
 
 Incorporé el material de riesgos de la wiki. Para el 3.2 reuní las revisiones realizadas y recibidas, identifiqué los informes y actas pendientes en aquel momento y agrupé los documentos de UniMovil bajo [una sola entrada del apartado 3.2](#rtf-documental-de-unimovil), para consultar los hallazgos y sus acuerdos en el mismo sitio. [Traslado desde la wiki](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/5394f4f) · [Seguimiento documental de las RTF](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/98454a2)
@@ -2578,6 +2582,8 @@ Expliqué por qué priorizamos cinco riesgos y qué respuesta preveíamos para l
 Documenté después cómo quedó G5-08: para una reserva de 95 minutos, el plan mostró el tiempo adicional en una semana amplia y un déficit de 35 minutos en una semana de una hora. Dejé constancia de las 23 pruebas de Python y las 19 de Jest superadas y de que el equipo aceptó integrar el cambio sin revisión por pares. [Resultado y cierre de G5-08](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/544904df6d8494bd79b859564213e44247b25dd8)
 
 En la revisión que hice con Diego, enlacé el PR #91 de UniMovil y dejé constancia del cierre de la RTF tras la verificación de las correcciones por su equipo. [Cierre de la RTF de UniMovil](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/0b1c82753376136a63ec9abdedb2e761694d3451)
+
+En el 3.2 y en el índice de RTF dejé [una sola entrada para UniMovil](#rtf-documental-de-unimovil), con el informe documental de los sprints 1–9 y el acta de esa misma revisión. Retiré de `main` la copia del acta inicial y ordené las referencias de las fichas para que remitieran a la misma entrada sin repetir los documentos. [Actualización del expediente](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/187c6f684ccb6aa8a3fc5f3c596c63b6751ade45) · [Enlaces unificados en la memoria](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/342ab8b39732e01042116c38c821745a4c0dc160)
 
 ###### 4 y 5. Estimaciones, código y pruebas
 
@@ -2594,6 +2600,8 @@ Amplié el 6.5 con ejemplos de cómo afiné mis peticiones para la HU04 y acoté
 En el 6.5 concreté qué criterios fijé como Product Owner para las fechas de tareas y exámenes y qué implementación y pruebas pedí a ChatGPT. En la revisión que hice con Diego, precisé cómo me ayudó ChatGPT a revisar el código y a redactar algunas observaciones. También expliqué que repasamos los hallazgos con el grupo de UniMovil y que, como registrador, recogí los acuerdos en el acta. [Criterios de HU04 y papel en la revisión](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/a2ad112f6dcb24d7753e52ea7177c8cbf0822098) · [Uso de ChatGPT y acuerdos de UniMovil](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/0ca9803558f58e17269433b09bbebeda04269620)
 
 Expliqué cómo usamos ChatGPT para agrupar por persona y sprint las evidencias del apartado 7 y cómo volvimos a los commits, las issues, la wiki y las actas para distinguir las aportaciones en tareas compartidas. [Recopilación y contraste de las aportaciones](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/e3efd7fe9144e4d2f674fbc23e1a5a2189811bbb)
+
+Añadí al 6.5 [dos consultas reales a ChatGPT](#dos-consultas-para-entender-el-proyecto): una sobre si se usaba una API para validar la fecha y otra sobre cómo reunir evidencias en la memoria. Resumí las respuestas y las vinculé con los cambios de HU04 y la documentación del Sprint 2. También quité la frase que dejaba pendiente confirmar el uso de IA de Antonio, porque él ya había documentado sus herramientas. [Consultas incorporadas](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/187c6f684ccb6aa8a3fc5f3c596c63b6751ade45) · [Referencia de IA corregida](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/ee5c7b78f196e611704cf17679dabd245c87fbbd)
 
 ###### 7. Aportaciones individuales
 

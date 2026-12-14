@@ -19,6 +19,6 @@ Ambos cambios se integraron en [`dbb464c`](https://github.com/Qpalmer45/IS1-Plan
 
 El backlog recoge **21 historias terminadas, 9 absorbidas y 18 abiertas**. Entre las [18 fuera de la entrega](HU-fuera-de-la-entrega.md) están la disponibilidad recurrente por día, las horas realmente estudiadas y las mejoras específicas de accesibilidad. No se ofrece un servidor público como parte de esta entrega.
 
-### Qué aprendimos: review y retrospectiva
+### Conclusión del último sprint
 
-En el [balance de la review](Sprint%20reviews.md#sprint-final) constan los cierres de HU27 y HU41, el arranque en local y las comprobaciones todavía pendientes de la release y de las RTF. No consta un acta de aceptación formal del Product Owner. En el [balance retrospectivo](Sprint%20retrospectives.md#sprint-final) recogimos una lección: cerrar una issue no basta si queda sin cumplir un criterio. Para futuros sprints proponemos que otra persona repita ese caso y anote el resultado y el commit en la issue antes de moverla a `Done`.
+El [balance de la review](Sprint%20reviews.md#sprint-final) recoge los cierres de HU27 y HU41, la evaluación en local y las verificaciones que quedan para la entrega. No consta un acta de aceptación formal del Product Owner. La [retrospectiva de cierre](Sprint%20retrospectives.md#sprint-final) resume la lección principal: cerrar una issue no basta sin comprobar sus criterios. El proyecto termina con esa distinción entre lo integrado, lo verificado y lo pendiente.
