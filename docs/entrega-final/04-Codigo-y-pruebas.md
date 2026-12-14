@@ -16,7 +16,7 @@ El historial deja ver tres usos distintos. Al incorporar los descansos al plan s
 
 ## Resultados y alcance de la cobertura
 
-La tabla completa de ejecuciones, con fecha y commit, está en [tests/README.md](../../tests/README.md#resultados-registrados). La última, sobre `de23032`, dio 217 pruebas de Python y 166 de Jest superadas.
+La tabla completa de ejecuciones, con fecha y commit, está en [tests/README.md](../../tests/README.md#resultados-registrados). La última, sobre `d135b94` el 14/12/2026, dio 218 pruebas de Python y 168 de Jest superadas.
 
 | Comprobación sobre `26baf82` | Resultado |
 |---|---|
@@ -26,7 +26,7 @@ La tabla completa de ejecuciones, con fecha y commit, está en [tests/README.md]
 
 El desglose ayuda a interpretar el total. El motor de planificación alcanzó el 97 % y el módulo compartido `backend/utils.py` quedó en el 76 % (15 de 62 sentencias sin ejecutar). Esta medición incluye las rutas separadas por dominio. Mide sentencias ejecutadas; la cobertura de ramas y la de JavaScript quedan fuera de ese porcentaje.
 
-El recuento de Jest también requiere una precisión. En la revisión examinada, el caso «fallo de la API se muestra al usuario» del reto de ajedrez prepara un fallo simulado y termina sin comprobar el mensaje. Jest lo incluye entre los 166 casos superados, pero ese resultado deja abierta la comprobación de qué ve el alumno cuando falla el servicio. Las pruebas con jsdom tampoco verifican el aspecto visual en un navegador real. [Caso de ajedrez](../../tests/daily-chess.test.js)
+El recuento de Jest también requiere una precisión. En la revisión examinada, el caso «fallo de la API se muestra al usuario» del reto de ajedrez prepara un fallo simulado y termina sin comprobar el mensaje. Jest lo incluye entre los casos superados, pero ese resultado deja abierta la comprobación de qué ve el alumno cuando falla el servicio. Las pruebas con jsdom tampoco verifican el aspecto visual en un navegador real. [Caso de ajedrez](../../tests/daily-chess.test.js)
 
 ## Trazabilidad entre historias y pruebas
 

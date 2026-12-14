@@ -2162,16 +2162,19 @@ La revisión técnica también nos llevó a cambiar la forma de arrancar las pru
 
 ### 5.3. Resultados y límites
 
-El 8 de diciembre quedaron registradas dos ejecuciones. Indicamos el commit en cada fila para que se pueda localizar el código exacto que se probó. [Registro de ejecuciones](../../tests/README.md#resultados-registrados)
+Estas son las últimas ejecuciones registradas. Indicamos el commit en cada fila para que se pueda localizar el código exacto que se probó. [Registro de ejecuciones](../../tests/README.md#resultados-registrados)
 
 | Commit | Python | Jest | Cobertura de sentencias de Python |
 |---|---:|---:|---|
 | `26baf82` | 216 superadas | 166 superadas en 10 suites | 1.341 de 1.427 sentencias ejecutadas, un 94 % redondeado |
 | `de23032` | 217 superadas | 166 superadas en 10 suites | Sin medición publicada para esta revisión |
+| `d135b94` (14 dic.) | 218 superadas | 168 superadas en 10 suites | Sin medición publicada para esta revisión |
 
-La medición incluye `app.py`, `planificador.py` y los módulos de `backend/`. El motor de planificación alcanzó el 97 %. En `backend/utils.py` quedaron 15 de 62 sentencias sin ejecutar (76 % de cobertura). El porcentaje cuenta las sentencias de Python ejecutadas durante las pruebas. La cobertura de ramas y la del código JavaScript quedan fuera de esa cifra.
+En el commit anterior a `d135b94` fallaba una prueba de Python. Habíamos quitado de Inicio el catálogo de módulos y la prueba seguía buscándolo, así que actualizamos la prueba.
 
-Al revisar los tests encontramos un ejemplo de por qué conviene leer también las comprobaciones. En el reto de ajedrez hay un caso llamado «fallo de la API se muestra al usuario». Prepara una respuesta fallida y termina sin comprobar qué mensaje aparece. Aunque Jest lo cuenta entre los aprobados, queda pendiente verificar ese mensaje. Ademas, jsdom simula la página: para comprobar cómo se ve en un navegador real hace falta abrir la aplicación. [Prueba del reto de ajedrez](../../tests/daily-chess.test.js)
+La medición de `26baf82` incluye `app.py`, `planificador.py` y los módulos de `backend/`. El motor de planificación alcanzó el 97 %. En `backend/utils.py` quedaron 15 de 62 sentencias sin ejecutar (76 % de cobertura). El porcentaje cuenta las sentencias de Python ejecutadas durante las pruebas. La cobertura de ramas y la del código JavaScript quedan fuera de esa cifra.
+
+Al revisar los tests encontramos un ejemplo de por qué conviene leer también las comprobaciones. En el reto de ajedrez hay un caso llamado «fallo de la API se muestra al usuario». Prepara una respuesta fallida y termina sin comprobar qué mensaje aparece. Aunque Jest lo cuenta entre los aprobados, queda pendiente verificar ese mensaje. Además, jsdom simula la página: para comprobar cómo se ve en un navegador real hace falta abrir la aplicación. [Prueba del reto de ajedrez](../../tests/daily-chess.test.js)
 
 ### 5.4. Cómo repetir las pruebas
 

@@ -17,8 +17,13 @@ Esta es la tabla de referencia de los recuentos de pruebas (RTF G4 L-03 y G5 20)
 | 08/12/2026 | `26baf82` | `npm.cmd run test:frontend` (10 suites) | 166 | 166 | 0 |
 | 08/12/2026 | `de23032` | `python tests/run_tests.py` | 217 | 217 | 0 |
 | 08/12/2026 | `de23032` | `npm.cmd run test:frontend` (10 suites) | 166 | 166 | 0 |
+| 14/12/2026 | `c1aaf63` | `python tests/run_tests.py` | 218 | 217 | 1 |
+| 14/12/2026 | `d135b94` | `python tests/run_tests.py` | 218 | 218 | 0 |
+| 14/12/2026 | `d135b94` | `npm.cmd run test:frontend` (10 suites) | 168 | 168 | 0 |
 
 La prueba 217 es `test_recordatorios_indican_la_asignatura_si_existe`, añadida en `eb3ecc7` (HU19 CA02).
+
+El fallo de `c1aaf63` fue de la prueba `test_dashboard_contiene_las_cuadriculas_esperadas`: buscaba en Inicio el catálogo de módulos, que se acababa de retirar. Se actualizó en `d135b94`.
 
 ## Ejecutar las pruebas del backend
 
