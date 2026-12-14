@@ -2525,6 +2525,10 @@ En el 2.1 ajusté la frase sobre el aplazamiento de la presentación del Sprint 
 
 Contrasté la etiqueta del Sprint 4 con el historial del Sprint 5 para situar el horario de clases (HU05) y la generación del plan (HU07) en sus respectivas entregas. Anoté el resultado de las 112 pruebas de la etiqueta y aclaré en los criterios de aceptación cuándo una materia puede recibir más minutos que su objetivo semanal. [Contraste entre sprints y criterios del plan](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/9182d4aa7f2cf11a067d2aebd1622e178e098bdd)
 
+Incorporé en el 2.8 una guía reproducible para descargar la versión de entrega, instalar las dependencias y ejecutar StudyPlan en Windows, macOS o Linux. Incluí la URL local, la creación de una cuenta de prueba y las indicaciones sobre SQLite y el puerto 5000, de modo que el profesorado pueda evaluar la aplicación sin depender de un servidor público. [Guía de arranque local](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/301cb45a1506f39a097550c5f862b9cf75ac5951)
+
+Para el cierre del Sprint Final añadí accesos rápidos al arranque, al alcance, a las pruebas y a las aportaciones; enlacé el balance del sprint y preparé un extracto público del tablero con issues accesibles. También contrasté la memoria con los documentos de sprints, historias, riesgos, pruebas, RTF y manuales, respetando los informes y actas originales y diferenciando las guías de trabajo de las evidencias de cierre. [Cierre y coherencia documental](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/65c57fcdd1070fe7258a9599347779ecf2f3fc0c)
+
 ###### 3. Riesgos y revisiones técnicas
 
 Incorporé el material de riesgos de la wiki. Para el 3.2 reuní las revisiones realizadas y recibidas, identifiqué los informes y actas pendientes en aquel momento y actualicé la referencia de UniMovil cuando estuvo disponible la nueva acta. Así se puede recuperar tanto la observación inicial como el acuerdo posterior. [Traslado desde la wiki](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/5394f4f) · [Seguimiento documental de las RTF](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/98454a2) · [Acta actualizada de UniMovil](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/96df67c)
@@ -2556,6 +2560,10 @@ Expliqué cómo usamos ChatGPT para agrupar por persona y sprint las evidencias 
 Preparé y organicé por sprint los apartados de los cinco integrantes. Para documentar el trabajo de los compañeros enlacé sus cambios y, donde faltaba evidencia individual, indiqué qué constaba en el historial.
 
 En mi apartado añadí pruebas de regresión y decisiones de Product Owner, con enlaces a los cambios originales. Mi aportación aquí fue redactar y contrastar el relato de cada persona; la autoría de las funcionalidades y pruebas corresponde a quienes figuran en cada caso. [Organización por sprints](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/7431158) · [Desarrollo de los apartados de Antonio y Yong Sheng](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/b74f544) · [Evidencias de mi trabajo como Product Owner](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/c38d057)
+
+Amplié mi ficha con casos concretos de objetivos semanales, exámenes, bloqueos, recordatorios, minijuegos, avatar y regresiones de asignaturas y horarios. Al contrastar el historial respeté el trabajo compartido: indiqué que Pablo había desarrollado el horario inicial, que Andrés amplió los recordatorios y actualizó la prueba de Inicio, y que Antonio completó después la búsqueda de To-Dos. [Ampliación y contraste de las pruebas](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/6dfec589fe69bed0a9d641c78c1d331a49bb4739)
+
+Dejé constancia de mi participación en la decisión conjunta de aplazar el alojamiento público, distinguiéndola de la entrega del proyecto mediante una release de GitHub y conservando la guía de despliegue como referencia futura. [Decisión compartida sobre el despliegue](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/2acc8772f973f9492fd40f8c435d10990b4bd8f5)
 
 ##### Documentación para quienes continuaban el desarrollo
 
