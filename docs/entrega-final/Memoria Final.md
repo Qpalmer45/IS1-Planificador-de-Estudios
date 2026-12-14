@@ -2445,6 +2445,8 @@ Preparé el [guion de defensa](https://github.com/Qpalmer45/IS1-Planificador-de-
 
 - **Simplificación de Inicio.** Retiré las tarjetas del catálogo de módulos sin quitar la navegación a las funcionalidades ni el resumen del plan semanal. Andrés actualizó después la prueba del panel para que comprobara el resumen en vez de exigir las tarjetas retiradas. [Cambio de Inicio](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/c1aaf63882503e9970d2901913728726774e0bc9) · [Actualización de la prueba](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/d135b94c8301b6191402a704e6689343c9ae59f5)
 
+- **Decisión sobre el despliegue.** Participé en la decisión conjunta del equipo de no desplegar la aplicación en un servidor por el momento. La [guía de despliegue](../DESPLIEGUE_GRATUITO.md) queda como referencia si retomamos esa opción más adelante. Esta decisión se refiere al alojamiento de StudyPlan, no a la entrega del proyecto mediante una release en GitHub.
+
 ##### Redacción y montaje de la memoria final
 
 Empecé incorporando al documento los apartados del enunciado. Después trabajé con los materiales que ya teníamos en la wiki y con los textos de mis compañeros. Mi parte consistió en reunirlos, contrastar las versiones y completar los puntos en los que faltaba explicar una decisión o aportar una evidencia. [Estructura inicial de la memoria](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/dd8fa62)
