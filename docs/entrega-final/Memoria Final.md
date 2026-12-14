@@ -2474,17 +2474,9 @@ Como Scrum Master trabajé en que se pudiera reconstruir qué habíamos previsto
 
 ### 7.4. Andrés Fernández Cordero — Desarrollo, backlog y trazabilidad
 
-#### Sprint 1
+#### Sprints 1 a 3
 
-En el historial de este sprint no se ha identificado una entrega individual.
-
-#### Sprint 2
-
-En el historial de este sprint no se ha identificado una entrega individual.
-
-#### Sprint 3
-
-En el historial de este sprint no se ha identificado una entrega individual.
+Mi aportación individual al repositorio empezó en el Sprint 4, con los recordatorios.
 
 #### Sprint 4
 
