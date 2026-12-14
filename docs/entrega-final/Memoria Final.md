@@ -2476,7 +2476,7 @@ Como Scrum Master trabajé en que se pudiera reconstruir qué habíamos previsto
 
 #### Sprints 1 a 3
 
-Mi aportación individual al repositorio empezó en el Sprint 4, con los recordatorios.
+En estos sprints participé en las reuniones del equipo y di mi opinión sobre la organización de los sprints y sobre las historias de usuario que definimos al principio. También estuve en contacto con mis compañeros por WhatsApp para avisarles de los errores que me iba encontrando. Es un trabajo que no dejó rastro en GitHub: mis primeros commits son del Sprint 4, con los recordatorios.
 
 #### Sprint 4
 
