@@ -27,6 +27,8 @@ La memoria se acompaña de enlaces a issues, commits, actas, documentos técnico
 
 ## 2. Scrum
 
+La [matriz de evidencias por sprint](Matriz-de-evidencias.md) enlaza las issues y los cambios de cada periodo y distingue la documentación reconstruida al cierre.
+
 ### 2.1. Estructura y funcionamiento del equipo Scrum
 
 | Integrante | Rol | Cuenta en GitHub |
@@ -2120,6 +2122,8 @@ UniMovil incorporó las correcciones y documentó su verificación en el [PR #91
 En el [registro de seguimiento](../rtf/Seguimiento.md) dejamos por escrito qué se corrigió, con qué prueba se comprobó y qué queda pendiente. Por ejemplo, cerramos las incidencias [#34](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/issues/34) y [#35](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/issues/35) con el commit y la prueba de cada una. También verificamos en una copia de SQLite que, al borrar una asignatura, no se pierden sus tareas y entregas (G5-04). Para G5-08 fijamos el objetivo semanal como reserva. Con una única asignatura y un objetivo de 95 minutos, el plan asignó 1.655 minutos en una semana amplia y 60 en una semana con una hora disponible. En el segundo caso comunicó un déficit de 35 minutos. La vista del plan muestra el objetivo y los minutos asignados a cada materia e indica el tiempo adicional cuando supera la reserva. Integramos esta mejora tras superar 23 pruebas Python y 19 de Jest. El seguimiento recoge la excepción a la revisión por pares (G4-G-01/G5-14).
 
 Al cierre documental, cuatro hallazgos siguen **corregidos, pero pendientes de verificar**. Los seis criterios de calidad se comprobarán sobre la versión definitiva (G4-M-07); las fichas ya incluyen evidencias, pero falta la confirmación de cada integrante (G4-L-09 y G5-15); y el histórico de riesgos no permite identificar al responsable de algunas decisiones (G5-29). La entrega no da por superadas las comprobaciones que aún no se han realizado ni asigna autorías sin respaldo. El [seguimiento](../rtf/Seguimiento.md#justificación-de-los-pendientes-de-verificación) detalla cada motivo.
+
+**Actualización del 15 de diciembre.** Los [seis controles sobre la versión candidata](Contraste-RTF.md) se superaron en `0c373bf`, con 219 pruebas de Python, 175 de Jest y una cobertura de Python del 93,98 %. Quedan la validación del ZIP oficial, las confirmaciones personales y la acreditación de las decisiones de riesgos indicadas en la matriz.
 
 ## 4. Reflexión sobre las estimaciones
 

@@ -1,5 +1,7 @@
 # Índice de evidencias de la entrega final
 
+[Matriz de evidencias por sprint](Matriz-de-evidencias.md) · [Verificación de los cuatro hallazgos de las RTF](Contraste-RTF.md)
+
 **Ingeniería del Software I · DGMAT · Grupo 6 · 2026–27.** Ruta de lectura para montar y comprobar la memoria. Sigue los apartados del documento «Instrucciones para la Entrega del Proyecto de Ingeniería del Software I - DGMAT» (1 de diciembre de 2026). La [memoria final](Memoria%20Final.md) reúne los apartados de entrega.
 
 | Apartado | Evidencias de partida | Qué debe quedar en la memoria |

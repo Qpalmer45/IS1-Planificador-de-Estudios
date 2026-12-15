@@ -242,6 +242,8 @@ Reconstruimos el seguimiento de riesgos a partir de las revisiones, retrospectiv
 
 ### Sprint Final · Seguimiento a 12 de diciembre de 2026
 
+[Contraste del 15 de diciembre con las actuaciones de cada sprint y su autoría](Matriz-de-evidencias.md).
+
 Durante la preparación de la entrega pudimos comprobar dos riesgos con casos concretos. Para R5, una prueba plantea una demanda de 600 minutos y una disponibilidad de 420. El resultado tiene que conservar los dos valores que importan al estudiante: 420 minutos asignados y 180 que siguen sin caber. Si cambiamos el reparto, ese ejemplo permite detectar que se han perdido minutos aunque la semana siga apareciendo en pantalla. [Pruebas del reparto de horas](../../tests/test_reparto_horas.py)
 
 Para R6, el hallazgo G5-04 nos llevó a comprobar qué pasaba con las actividades al borrar una asignatura. Con un examen asociado se rechazó el borrado. Sin examen, se pudo borrar la asignatura y se conservaron la tarea y la entrega. La comprobación se hizo sobre una copia de SQLite con datos ficticios. Para R9 quedó verificada la corrección de la matriz de riesgos. En el cambio de G5-08 aceptamos el riesgo de integrarlo directamente tras ejecutar las pruebas de objetivos, reparto y visualización. Registramos esta excepción a la revisión por pares en G4-G-01 y G5-14. [Seguimiento de las RTF](../rtf/Seguimiento.md)

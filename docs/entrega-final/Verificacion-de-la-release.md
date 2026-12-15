@@ -23,6 +23,8 @@ El [ejecutor Python](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/b
 
 ## 2. Resultados y alcance
 
+**15/12/2026.** [Control de los seis criterios sobre el ZIP local de 0c373bf](Contraste-RTF.md). La comprobación de la release oficial queda pendiente.
+
 | Fecha | Código probado | Entorno | Backend | Frontend | Aislamiento y límites |
 |---|---|---|---:|---:|---|
 | 08/12/2026 | [`71afe39`](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/tree/71afe39b8b328c2b9cf9e389a8bb32c5b976f55f) | Python 3.12.16; Node.js 24.22.3 | 216/216 (`python tests/run_tests.py`) | 166/166; 10 suites (`npm run test:frontend`) | Copia temporal sin `todos.db` de desarrollo al terminar. No incluye validación de la URL pública. |
