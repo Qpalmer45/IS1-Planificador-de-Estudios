@@ -2562,6 +2562,16 @@ También hubo que corregir cosas que sonaban bien y no estaban respaldadas. Un b
 
 En las pruebas me sirvió para localizar fallos. El 14 de diciembre, al ejecutar las dos baterías, una prueba de Python falló porque buscaba en Inicio un bloque que ya habíamos retirado. Antes de tocar nada comprobamos si el error estaba en la aplicación o en la prueba. Era la prueba, y bastó con cambiar una línea. [Corrección de la prueba](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/d135b94c8301b6191402a704e6689343c9ae59f5) · [Registro de seguimiento de las RTF](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/3969350bc651696a11c47c629e56d39fd765da96)
 
+#### Pablo Hernández Roldán
+
+Durante el proyecto utilicé principalmente **Google Antigravity** para generar y comentar el código, y **ChatGPT** y **Gemini** para entenderlo. Mi flujo habitual de trabajo empezaba redactando un prompt largo y detallado para Antigravity en el que especificaba el contexto, los objetivos, las tareas concretas y los archivos que había que modificar. Cuando la IA terminaba, le pedía iterar sobre lo que había hecho para ajustarlo a lo que necesitaba y, después, le pedía que comentara el código generado.
+
+Para revisar lo implementado sin perderme en los detalles desde el primer momento, miraba primero la estructura general de las funciones para saber qué hacía cada una, sin preocuparme todavía por cómo estaba implementada por dentro. Una vez tenía clara esa visión general, pedía ayuda a ChatGPT o a Gemini para entender el código en detalle. En los casos en los que había demasiadas funciones o eran muy largas, me centraba en las más importantes. Además, en varias ocasiones le pedí directamente a la IA que comentara fragmentos de código que no entendía para facilitar su comprensión. Cuando me quedaba clara la implementación, testeaba las nuevas funciones y, si todo funcionaba bien, hacía commit. En caso de errores, le explicaba a Antigravity qué fallaba y por qué, y repetía el ciclo. [Comentado de funciones](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/b0e15c8a4037ad27b7af41b9b460ea42d87cf24f)
+
+Un cambio importante que implementé con ayuda de la IA fue reestructurar el archivo `app.py` del backend y dividirlo en archivos más pequeños dentro del paquete `backend/` para lograr una mayor modularización, lo cual no solo mejoró la organización del servidor sino que también ayudó a entender mejor el código. Para generar la documentación, también utilicé la IA como apoyo en la redacción y para sintetizar todos los cambios y la información repartida en diferentes partes del proyecto. [Reorganización del backend](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/6b0a96d73e3100d83e1570ee97f3a22d477a63c8)
+
+A modo de reflexión final, muy frecuentemente no entendía el código usado, ya que trataba conceptos y funciones que no habíamos dado en clase, pero gracias a las explicaciones de la IA logré al menos hacerme una idea general de lo que hacía. Ha sido una herramienta muy útil para avanzar en el proyecto, aunque me ha faltado sentirme más en control porque a menudo no sabía exactamente qué estaba haciendo el código y tenía que confiar en la IA y en sus explicaciones.
+
 [Volver al índice](#indice)
 
 <a name="sec7"></a>
