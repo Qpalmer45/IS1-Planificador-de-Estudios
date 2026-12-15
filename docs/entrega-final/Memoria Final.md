@@ -1191,8 +1191,8 @@ De las 21 historias entregadas, solo HU06 presenta independencia parcial. Para g
 
 **Referencia de cierre reconstruida.** El historial de `main` al 02/10/2026 corresponde al commit [`6b052b8`](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/6b052b8). Las [issues #1–#20](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/issues?q=is%3Aissue+created%3A2026-09-18..2026-10-02) documentan el Product Backlog inicial.
 
-* **Logros alcanzados:** Se cumplió el objetivo de planificación inicial del proyecto junto con la elaboración de Historias de usuario y un tablero de workflow. También se empezó a usar Github para el control de versiones y la documentación. Se consiguió en su totalidad las metas que se propusieron al principio del sprint .
-* **Problemas encontrados:** Al ser la primera vez que se trabaja de este modo, el ritmo inicial fue lento y no se realizó desarrollo de código en este sprint. En concreto, fue difícil manejar las distintas funcionalidades que ofrece Github y a la hora de hacer las historias de usuario, hubo algunos problemas en cuanto a decidir si se estaba redactando realmente una historia de usuario, la existencia de algunas dependencias entre algunas de ellas, y que algunas contenían esencialmente la misma funcionalidad que otras o parte de ella. 
+* **Logros alcanzados:** Se cumplió el objetivo de planificación inicial del proyecto junto con la elaboración de Historias de usuario y un tablero de workflow. También se empezó a usar GitHub para el control de versiones y la documentación. Se consiguió en su totalidad las metas que se propusieron al principio del sprint .
+* **Problemas encontrados:** Al ser la primera vez que se trabaja de este modo, el ritmo inicial fue lento y no se realizó desarrollo de código en este sprint. En concreto, fue difícil manejar las distintas funcionalidades que ofrece GitHub y a la hora de hacer las historias de usuario, hubo algunos problemas en cuanto a decidir si se estaba redactando realmente una historia de usuario, la existencia de algunas dependencias entre algunas de ellas, y que algunas contenían esencialmente la misma funcionalidad que otras o parte de ella. 
 * **Próximos pasos:** ya se discutirá en el próximo Sprint planning, pero en el siguiente Sprint se quiere empezar ya a desarrollar el código de la aplicación web.
 
 Una demostración y explicación mas detallada sobre lo logrado en este sprint:
@@ -1337,7 +1337,7 @@ En los Sprints 4 y 5 se nota el cambio: cinco historias en el Sprint 4 y la part
 
 [Wiki](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/wiki/Sprint-1)
 
-**Análisis general sobre el flujo de trabajo empleado:** se empezó a trabajar con el método Scrum, intentando aplicar las técnicas relacionadas da este. Se escogieron una serie de tareas para realizar este Sprint y se fueron realizando a lo largo de las dos semanas. Se realizaron pequeños Daily Scrum entre clases o en el desplazamiento entre facultades y se comunicaron avances por un chat grupal.  
+**Análisis general sobre el flujo de trabajo empleado:** se empezó a trabajar con el método Scrum, intentando aplicar las técnicas relacionadas de este. Se escogieron una serie de tareas para realizar este Sprint y se fueron realizando a lo largo de las dos semanas. Se realizaron pequeños Daily Scrum entre clases o en el desplazamiento entre facultades y se comunicaron avances por un chat grupal.  
 **Puntos que salieron bien:** la comunicación entre nosotros, al ser un grupo reducido, fue fácil y permitió saber qué se había avanzado.  
 **Puntos que pueden mejorarse:** como se dijo en el Sprint review, al ser una nueva forma de trabajar, el flujo fue lento y a veces tedioso. Además, aunque se tenía en cuenta la duración del Sprint, se acabaron retrasando las tareas a la segunda mitad de este en lugar de un trabajo más repartido en el tiempo.  
 **Cosas a recordar para futuros Sprints:** se debe gestionar mejor la realización de tareas en el tiempo del Sprint y tener en cuenta otros factores que pueden influenciarlo.
@@ -1451,7 +1451,7 @@ Lo que no conseguimos resolver del todo fue el reparto del trabajo a lo largo de
 Establecer la visión general de la idea del proyecto, además de sus funcionalidad y product backlog inicial:
 * Definir las Historias de Usuario iniciales del Product Backlog y registrarlas como Issues en GitHub.
 * Configurar el tablero Kanban en GitHub Projects para gestionar el flujo de trabajo (Workflow).
-* Empezar la documentación en Github (además de las Historias de Usuario, el read.me, licencia, etc).  
+* Empezar la documentación en GitHub (además de las Historias de Usuario, el read.me, licencia, etc).  
 No hay un Sprint backlog pues es en este primer Sprint en el que desarrollaremos las Historias de Usuario que tomaremos para realizar en los siguientes.
 
 #### Sprint 2 — Selección de tecnologías y diseño inicial
@@ -2394,7 +2394,7 @@ Al probar el planificador nos interesaba comprobar tres cosas: cómo reparte las
 
 Para el **reparto de horas** escogimos ejemplos cuyo resultado pudiéramos calcular a mano. En uno de ellos una asignatura necesita 600 minutos y solo hay una hora libre al día durante una semana. Al llamar al generador comprobamos dos cantidades con `unittest`: que asigna 420 minutos y que deja 180 pendientes. Si solo mirásemos que ha generado siete días, se nos podría pasar un error en la suma. [Pruebas del reparto](../../tests/test_reparto_horas.py)
 
-Para las **rutas de Flask** usamos su cliente de pruebas y una base SQLite temporal. En HU04 probamos qué ocurre al crear y al editar una actividad con fecha de ayer, de hoy y de mañana. Elegimos las tres fechas porque el fallo puede estar justo en el límite: rechazar ayer está bien, pero rechazar hoy impediría apuntar una entrega para ese mismo día. Tambien comprobamos qué pasa al actualizar una base antigua: la inicializamos dos veces y verificamos que conserva los datos. [Pruebas de la aplicación](../../tests/test_app.py)
+Para las **rutas de Flask** usamos su cliente de pruebas y una base SQLite temporal. En HU04 probamos qué ocurre al crear y al editar una actividad con fecha de ayer, de hoy y de mañana. Elegimos las tres fechas porque el fallo puede estar justo en el límite: rechazar ayer está bien, pero rechazar hoy impediría apuntar una entrega para ese mismo día. También comprobamos qué pasa al actualizar una base antigua: la inicializamos dos veces y verificamos que conserva los datos. [Pruebas de la aplicación](../../tests/test_app.py)
 
 Para la **interfaz** usamos Jest y jsdom. Podemos preparar las respuestas que recibiría el navegador y comprobar qué ocurre al interactuar con la página. Por ejemplo, si el alumno ya tiene un horario y falla la petición para generar otro, debe seguir viendo el anterior. Otro caso comprueba que al recargar la página recupera tanto el horario como los parámetros que eligió. La tabla de trazabilidad recoge las HU que revisamos y el nombre del test donde se puede comprobar cada caso. [Pruebas de la interfaz](../../tests/plan.test.js) · [Tabla de HU y pruebas](04-Codigo-y-pruebas.md#trazabilidad-entre-historias-y-pruebas)
 
@@ -2446,9 +2446,9 @@ Para ejecutar solo el backend sin medir cobertura basta con `python tests/run_te
 
 ### 5.5. Qué pasa con los datos al actualizar
 
-Una instalación nueva empieza con las tablas vacías. Para probar una actualización preparamos una base antigua con un usuario, un To-Do ya marcado como completado y una asigntura de dificultad alta. Ejecutamos dos veces la inicialización, igual que si el alumno volviera a arrancar la aplicación después de actualizarla. El caso comprueba que la tarea sigue completada y que la asignatura conserva su dificultad.
+Una instalación nueva empieza con las tablas vacías. Para probar una actualización preparamos una base antigua con un usuario, un To-Do ya marcado como completado y una asignatura de dificultad alta. Ejecutamos dos veces la inicialización, igual que si el alumno volviera a arrancar la aplicación después de actualizarla. El caso comprueba que la tarea sigue completada y que la asignatura conserva su dificultad.
 
-Después se guarda un usuario nuevo con su propia tarea y asignatura y se compruban sus fechas de creación. Así cubrimos los dos usos de la misma base: recuperar lo que el alumno ya tenía y seguir guardando datos tras la actualización. [Prueba de migración en SQLite](../../tests/test_app.py)
+Después se guarda un usuario nuevo con su propia tarea y asignatura y se comprueban sus fechas de creación. Así cubrimos los dos usos de la misma base: recuperar lo que el alumno ya tenía y seguir guardando datos tras la actualización. [Prueba de migración en SQLite](../../tests/test_app.py)
 
 [Volver al índice](#indice)
 
@@ -3033,7 +3033,7 @@ También aclaré la denominación de StudyPlan, documenté la personalización d
 
 #### Sprint 1
 
-Dentro del primer Sprint en el cual se desarrollaron las Historias de Usuario y se inició el trabajo en Github, ayudé en la elaboración de las historias de usuario que redactamos inicialmente para el proyecto.
+Dentro del primer Sprint en el cual se desarrollaron las Historias de Usuario y se inició el trabajo en GitHub, ayudé en la elaboración de las historias de usuario que redactamos inicialmente para el proyecto.
 
 #### Sprint 2
 
@@ -3053,7 +3053,7 @@ En las asignaturas, una misma operación se podía comportar de manera distinta 
 
 También trabajé en que las pruebas pudieran seguir usándose después de integrar cambios de varias personas. Reuní los casos de backend tras la integración de ramas y conservé sus comentarios. Para el frontend incorporé la configuración de Jest, una suite para la aplicación y las instrucciones de ejecución en el README de pruebas. Dejé separado qué podía comprobar el cliente de Flask y qué necesitaba ejecutar el JavaScript de la página. [Integración de las pruebas](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/89e624c54d3d8e54388de4252588aa8300d61c1c) · [Suite e instrucciones de Jest](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/1b70c3e70707abf611d6da0958c04bb781570375)
 
-Finalmente, documenté el desarrollo del sprint en la wiki del Github incluyendo el goal, planning, review y retrospective.
+Finalmente, documenté el desarrollo del sprint en la wiki del GitHub incluyendo el goal, planning, review y retrospective.
 
 #### Sprint 4
 
@@ -3077,7 +3077,7 @@ También revisé el plan desde la pantalla en la que empieza a usarlo el estudia
 
 Otro caso cuyo seguimiento revisamos fue la baja de una cuenta. Si fallaba el proveedor de identidad, la cuenta podía seguir activa después de haber perdido sus adjuntos. Durante la revisión se distinguieron el fallo inicial y el reintento posterior, porque los archivos debían conservarse en el primero y eliminarse al completarse la baja. El acta recoge la respuesta del equipo de UniMovil y las pruebas de regresión que aportó. Mi participación fue revisar ese comportamiento y su evidencia junto al grupo.
 
-Finalmente, estuve a cargo de la redacción de la documentación relacionada a este Sprint, recopilándola dentro de su respectivo apartado de "Sprint 5" en la wiki del Github.
+Finalmente, estuve a cargo de la redacción de la documentación relacionada a este Sprint, recopilándola dentro de su respectivo apartado de "Sprint 5" en la wiki del GitHub.
 
 #### Sprint Final
 

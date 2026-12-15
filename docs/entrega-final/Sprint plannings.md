@@ -9,7 +9,7 @@ Recopilación alineada con el [apartado 2.5 de la Memoria Final](Memoria%20Final
 Establecer la visión general de la idea del proyecto, además de sus funcionalidad y product backlog inicial:
 * Definir las Historias de Usuario iniciales del Product Backlog y registrarlas como Issues en GitHub.
 * Configurar el tablero Kanban en GitHub Projects para gestionar el flujo de trabajo (Workflow).
-* Empezar la documentación en Github (además de las Historias de Usuario, el read.me, licencia, etc).  
+* Empezar la documentación en GitHub (además de las Historias de Usuario, el read.me, licencia, etc).  
 No hay un Sprint backlog pues es en este primer Sprint en el que desarrollaremos las Historias de Usuario que tomaremos para realizar en los siguientes.
 
 ## Sprint 2 — Selección de tecnologías y diseño inicial
