@@ -6,10 +6,10 @@
 
 | Apartado | Acceso directo |
 |---|---|
-| [1. Introducción](#sec1) | Producto y objetivos |
+| [1. Introducción](#sec1) | [Producto y objetivos](#sec1) |
 | [2. Scrum](#sec2) | [Equipo](#scrum1) · [48 historias](#scrum2) · [Reviews](#scrum3) · [Retrospectivas](#scrum4) · [Planificación](#scrum5) · [Product Backlog](#scrum6) · [Sprint Backlog](#scrum7) · [GitHub](#scrum8) |
 | [3. Gestión](#sec3) | [Riesgos](#riesgos) · [Revisiones técnicas](#revisiones) · [Seguimiento de hallazgos](../rtf/Seguimiento.md) |
-| [4. Estimaciones](#sec4) | Desviaciones, ajustes y límites |
+| [4. Estimaciones](#sec4) | [Desviaciones, ajustes y límites](#sec4) |
 | [5. Código](#sec5) | [Resultados](#resultados) · [Repetir las pruebas](#repetir) · [Verificación de la entrega](Verificacion-de-la-release.md) |
 | [6. Uso de IA](#sec6) | [Ejemplos y decisiones del equipo](#ejemplosia) |
 | [7. Aportaciones](#sec7) | [Joaquín](#ficha1) · [Antonio](#ficha2) · [Yong Sheng](#ficha3) · [Andrés](#ficha4) · [Pablo](#ficha5) |
@@ -2791,6 +2791,8 @@ Organicé los documentos de Scrum, las RTF y los materiales de apoyo en carpetas
 
 Corregí la explicación de HU18 en el Product Backlog: las estadísticas necesitan sesiones persistidas y su estado de realización (HU14), no las funciones de editar o replanificar sesiones (HU10 y HU15). Así queda claro qué trabajo hace falta para medir lo realizado, en vez de contar las horas solo planificadas. [Corrección del backlog](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/ee5c7b78f196e611704cf17679dabd245c87fbbd)
 
+Revisé el cierre documental de la memoria con una matriz de evidencias por sprint y contrasté el estado de los controles de las RTF. Después dejé registradas las cinco confirmaciones individuales, el cierre por excepción de la repetición de los controles y de dos decisiones históricas de riesgos, y corregí la atribución de la revisión de UniMovil para distinguir mi papel como jefe de revisión y registrador del de Yong Sheng como revisor. En la misma revisión reorganicé la navegación con un índice enlazado, accesos a las historias y a las fichas, y corregí los enlaces que todavía no llevaban a su evidencia. [Contraste de las RTF y evidencias](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/32d5ad5fc7052ef92001dc9a68488f3ae755c1e9) · [Cierre, autorías y navegación](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/fce9d3ab319742a20d28ccc0195499ab94817417) · [Enlace histórico de la ficha de Pablo](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/609bf121f8ab732e01dc1c5014b7b8b7b0332f3f) · [Accesos finales del índice](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/6354446f5864d070c89247394958e3e43b4d4ade)
+
 ###### 3. Riesgos y revisiones técnicas
 
 Incorporé el material de riesgos de la wiki. Para el 3.2 reuní las revisiones realizadas y recibidas, identifiqué los informes y actas pendientes en aquel momento y agrupé los documentos de UniMovil bajo [una sola entrada del apartado 3.2](#rtf-documental-de-unimovil), para consultar los hallazgos y sus acuerdos en el mismo sitio. [Traslado desde la wiki](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/5394f4f) · [Seguimiento documental de las RTF](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/98454a2)
@@ -2814,6 +2816,8 @@ Documenté la corrección del Sudoku cuando «Comprobar» no podía conectarse c
 ###### 6. Uso de IA generativa
 
 Redacté cómo utilizamos la IA para aprender las tecnologías, generar código y preparar documentación. Expliqué mi uso de ChatGPT con un ejemplo de revisión de datos y preparé la tabla para que cada compañero pudiera indicar su herramienta. [Redacción del apartado](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/8534b72) · [Herramientas por integrante](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/9023f5a) · [Ejemplo personal](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/807f0af)
+
+Aclaré que la IA tuvo un papel importante en la generación de código y pruebas: no se limitó a resolver dudas, sino que produjo primeras implementaciones y casos de prueba que después adaptamos y contrastamos con los criterios de aceptación y las baterías automatizadas. [Aclaración del uso de IA](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/0c373bf5a297c9198297fadec56011d55bb27e7a)
 
 En el apartado 6.5 expliqué cómo concreté las reglas de fechas de HU04, qué implementación y pruebas pedí a ChatGPT y cómo contrasté sus sugerencias con las fichas y la memoria. Uno de los problemas detectados fue que el apartado 2.6 solo tenía título. Para UniMovil acoté la revisión documental a los sprints 1 a 9, expliqué el apoyo de la IA en la revisión del código y la redacción de observaciones y recogí en el acta los acuerdos de la reunión.
 
@@ -3131,7 +3135,7 @@ En el arranque del proyecto participé en las reuniones iniciales del equipo par
 
 #### Sprint 2
 
-Durante este sprint me encargué de probar el funcionamiento inicial de la aplicación y de actualizar directamente la wiki del proyecto con capturas de pantalla para apoyar la presentación en clase, de modo que quedara constancia visual del avance real del producto. También creé y actualicé el pie de página de la wiki para unificar la navegación entre apartados. [Historial del pie de página](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/wiki/_Footer/_history)
+Durante este sprint me encargué de probar el funcionamiento inicial de la aplicación y de actualizar directamente la wiki del proyecto con capturas de pantalla para apoyar la presentación en clase, de modo que quedara constancia visual del avance real del producto. También creé y actualicé el pie de página de la wiki para unificar la navegación entre apartados. [Pie de página de la wiki del 19 de octubre](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/wiki/_Footer/33684c178ef4ec5f14c69f8b469e3fb56fbe7cce)
 
 Además, añadí comentarios al código existente para mejorar su legibilidad y facilitar que todos los integrantes del grupo entendiéramos el flujo entre las primeras vistas y el servidor antes de seguir ampliando funcionalidades.
 
