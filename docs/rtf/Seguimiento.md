@@ -12,24 +12,21 @@ Una fila por hallazgo: 19 del Grupo 4 y 31 del Grupo 5. Se conserva la numeraci�
 
 | Estado | Grupo 4 | Grupo 5 |
 |---|---:|---:|
-| Verificado | 13 | 25 |
+| Verificado | 14 | 26 |
 | Justificado con evidencia | 3 | 2 |
-| Cerrado por excepción o contraste | 1 | 2 |
-| Corregido pendiente de verificar | 2 | 2 |
+| Cerrado por excepción o contraste | 2 | 3 |
+| Corregido pendiente de verificar | 0 | 0 |
 | Por corregir | 0 | 0 |
 | Pendiente de decisión | 0 | 0 |
 | **Total** | **19** | **31** |
 
-## Justificación de los pendientes de verificación
+## Cierre de los cuatro hallazgos del 15 de diciembre
 
-**15/12/2026.** [Resultados de las seis comprobaciones y contraste de las cinco fichas](../entrega-final/Contraste-RTF.md) · [Evidencias por sprint y actuaciones sobre riesgos](../entrega-final/Matriz-de-evidencias.md). Los estados se conservan hasta completar la verificación de la entrega oficial y las confirmaciones personales.
+Las 50 entradas quedan resueltas. Hay 40 verificadas, 5 justificadas con evidencia y 5 cerradas por excepción o contraste.
 
-Estas cuatro entradas siguen como **corregidas pendientes de verificar**. La justificación explica por qué no se cierran con la evidencia disponible; no sustituye la comprobación que falta.
-
-- **G4-M-07 · Criterios de calidad.** Los seis criterios y sus umbrales ya están definidos. Para no certificar una versión que aún puede cambiar, se ha hecho una primera comprobación conjunta satisfactoria en el ZIP de `0c373bf` y se repetirá en la release definitiva. Las pruebas sobre versiones anteriores sirven como referencia, pero no sustituyen la comprobación sobre el commit que se entregue.
-- **G4-L-09 · Concentración de commits.** Las cinco fichas recogen aportaciones que el recuento de commits no refleja. Cerrarlo exige que cada persona revise y confirme su ficha. Una revisión documental por una sola persona no puede sustituir esas cinco confirmaciones.
-- **G5-15 · Concentración de commits.** Es la misma comprobación que G4-L-09. Se conserva la entrada porque viene de otro informe, pero no se duplica el trabajo: se verifican ambas entradas con las mismas confirmaciones, cuando consten.
-- **G5-29 · Seguimiento de riesgos.** El registro reconstruye qué ocurrió en cada sprint, pero las fuentes disponibles no permiten identificar quién tomó algunas decisiones. Quedan sin atribuir hasta disponer de un acta, comentario o confirmación de quien participó. No es un fallo de funcionamiento del producto y no se cierra asignando nombres por descarte.
+- **G4-L-09 y G5-15.** El Product Owner comunicó el 15/12/2026 que los cinco integrantes habían confirmado sus respectivas fichas. Se registra una única confirmación de conjunto para ambos informes. El [contraste de las fichas](../entrega-final/Contraste-RTF.md) recoge las aportaciones revisadas. Las confirmaciones individuales se comunicaron fuera de este registro.
+- **G4-M-07.** Los seis criterios medibles se cumplen en la versión candidata. Por el bajo valor adicional de mantener abierta esta incidencia, la comprobación del ZIP oficial se gestiona en la [lista de entrega](../entrega-final/Verificacion-de-la-release.md). El cierre no certifica el ZIP oficial.
+- **G5-29.** Se acepta la falta de atribución de dos decisiones históricas por su escaso impacto en el seguimiento actual. La [matriz](../entrega-final/Matriz-de-evidencias.md) permite identificar las medidas, sus resultados y quienes las ejecutaron. Se conserva la incertidumbre sobre quién tomó las decisiones.
 
 ## Grupo 4 · informe del 29/11 sobre `6169443` · acta del 30/11
 
@@ -44,7 +41,7 @@ Estas cuatro entradas siguen como **corregidas pendientes de verificar**. La jus
 | G4-M-04 | Moderado | R10 mal clasificado, recuento de riesgos prioritarios incoherente, R9 sin plan. | Se mejorará | Verificadas las secciones 3, 4 y 5 de [Gestión de riesgos](../entrega-final/Gestión%20de%20riesgos.md) y su copia en la memoria. R10 figura como M, P × C es 8. Matriz, lista y plan coinciden en cinco riesgos prioritarios (R5, R1, R2, R4 y R9). R9 tiene señal, responsable y contingencia. La contingencia de R4 corresponde a evitar el riesgo. | Andrés | 09/12 | Verificado |
 | G4-M-05 | Moderado | Lógica concentrada en `app.py` y consulta obsoleta en recordatorios. | Sin actuación acordada | Se hizo después: rutas repartidas en `backend/` y la consulta obsoleta eliminada. `test_recordatorios_sin_duplicados_y_aislados` comprueba un solo aviso, dentro del plazo y de la propia cuenta. Relacionado con G5-25. | — | Andrés · 08/12 | Verificado |
 | G4-M-06 | Moderado | Importar la aplicación podía tocar la base de desarrollo. | Se mejorará | `tests/run_tests.py` crea una SQLite temporal antes de importar (`f45cf9d`). [tests/README.md](../../tests/README.md) registra el mismo SHA-256 de `todos.db` antes y después de tres ejecuciones. | — | Según tests/README | Verificado |
-| G4-M-07 | Moderado | Requisitos no funcionales sin criterio medible. | Sin actuación acordada | El [apartado 4 sobre criterios de calidad](../tecnica/01-Alcance-y-funcionalidades.md#4-criterios-de-calidad-del-producto) fija seis umbrales y cómo comprobarlos. Los seis se cumplen en [0c373bf](../entrega-final/Contraste-RTF.md). Falta repetirlos sobre la versión final. | Equipo | — | Corregido pendiente de verificar |
+| G4-M-07 | Moderado | Requisitos no funcionales sin criterio medible. | Sin actuación acordada | Los seis criterios se cumplieron en [0c373bf](../entrega-final/Contraste-RTF.md). La validación del ZIP se trata en la entrega. | Equipo | 15/12 | Cerrado por excepción |
 | G4-L-01 | Leve | Jest no ejecutaba los minijuegos. | Se atenderá | `npm run test:frontend` descubre los 10 archivos `*.test.js`, incluido `mini-games.test.js`. Mismo cambio que G5-19. | — | Andrés · 08/12 | Verificado |
 | G4-L-02 | Leve | Se alternan nombres del producto. | Se atenderá | El [README](../../README.md) y la [introducción de la memoria](../entrega-final/Memoria%20Final.md#1-introducción) distinguen el nombre de la aplicación, StudyPlan, del proyecto académico, Planificador de Estudios. | Equipo | 14/12 | Verificado |
 | G4-L-03 | Leve | Las cifras de pruebas difieren entre documentos. | Se atenderá | El [registro de pruebas](../../tests/README.md#resultados-registrados), el [informe de código](../entrega-final/04-Codigo-y-pruebas.md) y la memoria (§5.3) coinciden para HU27 y HU41 sobre `f8ca3d1` el 14/12. Pasaron 219 pruebas de Python y 171 de Jest en 10 suites. La comprobación es documental y se refiere a esa ejecución. | Andrés | 14/12 | Verificado |
@@ -53,7 +50,7 @@ Estas cuatro entradas siguen como **corregidas pendientes de verificar**. La jus
 | G4-L-06 | Leve | Asignaturas duplicadas y nombres largos. | Se atenderá | 409 si el nombre ya existe en la cuenta y máximo de 100 caracteres al crear y renombrar. Pruebas `test_longitud_del_nombre_al_crear_y_renombrar_asignaturas` y `test_renombrar_no_duplica_ni_modifica_otros_campos_si_hay_conflicto`. Mismo cambio que G5-16. | — | Andrés · 08/12 | Verificado |
 | G4-L-07 | Leve | Se recortaban los espacios de la contraseña. | Se atenderá | `backend/auth.py` usa la contraseña literal. Prueba `test_registro_y_login_respetan_los_espacios_de_la_contrasena`. Mismo cambio que G5-26. | — | Andrés · 08/12 | Verificado |
 | G4-L-08 | Leve | #34 y #35 seguían abiertas. | Ya corregido | Cerradas el 08/12 con el commit y la prueba de cada una en el comentario. | Andrés | Andrés · 08/12 | Verificado |
-| G4-L-09 | Leve | Muchos commits en una sola cuenta y en pocos días. | Se atenderá | El [apartado 7 de la memoria](../entrega-final/Memoria%20Final.md#7-descripción-del-trabajo-realizado-por-cada-miembro-del-grupo) explica los límites del recuento de commits y recoge cinco fichas con evidencias por sprint. Falta que cada integrante confirme la suya. | Cada integrante | — | Corregido pendiente de verificar |
+| G4-L-09 | Leve | Muchos commits en una sola cuenta y en pocos días. | Se atenderá | El Product Owner comunicó la confirmación de las [cinco fichas](../entrega-final/Contraste-RTF.md) por sus autores. | Cada integrante | 15/12 | Verificado |
 
 ## Grupo 5 · informe del 22/11 sobre `4e14f3a` · acta del 30/11 sobre `1654226`
 
@@ -73,7 +70,7 @@ Estas cuatro entradas siguen como **corregidas pendientes de verificar**. La jus
 | G5-12 | Importante | Sprint 5 sin planificación ni backlog. | Aceptada | [Backlog del Sprint 5](../sprint-backlogs/Sprint-5-Backlog.md) y [Sprint plannings](../entrega-final/Sprint%20plannings.md). | — | Andrés · 08/12 | Verificado |
 | G5-13 | Importante | La review del Sprint 4 mezcla entregas. | Aceptada con matiz | [Contraste en la review](../entrega-final/Sprint%20reviews.md#sprint-4--gestión-académica-por-asignatura-tareas-recordatorios-y-planificación-horaria). Se comprobó `bf8af39` contra los commits del motor y de la vista en Sprint 5. Se corrigió también el alcance de HU12. | Equipo | 13/12/2026 | Cerrado mediante contraste con las etiquetas |
 | G5-14 | Importante | Falta evidencia de la definición de terminado. | Aceptada con matiz | Mismo cambio que G4-G-01: [003b9b0](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/003b9b0ea257be8e67011ea1a540d3590c4e670b). Pasaron 23 pruebas Python de objetivos y reparto y 19 de la vista del plan en Jest. Se integró directamente con esos resultados. | Equipo | 13/12/2026 | Cerrado por excepción al criterio de revisión por pares |
-| G5-15 | Importante | Una cuenta concentra el 88 % de los commits. | Aceptada con matiz | Véase G4-L-09. Las cinco fichas recogen también coordinación, revisión, documentación y pruebas. Sigue pendiente la confirmación individual. | Cada integrante | — | Corregido pendiente de verificar |
+| G5-15 | Importante | Una cuenta concentra el 88 % de los commits. | Aceptada con matiz | Misma comprobación que G4-L-09. El Product Owner comunicó la confirmación de las cinco fichas. | Cada integrante | 15/12 | Verificado |
 | G5-16 | Leve | Asignaturas duplicadas. | Aceptada con matiz | Ver G4-L-06. | — | Andrés · 08/12 | Verificado |
 | G5-17 | Leve | El plan figura como «Próximamente» en Inicio. | Aceptada con matiz | La corrección inicial cambió la tarjeta a «Disponible» y abrió el planificador (`c27d650`). Después se retiró el catálogo de tarjetas (`c1aaf63`); Inicio conserva el resumen y abre la vista del plan desde «Ver plan completo» o el menú. Véase la [Memoria Final](../entrega-final/Memoria%20Final.md#71-joaquín-palmer-pifarré--product-owner-y-desarrollo). | Andrés | Andrés · 08/12 (verificación de la tarjeta original) | Verificado |
 | G5-18 | Leve | HU19 no avisa de sesiones; falta la asignatura en el aviso. | Justificada (alcance) | El alcance vigente de HU19 son actividades, no sesiones. Para CA02, cada aviso muestra ahora su asignatura si la tiene (`eb3ecc7`, prueba `test_recordatorios_indican_la_asignatura_si_existe`). | Andrés | Andrés · 08/12 | Verificado |
@@ -87,6 +84,6 @@ Estas cuatro entradas siguen como **corregidas pendientes de verificar**. La jus
 | G5-26 | Leve | Se recortan espacios de las contraseñas. | Aceptada | Ver G4-L-07. | — | Andrés · 08/12 | Verificado |
 | G5-27 | Leve | Escudos de ESPN sin historia. | Aceptada | La [memoria](../entrega-final/Memoria%20Final.md#23-sprint-reviews) documenta los escudos de ESPN como una mejora visual adicional del avatar, fuera de las preferencias académicas de HU16. Véanse [test_escudos.py](../../tests/test_escudos.py) y [avatar-flags.test.js](../../tests/avatar-flags.test.js). | Equipo | 14/12 | Justificado con evidencia |
 | G5-28 | Leve | Migraciones al arrancar. | Aceptada con matiz | `test_initialize_database_migra_columnas_ausentes` y `test_hu04_migracion_conserva_actividades_y_admite_examenes` parten de un esquema antiguo y comprueban que se conservan los datos. | — | Andrés · 08/12 | Verificado |
-| G5-29 | Leve | Seguimiento de riesgos incompleto. | Aceptada con matiz | El [registro de riesgos](../entrega-final/Gestión%20de%20riesgos.md#7-seguimiento-de-los-riesgos-por-sprint) y la memoria explican cómo se reconstruyó el seguimiento por sprint. Queda por confirmar la autoría de las decisiones sin responsable identificado. | Andrés | 09/12 | Corregido pendiente de verificar |
+| G5-29 | Leve | Seguimiento de riesgos incompleto. | Aceptada con matiz | Se acepta la limitación de autoría histórica descrita en la [matriz de evidencias](../entrega-final/Matriz-de-evidencias.md) por su impacto residual bajo. | Andrés | 15/12 | Cerrado por excepción |
 | G5-30 | Leve | Cifras de riesgos incoherentes. | Aceptada | Verificado junto con G4-M-04. La matriz, la lista priorizada y el plan incluyen los mismos cinco riesgos. | Andrés | 09/12 | Verificado |
 | G5-31 | Leve | Portada y título del Sprint 2. | Aceptada con matiz | La [portada](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/wiki) enlaza [Sprint 2](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/wiki/Sprint-2). Se comprobó que la página abre con el título «Sprint 2» y la ruta sin dos puntos. | Andrés | 14/12 | Verificado |

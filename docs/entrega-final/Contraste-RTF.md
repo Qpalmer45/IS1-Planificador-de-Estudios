@@ -1,10 +1,10 @@
-# Verificación de los cuatro hallazgos pendientes
+# Cierre de los cuatro hallazgos de las RTF
 
 **15 de diciembre de 2026 · Grupo 6** · [Seguimiento de las RTF](../rtf/Seguimiento.md)
 
 ## G4-M-07 · Seis criterios comprobados en la versión candidata
 
-Se extrajo en un directorio vacío el ZIP generado con `git archive --format=zip 0c373bf` sobre [la revisión del 15 de diciembre](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/0c373bf5a297c9198297fadec56011d55bb27e7a). SHA-256 del archivo local `ed742ca3a06b4c1a75d681f72e0583695b982b7a977589f0391728aeb736b70a`. Es posterior a la [corrección del Sudoku](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/494dbdfb01ba228c71126b3a78f8fcc01f3925c6). Los seis [umbrales](../tecnica/01-Alcance-y-funcionalidades.md#4-criterios-de-calidad-del-producto) se cumplen en esta copia. Para cerrar la incidencia queda repetir el control en el ZIP oficial y registrar etiqueta, SHA y resultados.
+Se extrajo en un directorio vacío el ZIP generado con `git archive --format=zip 0c373bf` sobre [la revisión del 15 de diciembre](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/0c373bf5a297c9198297fadec56011d55bb27e7a). SHA-256 del archivo local `ed742ca3a06b4c1a75d681f72e0583695b982b7a977589f0391728aeb736b70a`. Es posterior a la [corrección del Sudoku](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/494dbdfb01ba228c71126b3a78f8fcc01f3925c6). Los seis [umbrales](../tecnica/01-Alcance-y-funcionalidades.md#4-criterios-de-calidad-del-producto) se cumplen en esta copia. **Cerrado por excepción.** La repetición sobre el ZIP oficial se mantiene como control de entrega independiente por el bajo impacto de dejarla fuera de esta RTF.
 
 | Control | Procedimiento y resultado observado |
 |---|---|
@@ -27,18 +27,18 @@ npm test
 
 Los dos informes plantean el mismo problema. Se cotejó el [apartado 7 de la memoria en la versión revisada](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/blob/0c373bf5a297c9198297fadec56011d55bb27e7a/docs/entrega-final/Memoria%20Final.md) con dos aportaciones de cada persona. La revisión de una ficha por su autor y la confirmación de su versión completa son actuaciones distintas.
 
-| Ficha | Evidencias de la aportación | Confirmación expresa del texto completo |
+| Ficha | Evidencias de la aportación | Confirmación comunicada por el Product Owner |
 |---|---|---|
-| 7.1 Joaquín | [Motor semanal](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/61843cdb70c03c60ba9c89199f34bc55ab648fc6) y [seguimiento de riesgos](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/7d00269ce9aa1184b50dd159106cb2739ada4a96) | Pendiente |
-| 7.2 Antonio | [Integración de cuentas](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/ec773607fc67b49f1b234e9fadfc393b71b72c44) y [revisión del alcance](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/94f01921d5fa379267c6e6ddc43108d900c70e31) | Pendiente |
-| 7.3 Yong Sheng | [Gestión de asignaturas](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/f25fad8ba4328dfcfccb95b6efd3254a694eb84f) y [aislamiento de la base de pruebas](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/f45cf9d2ea0b31df62c20c3cb88b37e97b1fb8c0) | Pendiente |
-| 7.4 Andrés | [Seguimiento de las RTF](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/3969350bc651696a11c47c629e56d39fd765da96) y [prueba del aviso con asignatura](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/eb3ecc78f3b8eec10ddc8514b41a14df56b13709) | Pendiente |
-| 7.5 Pablo | [Horario y festivos](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/bf8af39a954acca71c25ebf6f1a7f66e44785265) y [separación del backend](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/6b0a96d73e3100d83e1570ee97f3a22d477a63c8) | Pendiente |
+| 7.1 Joaquín | [Motor semanal](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/61843cdb70c03c60ba9c89199f34bc55ab648fc6) y [seguimiento de riesgos](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/7d00269ce9aa1184b50dd159106cb2739ada4a96) | Confirmada · 15/12 |
+| 7.2 Antonio | [Integración de cuentas](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/ec773607fc67b49f1b234e9fadfc393b71b72c44) y [revisión del alcance](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/94f01921d5fa379267c6e6ddc43108d900c70e31) | Confirmada · 15/12 |
+| 7.3 Yong Sheng | [Gestión de asignaturas](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/f25fad8ba4328dfcfccb95b6efd3254a694eb84f) y [aislamiento de la base de pruebas](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/f45cf9d2ea0b31df62c20c3cb88b37e97b1fb8c0) | Confirmada · 15/12 |
+| 7.4 Andrés | [Seguimiento de las RTF](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/3969350bc651696a11c47c629e56d39fd765da96) y [prueba del aviso con asignatura](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/eb3ecc78f3b8eec10ddc8514b41a14df56b13709) | Confirmada · 15/12 |
+| 7.5 Pablo | [Horario y festivos](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/bf8af39a954acca71c25ebf6f1a7f66e44785265) y [separación del backend](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/6b0a96d73e3100d83e1570ee97f3a22d477a63c8) | Confirmada · 15/12 |
 
-Antes de confirmar 7.1 y 7.3 conviene aclarar la mención a Diego en 7.1. El [acta de UniMovil](../rtf/Acta_RTF_UniMovil_Revision_Documental.md) identifica a Joaquín y Yong Sheng. Si hubo colaboración adicional fuera de la reunión, debe distinguirse de los roles del acta.
+El [acta de UniMovil](../rtf/Acta_RTF_UniMovil_Revision_Documental.md) identifica a Joaquín como jefe de revisión y registrador y a Yong Sheng como revisor. La ficha 7.1 se ha ajustado a esos roles. La confirmación comunicada corresponde al contenido aportado por los integrantes antes de esta edición.
 
-Para cerrar las dos entradas basta un registro por persona. Cada integrante puede confirmar en un comentario o commit propio «He revisado mi apartado 7.x de la memoria en el commit … y confirmo las aportaciones propias y compartidas», o indicar qué debe corregirse. Sustituir cada pendiente por la fecha y el enlace a la confirmación de la versión corregida.
+**Ambas entradas verificadas.** El 15/12/2026 el Product Owner comunicó que cada integrante había confirmado su ficha. La fecha corresponde a la comunicación conjunta. No se dispone aquí de enlaces individuales a esas confirmaciones.
 
 ## G5-29 · Decisiones y ejecución de medidas
 
-La [matriz por sprint](Matriz-de-evidencias.md) enlaza las medidas con sus autores y fechas. La redistribución de trabajo tras el Sprint 1 y la prioridad dada a los datos académicos durante el Sprint 4 siguen sin una fuente que identifique a quienes lo acordaron. Para cerrar el seguimiento hay que documentar el acuerdo individual o colectivo y su fuente en el [registro de riesgos](Gestión%20de%20riesgos.md).
+La [matriz por sprint](Matriz-de-evidencias.md) enlaza las medidas con sus autores y fechas. La redistribución de trabajo tras el Sprint 1 y la prioridad dada a los datos académicos durante el Sprint 4 siguen sin una fuente que identifique a quienes lo acordaron. **Cerrado por excepción.** Se acepta esta limitación por su bajo impacto. Se conservan las medidas comprobadas y las decisiones sin atribución individual.

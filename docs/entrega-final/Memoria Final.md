@@ -1,8 +1,20 @@
 # Memoria final
 
-**Para la evaluación:** [Abrir la app](#cómo-ejecutar-studyplan-en-local) · [Ver qué se entregó](Cierre-del-Sprint-Final.md) · [Ver las pruebas](#5-código) · [Ver las aportaciones](#7-descripción-del-trabajo-realizado-por-cada-miembro-del-grupo)
+<a name="indice"></a>
 
-[Extracto público del tablero con enlaces a issues](Extracto-del-tablero.md) · [Índice de la documentación por carpetas](../README.md).
+**Accesos rápidos** · [Ejecutar StudyPlan](#cómo-ejecutar-studyplan-en-local) · [Alcance entregado](Cierre-del-Sprint-Final.md) · [Resultados de pruebas](#resultados) · [Evidencias por sprint](Matriz-de-evidencias.md) · [Tablero](Extracto-del-tablero.md) · [Documentación](../README.md)
+
+| Apartado | Acceso directo |
+|---|---|
+| [1. Introducción](#sec1) | Producto y objetivos |
+| [2. Scrum](#sec2) | [Equipo](#scrum1) · [48 historias](#scrum2) · [Reviews](#scrum3) · [Retrospectivas](#scrum4) · [Planificación](#scrum5) · [Product Backlog](#scrum6) · [Sprint Backlog](#scrum7) · [GitHub](#scrum8) |
+| [3. Gestión](#sec3) | [Riesgos](#riesgos) · [Revisiones técnicas](#revisiones) · [Seguimiento de hallazgos](../rtf/Seguimiento.md) |
+| [4. Estimaciones](#sec4) | Desviaciones, ajustes y límites |
+| [5. Código](#sec5) | [Resultados](#resultados) · [Repetir las pruebas](#repetir) · [Verificación de la entrega](Verificacion-de-la-release.md) |
+| [6. Uso de IA](#sec6) | [Ejemplos y decisiones del equipo](#ejemplosia) |
+| [7. Aportaciones](#sec7) | [Joaquín](#ficha1) · [Antonio](#ficha2) · [Yong Sheng](#ficha3) · [Andrés](#ficha4) · [Pablo](#ficha5) |
+
+<a name="sec1"></a>
 
 ## 1. Introducción
 
@@ -12,22 +24,17 @@ Esta memoria recoge el desarrollo del **Planificador de Estudios**, una aplicaci
 
 La aplicación permite gestionar asignaturas y su temario, registrar actividades académicas con fechas límite, introducir las horas lectivas y los periodos no lectivos, generar un plan semanal de estudio y visualizar las sesiones en una vista de siete días. También incorpora objetivos semanales por asignatura, prioridad y dificultad, recordatorios, una lista rápida de pendientes y juegos breves para los descansos. Para su desarrollo se utilizaron Python y Flask en el backend, HTML, CSS y JavaScript en el frontend y SQLite como base de datos, junto con `unittest` y Jest para las pruebas.
 
-La memoria tiene dos objetivos principales. El primero es describir qué ha construido el equipo y explicar cómo funciona el producto entregado. El segundo es recoger el proceso que ha permitido llegar a esa versión, mostrando cómo se ha aplicado Scrum y cómo han evolucionado la organización, el producto, las estimaciones y la calidad del trabajo a lo largo de los sprints.
+[Volver al índice](#indice)
 
-A continuación, el documento se organiza en los siguientes apartados:
-
-- El **apartado 2** describe la estructura del equipo Scrum, las Historias de Usuario, las reviews, retrospectivas y plannings, la evolución del Product y Sprint Backlog y el uso de las funcionalidades de GitHub.
-- El **apartado 3** recoge las tareas de gestión no incluidas directamente en Scrum, como la gestión de riesgos y las Revisiones Técnicas Formales realizadas a otros grupos y recibidas sobre el Planificador.
-- El **apartado 4** presenta una reflexión detallada sobre las estimaciones iniciales, las desviaciones observadas y las mejoras metodológicas propuestas.
-- El **apartado 5** explica el diseño y ejecución de las pruebas de Python y JavaScript, su uso durante el desarrollo y sus resultados y limitaciones.
-- El **apartado 6** documenta los usos realizados de herramientas de IA generativa, tanto en la generación y revisión de código como en la organización y redacción de documentación.
-- El **apartado 7** describe el trabajo y las contribuciones concretas de cada miembro del grupo.
-
-La memoria se acompaña de enlaces a issues, commits, actas, documentos técnicos, resultados de pruebas y otras evidencias del repositorio. Las afirmaciones sobre el alcance o el estado de una funcionalidad se contrastan con el código, las pruebas y las fichas de Historia de Usuario disponibles en la entrega.
+<a name="sec2"></a>
 
 ## 2. Scrum
 
 La [matriz de evidencias por sprint](Matriz-de-evidencias.md) enlaza las issues y los cambios de cada periodo y distingue la documentación reconstruida al cierre.
+
+[Volver al índice](#indice)
+
+<a name="scrum1"></a>
 
 ### 2.1. Estructura y funcionamiento del equipo Scrum
 
@@ -84,7 +91,22 @@ Una historia de usuario del Planificador de Estudios se considera terminada cuan
 
 - **Pruebas automatizadas.** Se implementan las pruebas que correspondan a la historia y se ejecutan con éxito. En el proyecto se usa `unittest` para el backend y Jest para las pruebas de interfaz.
 
+[Volver al índice](#indice)
+
+<a name="scrum2"></a>
+
 ### 2.2. Historias de Usuario
+
+**Ir a una historia**
+
+[HU01](#hu01) · [HU02](#hu02) · [HU03](#hu03) · [HU04](#hu04) · [HU05](#hu05) · [HU06](#hu06) · [HU07](#hu07) · [HU08](#hu08) · [HU09](#hu09) · [HU10](#hu10) · [HU11](#hu11) · [HU12](#hu12)
+
+[HU13](#hu13) · [HU14](#hu14) · [HU15](#hu15) · [HU16](#hu16) · [HU17](#hu17) · [HU18](#hu18) · [HU19](#hu19) · [HU20](#hu20) · [HU21](#hu21) · [HU22](#hu22) · [HU23](#hu23) · [HU24](#hu24)
+
+[HU25](#hu25) · [HU26](#hu26) · [HU27](#hu27) · [HU28](#hu28) · [HU29](#hu29) · [HU30](#hu30) · [HU31](#hu31) · [HU32](#hu32) · [HU33](#hu33) · [HU34](#hu34) · [HU35](#hu35) · [HU36](#hu36)
+
+[HU37](#hu37) · [HU38](#hu38) · [HU39](#hu39) · [HU40](#hu40) · [HU41](#hu41) · [HU42](#hu42) · [HU43](#hu43) · [HU44](#hu44) · [HU45](#hu45) · [HU46](#hu46) · [HU47](#hu47) · [HU48](#hu48)
+
 
 [Wiki](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/wiki/Historias_de_usuarios.md)
 
@@ -115,7 +137,11 @@ De las 48 historias, **30 cumplen los seis criterios**, **9 tienen algún criter
 
 De las 21 historias entregadas, solo HU06 presenta independencia parcial. Para generar sesiones de estudio, el planificador necesita una asignatura, una tarea planificable o una entrega planificable. Esta dependencia está documentada en el [análisis INVEST de las historias de usuario](../scrum/Analisis-INVEST-Historias-de-Usuario.md), que recoge la evaluación de cada historia y las propuestas de refinamiento para las que siguen abiertas.
 
+<a name="hu01"></a>
+
 #### HU01 — Gestión de asignaturas
+
+[Volver al catálogo](#scrum2) · [Índice](#indice)
 
 - **Issue:** [Issue #1](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/issues/1)
   
@@ -137,6 +163,8 @@ De las 21 historias entregadas, solo HU06 presenta independencia parcial. Para g
    
 - **Evidencias:** Implementado en `main` (`backend/asignaturas.py`, `templates/index.html`, `static/app.js`) y verificado mediante `tests/test_app.py` y `tests/editar-asignaturas.test.js`. La [prueba de G5-04](../../tests/verificar_g5_04.py) comprueba ambos casos en una copia de la base de la versión `1654226`.
 
+
+<a name="hu02"></a>
 
 #### HU02 — Disponibilidad semanal
 
@@ -160,6 +188,8 @@ De las 21 historias entregadas, solo HU06 presenta independencia parcial. Para g
    
 - **Evidencias:** En `main` existe actualmente una versión inicial simplificada mediante rango único diario (`Desde`/`Hasta`) en `templates/index.html` y `static/plan.js`. Pendiente implementar la disponibilidad granular por día en backend/frontend y sus pruebas automatizadas.
 
+<a name="hu03"></a>
+
 #### HU03 — Registro de exámenes
 
 - **Issue:** [Issue #3](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/issues/3)
@@ -171,6 +201,8 @@ De las 21 historias entregadas, solo HU06 presenta independencia parcial. Para g
 - **Descripción:** Funcionalidad integrada íntegramente dentro de `HU04` (*Gestión de tareas, entregas y exámenes*). La antigua regla de «importancia» manual del examen se sustituyó en el modelo vigente por el objetivo semanal de la asignatura vinculada (`HU13`) y la proximidad de la fecha del examen en el generador (`HU06`). No se contabiliza estimación separada.
 
 - **Evidencias:** Consolidada en `HU04` (`#4`).
+
+<a name="hu04"></a>
 
 #### HU04 — Gestión de tareas, entregas y exámenes
 
@@ -193,6 +225,8 @@ De las 21 historias entregadas, solo HU06 presenta independencia parcial. Para g
    
 - **Evidencias:** Implementado en `main` (`backend/tareas.py`, `templates/index.html`, `static/app.js`) y verificado con `tests/test_app.py`, `tests/test_objetivos_semanales.py` y `tests/examenes-form.test.js`.
   
+<a name="hu05"></a>
+
 #### HU05 — Horario de clases
 
 - **Issue:** [Issue #5](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/issues/5)
@@ -214,6 +248,8 @@ De las 21 historias entregadas, solo HU06 presenta independencia parcial. Para g
   - **CA04:** Los datos persisten en SQLite asociados exclusivamente al usuario autenticado.
     
 - **Evidencias:** Implementado en `main` (`backend/horarios.py`, `templates/index.html`, `static/app.js`) y verificado mediante `tests/test_app.py` y `tests/test_planificador.py`.
+
+<a name="hu06"></a>
 
 #### HU06 — Generación automática del plan de estudio
 
@@ -238,7 +274,11 @@ De las 21 historias entregadas, solo HU06 presenta independencia parcial. Para g
     
 - **Evidencias:** Implementado en `main` (`backend/planificacion.py`, `planificador.py`, `static/plan.js`, `templates/index.html`) y verificado en `tests/test_planificador.py`, `tests/test_reparto_horas.py`, `tests/test_objetivos_semanales.py` y `tests/plan.test.js`.
 
+<a name="hu07"></a>
+
 #### HU07 — Calendario semanal
+
+[Volver al catálogo](#scrum2) · [Índice](#indice)
 
 - **Issue:** [Issue #7](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/issues/7) 
   
@@ -260,6 +300,8 @@ De las 21 historias entregadas, solo HU06 presenta independencia parcial. Para g
     
 - **Evidencias:** Implementado en `main` (`templates/index.html`, `static/plan.js`, `static/style.css`) y verificado mediante `tests/plan.test.js`.
 
+<a name="hu08"></a>
+
 #### HU08 — Priorización automática
 
 - **Issue:** [Issue #8](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/issues/8)
@@ -272,6 +314,8 @@ De las 21 historias entregadas, solo HU06 presenta independencia parcial. Para g
   
 - **Evidencias:** Consolidada en `HU06` (`#6`).
 
+<a name="hu09"></a>
+
 #### HU09 — Horas de inicio y fin de las sesiones
 
 - **Issue:** [Issue #9](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/issues/9)
@@ -283,6 +327,8 @@ De las 21 historias entregadas, solo HU06 presenta independencia parcial. Para g
 - **Descripción:** La visualización del intervalo horario (`HH:MM–HH:MM`) es un elemento inseparable de cada sesión en el calendario semanal; queda absorbida en `CA02` de `HU07` sin duplicar estimación.
   
 - **Evidencias:** Verificado en la vista semanal de `HU07` (`static/plan.js`, `tests/plan.test.js`).
+
+<a name="hu10"></a>
 
 #### HU10 — Edición manual de sesiones
 
@@ -306,6 +352,8 @@ De las 21 historias entregadas, solo HU06 presenta independencia parcial. Para g
     
 - **Evidencias:** Pendiente de implementación (actualmente las sesiones de `HU06`/`HU07` se almacenan solo como vista previa en `localStorage`).
   
+<a name="hu11"></a>
+
 #### HU11 — Descansos entre sesiones
 
 - **Issue:** [Issue #11](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/issues/11)
@@ -325,6 +373,8 @@ De las 21 historias entregadas, solo HU06 presenta independencia parcial. Para g
   - **CA02:** El valor configurado se conserva en el navegador asociado al usuario actual y se envía al generador (`HU06`) para separar bloques consecutivos.
   - **CA03:** Se rechazan valores negativos o no numéricos con mensajes comprensibles.
 - **Evidencias:** Implementado en `main` (`templates/index.html`, `static/plan.js`, `planificador.py`) y verificado en `tests/test_planificador.py` y `tests/plan.test.js`.
+
+<a name="hu12"></a>
 
 #### HU12 — Dificultad y prioridad de asignaturas
 
@@ -346,7 +396,11 @@ De las 21 historias entregadas, solo HU06 presenta independencia parcial. Para g
    
 - **Evidencias:** Implementado en `main` (`backend/asignaturas.py`, `templates/index.html`, `static/app.js`) y verificado en `tests/test_app.py`, `tests/editar-asignaturas.test.js` y `tests/test_reparto_horas.py`.
 
+<a name="hu13"></a>
+
 #### HU13 — Horas deseadas por asignatura
+
+[Volver al catálogo](#scrum2) · [Índice](#indice)
 
 - **Issue:** [Issue #13](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/issues/13)
   
@@ -366,6 +420,8 @@ De las 21 historias entregadas, solo HU06 presenta independencia parcial. Para g
   - **CA03:** Se rechazan valores negativos, decimales o superiores a `10080`, así como modificaciones sobre asignaturas de otros usuarios.
     
 - **Evidencias:** Implementado en `main` (`backend/asignaturas.py`, `templates/index.html`, `static/app.js`) y verificado mediante `tests/test_objetivos_semanales.py` y `tests/editar-asignaturas.test.js`.
+
+<a name="hu14"></a>
 
 #### HU14 — Sesiones completadas y estado de seguimiento
 
@@ -389,6 +445,8 @@ De las 21 historias entregadas, solo HU06 presenta independencia parcial. Para g
     
 - **Evidencias:** Pendiente de implementación (actualmente las sesiones de `HU06`/`HU07` son vistas previas en `localStorage` sin tabla de sesiones en SQLite).
 
+<a name="hu15"></a>
+
 #### HU15 — Replanificación de sesiones pendientes
 
 - **Issue:** [Issue #15](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/issues/15)
@@ -411,6 +469,8 @@ De las 21 historias entregadas, solo HU06 presenta independencia parcial. Para g
     
 - **Evidencias:** Pendiente de implementación.
 
+<a name="hu16"></a>
+
 #### HU16 — Perfil y preferencias de aprendizaje
 
 - **Issue:** [Issue #16](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/issues/16)
@@ -431,6 +491,8 @@ De las 21 historias entregadas, solo HU06 presenta independencia parcial. Para g
   - **CA03:** Si el usuario no ha configurado un perfil personalizado, el sistema aplica valores predeterminados válidos sin errores y aísla los datos entre cuentas.
     
 - **Evidencias:** Implementado en `main` (`backend/planificacion.py`, `planificador.py`, `templates/index.html`, `static/plan.js`, `static/style.css`) y verificado mediante `tests/test_preferencias_estudio.py` y `tests/preferencias-estudio.test.js` (suite completa `npm run test:all` ejecutada con éxito).
+
+<a name="hu17"></a>
 
 #### HU17 — Importación del horario mediante imagen
 
@@ -453,6 +515,8 @@ De las 21 historias entregadas, solo HU06 presenta independencia parcial. Para g
     
 - **Evidencias:** Pendiente de implementación.
 
+<a name="hu18"></a>
+
 #### HU18 — Estadísticas y seguimiento del estudio
 
 - **Issue:** [Issue #18](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/issues/18)
@@ -474,7 +538,11 @@ De las 21 historias entregadas, solo HU06 presenta independencia parcial. Para g
   - **CA04:** Si no hay sesiones completadas en la semana, el tiempo estudiado y el número de asignaturas estudiadas son cero. El contador de sesiones no realizadas muestra cuántas sesiones se marcaron como `no_realizada` en esa semana. Si no hay sesiones de ningún tipo, todos los contadores muestran cero. Las métricas solo incluyen datos del usuario autenticado y se actualizan al modificar o eliminar sus sesiones.
 - **Evidencias:** Pendiente de implementación (requiere tabla persistente de sesiones de `HU14`).
   
+<a name="hu19"></a>
+
 #### HU19 — Recordatorios
+
+[Volver al catálogo](#scrum2) · [Índice](#indice)
 
 - **Issue:** [Issue #19](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/issues/19)
   
@@ -495,6 +563,8 @@ De las 21 historias entregadas, solo HU06 presenta independencia parcial. Para g
   - **CA04:** Los recordatorios y su configuración están aislados por cuenta autenticada y no muestran eventos de otros usuarios.
     
 - **Evidencias:** Implementado en `main` (`backend/recordatorios.py`, `templates/index.html`, `static/app.js`) y verificado mediante `tests/test_configuracion_recordatorios.py`, `tests/test_app.py` y `tests/examenes-form.test.js`.
+
+<a name="hu20"></a>
 
 #### HU20 — Registro de usuario
 
@@ -517,6 +587,8 @@ De las 21 historias entregadas, solo HU06 presenta independencia parcial. Para g
 
 - **Evidencias:** Implementado en `main` (`backend/auth.py`, `templates/login.html` / `templates/registro.html`) y verificado mediante `tests/test_app.py`.
 
+<a name="hu21"></a>
+
 #### HU21 — Inicio de sesión
 
 - **Issue:** [Issue #22](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/issues/22)
@@ -538,6 +610,8 @@ De las 21 historias entregadas, solo HU06 presenta independencia parcial. Para g
 
 - **Evidencias:** Implementado en `main` (`backend/auth.py`, `templates/login.html`, `static/app.js`) y verificado mediante `tests/test_app.py`.
 
+<a name="hu22"></a>
+
 #### HU22 — Horas estudiadas semanalmente
 
 - **Issue:** [Issue #23](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/issues/23)
@@ -549,6 +623,8 @@ De las 21 historias entregadas, solo HU06 presenta independencia parcial. Para g
 - **Descripción:** Indicador consolidado íntegramente como criterio de aceptación dentro del panel semanal de `HU18` (*Estadísticas y seguimiento del estudio*). No se estima ni desarrolla por separado.
 
 - **Evidencias:** Absorbida documentalmente en `HU18` (`#18`).
+
+<a name="hu23"></a>
 
 #### HU23 — Apartado individual por asignatura
 
@@ -571,6 +647,8 @@ De las 21 historias entregadas, solo HU06 presenta independencia parcial. Para g
 
 - **Evidencias:** Implementado en `main` (`backend/asignaturas.py`, `templates/index.html`, `static/app.js`) y verificado mediante `tests/test_app.py`.
 
+<a name="hu24"></a>
+
 #### HU24 — Seguimiento de sesiones de estudio
 
 - **Issue:** [Issue #25](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/issues/25)
@@ -583,7 +661,11 @@ De las 21 historias entregadas, solo HU06 presenta independencia parcial. Para g
 
 - **Evidencias:** Absorbida documentalmente en `HU18` (`#18`).
 
+<a name="hu25"></a>
+
 #### HU25 — Asignaturas estudiadas semanalmente
+
+[Volver al catálogo](#scrum2) · [Índice](#indice)
 
 - **Issue:** [Issue #26](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/issues/26)
 
@@ -595,6 +677,8 @@ De las 21 historias entregadas, solo HU06 presenta independencia parcial. Para g
 
 - **Evidencias:** Absorbida documentalmente en `HU18` (`#18`).
   
+<a name="hu26"></a>
+
 #### HU26 — Gestión del temario por asignatura
 
 - **Issue:** [Issue #27](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/issues/27)
@@ -615,6 +699,8 @@ De las 21 historias entregadas, solo HU06 presenta independencia parcial. Para g
   - **CA03:** El sistema rechaza títulos vacíos y garantiza en SQLite que ningún usuario pueda consultar o modificar el temario de asignaturas ajenas.
 
 - **Evidencias:** Implementado en `main` (`backend/asignaturas.py`, `templates/index.html`, `static/app.js`) y verificado mediante `tests/test_app.py`.
+
+<a name="hu27"></a>
 
 #### HU27 — Lista de To-Dos
 
@@ -642,6 +728,8 @@ De las 21 historias entregadas, solo HU06 presenta independencia parcial. Para g
 
 - **Evidencias:** `tests/test_app.py` comprueba la gestión y el aislamiento entre cuentas. `tests/app.test.js` verifica la búsqueda parcial sin distinguir mayúsculas, su combinación con el estado, el aviso sin coincidencias y la recuperación de la lista al limpiar el texto. En Chromium se comprobó que los datos guardados no cambiaron.
 
+<a name="hu28"></a>
+
 #### HU28 — Filtrar To-Dos por estado
 
 - **Issue:** [Issue #36](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/issues/36)
@@ -649,12 +737,16 @@ De las 21 historias entregadas, solo HU06 presenta independencia parcial. Para g
 - **Estado:** Absorbida por `HU27`. El filtro por estado está implementado.
 - **Trazabilidad:** El filtro por estado se recoge en `HU27-CA04`. El resultado vacío y la conservación y el aislamiento de los datos se recogen en `HU27-CA07` y `HU27-CA08`. La estimación se registra en `HU27`.
 
+<a name="hu29"></a>
+
 #### HU29 — Buscar To-Dos por título
 
 - **Issue:** [Issue #37](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/issues/37)
 - **Descripción:** El usuario localiza notas por parte del título, sin distinguir mayúsculas. Al limpiar el texto se mantiene el filtro de estado de HU27.
 - **Estado:** Absorbida por `HU27`. La búsqueda por título y su combinación con el filtro de estado están implementadas y verificadas.
 - **Trazabilidad:** La búsqueda parcial y su combinación con el filtro de estado se recogen en `HU27-CA05` y `HU27-CA06`. El resultado vacío y la conservación y el aislamiento de los datos se recogen en `HU27-CA07` y `HU27-CA08`. La estimación se incluye en `HU27`.
+
+<a name="hu30"></a>
 
 #### HU30 — Navegación completa mediante teclado
 
@@ -677,7 +769,11 @@ De las 21 historias entregadas, solo HU06 presenta independencia parcial. Para g
 
 - **Evidencias:** Pendiente de implementación y verificación manual mediante navegación exclusiva por teclado.
 
+<a name="hu31"></a>
+
 #### HU31 — Etiquetas accesibles para lectores de pantalla
+
+[Volver al catálogo](#scrum2) · [Índice](#indice)
 
 - **Issue:** [Issue #39](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/issues/39)
 
@@ -697,6 +793,8 @@ De las 21 historias entregadas, solo HU06 presenta independencia parcial. Para g
   - **CA03:** Los cambios relevantes de estado o confirmación se comunican de forma perceptible al lector de pantalla (`aria-live` o equivalente).
 
 - **Evidencias:** Pendiente de implementación y comprobación con lector de pantalla.
+
+<a name="hu32"></a>
 
 #### HU32 — Modo de alto contraste
 
@@ -719,6 +817,8 @@ De las 21 historias entregadas, solo HU06 presenta independencia parcial. Para g
 
 - **Evidencias:** Pendiente de implementación y revisión visual de contraste.
 
+<a name="hu33"></a>
+
 #### HU33 — Adaptación a texto ampliado
 
 - **Issue:** [Issue #41](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/issues/41)
@@ -739,6 +839,8 @@ De las 21 historias entregadas, solo HU06 presenta independencia parcial. Para g
   - **CA03:** Formularios, tarjetas y calendario semanal se redistribuyen sin superposiciones ni desplazamiento horizontal bloqueante en anchuras reducidas.
 
 - **Evidencias:** Pendiente de implementación y verificación manual al 200 % de zoom.
+
+<a name="hu34"></a>
 
 #### HU34 — Preferencia de movimiento reducido
 
@@ -761,6 +863,8 @@ De las 21 historias entregadas, solo HU06 presenta independencia parcial. Para g
 
 - **Evidencias:** Pendiente de implementación.
 
+<a name="hu35"></a>
+
 #### HU35 — Errores de formularios comprensibles y accesibles
 
 - **Issue:** [Issue #43](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/issues/43)
@@ -782,6 +886,8 @@ De las 21 historias entregadas, solo HU06 presenta independencia parcial. Para g
 
 - **Evidencias:** Pendiente de implementación.
   
+<a name="hu36"></a>
+
 #### HU36 — Exportación del calendario a archivo ICS
 
 - **Issue:** [Issue #44](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/issues/44).
@@ -803,7 +909,11 @@ De las 21 historias entregadas, solo HU06 presenta independencia parcial. Para g
 
 - **Evidencias:** Pendiente de implementación.
 
+<a name="hu37"></a>
+
 #### HU37 — Exportación de datos personales
+
+[Volver al catálogo](#scrum2) · [Índice](#indice)
 
 - **Issue:** [Issue #45](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/issues/45)
 
@@ -823,6 +933,8 @@ De las 21 historias entregadas, solo HU06 presenta independencia parcial. Para g
   - **CA03:** La exportación excluye cualquier dato de otros usuarios así como contraseñas, hashes o tokens internos.
 
 - **Evidencias:** Pendiente de implementación.
+
+<a name="hu38"></a>
 
 #### HU38 — Deshacer eliminación de una tarea rápida
 
@@ -845,6 +957,8 @@ De las 21 historias entregadas, solo HU06 presenta independencia parcial. Para g
 
 - **Evidencias:** Pendiente de implementación.
 
+<a name="hu39"></a>
+
 #### HU39 — Confirmación antes de descartar cambios
 
 - **Issue:** [Issue #47](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/issues/47).
@@ -865,6 +979,8 @@ De las 21 historias entregadas, solo HU06 presenta independencia parcial. Para g
   - **CA03:** Cuando no existen cambios sin guardar o tras guardar correctamente el formulario, no se muestra ningún aviso innecesario.
 
 - **Evidencias:** Pendiente de implementación.
+
+<a name="hu40"></a>
 
 #### HU40 — Elegir entre modo claro y oscuro
 
@@ -887,6 +1003,8 @@ De las 21 historias entregadas, solo HU06 presenta independencia parcial. Para g
 
 - **Evidencias:** Implementado en `main` (`templates/index.html`, `static/style.css`, `static/app.js`) y verificado mediante pruebas frontend y revisión visual en navegador.
 
+<a name="hu41"></a>
+
 #### HU41 — Aprovechar el ancho disponible del panel principal
 
 - **Issue:** [Issue #51](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/issues/51).
@@ -907,6 +1025,8 @@ De las 21 historias entregadas, solo HU06 presenta independencia parcial. Para g
   - **CA03:** El diseño mantiene coherencia visual tanto en modo claro como en modo oscuro (`HU40`) y conserva la barra lateral fija en escritorio
 - **Evidencias:** El 14/12/2026 se comprobó en Chromium 158, en claro y oscuro, que las métricas ocupan una columna a 375 y 430 px, dos a 768 y 1366 px y cuatro a 1920 px, sin solapamientos ni desbordamiento horizontal. La barra lateral permanece fija en escritorio. `tests/test_dashboard_layout.py` cubre el intervalo de 768 a 1023 px.
 
+<a name="hu42"></a>
+
 #### HU42 — Generar y visualizar el horario semanal de estudio automático
 
 - **Issue:** [Issue #52](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/issues/52).
@@ -919,7 +1039,11 @@ De las 21 historias entregadas, solo HU06 presenta independencia parcial. Para g
 
 - **Evidencias:** Consolidada en `HU06` (`#6`), `HU07` (`#7`) y `HU11` (`#11`).
 
+<a name="hu43"></a>
+
 #### HU43 — Recuperación segura de contraseña
+
+[Volver al catálogo](#scrum2) · [Índice](#indice)
 
 - **Issue:** [Issue #53](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/issues/53).
 
@@ -939,6 +1063,8 @@ De las 21 historias entregadas, solo HU06 presenta independencia parcial. Para g
   - **CA03:** Al establecer una contraseña válida y confirmarla, se actualiza su hash en SQLite, se invalidan sesiones anteriores, deja de funcionar la contraseña antigua y se conservan intactos todos los datos académicos de la cuenta (rechazando tokens caducados, alterados o reutilizados).
 
 - **Evidencias:** Pendiente de configuración de proveedor de correo e implementación.
+
+<a name="hu44"></a>
 
 #### HU44 — Resolver retos diarios de ajedrez para activar la mente
 
@@ -961,6 +1087,8 @@ De las 21 historias entregadas, solo HU06 presenta independencia parcial. Para g
 
 - **Evidencias:** Implementado en `main` (`backend/juegos.py`, `templates/index.html`, `static/daily-chess.js`, `static/style.css`) y verificado mediante `tests/test_chess_api.py` y `tests/daily-chess.test.js`. La comprobación en vivo del proveedor externo queda aparte.
 
+<a name="hu45"></a>
+
 #### HU45 — Resolver reto diario de Sudoku
 
 - **Issue:** [Issue #56](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/issues/56) (implementado en `main` el 23/11/2026)
@@ -981,6 +1109,8 @@ De las 21 historias entregadas, solo HU06 presenta independencia parcial. Para g
   - **CA03:** El avance del tablero se conserva en `localStorage` separado por usuario y fecha sin alterar los datos académicos de la cuenta.
 
 - **Evidencias:** Implementado en `main` (`backend/juegos.py`, `templates/index.html`, `static/mini-games.js`, `static/style.css`) con pruebas en `tests/test_mini_games.py` y `tests/mini-games.test.js`.
+
+<a name="hu46"></a>
 
 #### HU46 — Jugar partida de 2048 en descansos
 
@@ -1003,6 +1133,8 @@ De las 21 historias entregadas, solo HU06 presenta independencia parcial. Para g
 
 - **Evidencias:** Implementado en `main` (`backend/juegos.py`, `templates/index.html`, `static/mini-games.js`, `static/style.css`) con pruebas en `tests/test_mini_games.py` y `tests/mini-games.test.js`. Chromium 158 sobre `bb736c4`. Tablero, controles táctiles y teclado, fusión, persistencia, reinicio y récord comprobados en tamaños de móvil, tableta y escritorio.
 
+<a name="hu47"></a>
+
 #### HU47 — Jugar reto de memoria secuencial (Simon)
 
 - **Issue:** [Issue #58](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/issues/58) (implementado en `main` el 23/11/2026)
@@ -1024,6 +1156,8 @@ De las 21 historias entregadas, solo HU06 presenta independencia parcial. Para g
 
 - **Evidencias:** Implementado en `main` (`backend/juegos.py`, `templates/index.html`, `static/mini-games.js`, `static/style.css`) con pruebas en `tests/test_mini_games.py` y `tests/mini-games.test.js`.
 
+<a name="hu48"></a>
+
 #### HU48 — Ranking privado de horas reales de estudio con amigos
 
 - **Issue:** [Issue #55](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/issues/55)
@@ -1044,6 +1178,10 @@ De las 21 historias entregadas, solo HU06 presenta independencia parcial. Para g
   - **CA03:** La clasificación calcula correctamente los totales semanal, mensual y acumulado en el servidor (resolviendo empates de forma determinista y mostrando estado vacío si no hay amigos o datos), y retira inmediatamente la visibilidad de un usuario si revoca su consentimiento o elimina la amistad.
 
 - **Evidencias:** Pendiente de descomposición e implementación (no se ha modificado la aplicación).
+
+[Volver al índice](#indice)
+
+<a name="scrum3"></a>
 
 ### 2.3. Sprint Reviews
 
@@ -1189,6 +1327,10 @@ En el Sprint 3 aprendimos de eso y elegimos menos trabajo: terminamos lo pendien
 
 En los Sprints 4 y 5 se nota el cambio: cinco historias en el Sprint 4 y la parte más difícil del proyecto, el plan semanal automático, en el Sprint 5. No todo mejoró: en el Sprint 4 todavía se nos quedó HU07 sin terminar por dedicar más tiempo del previsto al horario de clases. En el Sprint 5, además, las RTF nos hicieron ver que algunas historias estaban duplicadas o mal definidas, algo que en las reviews anteriores no habíamos detectado.
 
+[Volver al índice](#indice)
+
+<a name="scrum4"></a>
+
 ### 2.4. Sprint Retrospectives
 
 #### Sprint 1 - Diseño y Definición del Backlog. Historias de usuario.
@@ -1296,6 +1438,10 @@ Lo que mejor funcionó fue ajustar el backlog a lo que realmente podíamos hacer
 
 Lo que no conseguimos resolver del todo fue el reparto del trabajo a lo largo del sprint: casi siempre arrancábamos despacio y acumulábamos tareas al final. Tampoco llegamos a aplicar la revisión del código por otro compañero que pedía nuestra Definition of Done. Y las RTF del Sprint 5 nos costaron más de lo esperado, tanto hacerlas como coordinarnos con los otros grupos.
 
+[Volver al índice](#indice)
+
+<a name="scrum5"></a>
+
 ### 2.5. Sprint Plannings
 
 #### Sprint 1 - Diseño y Definición del Backlog. Historias de usuario.
@@ -1372,6 +1518,10 @@ Las estimaciones iniciales no permitieron distribuir con precisión el trabajo p
 
 La evolución detallada de las estimaciones, sus causas y la propuesta metodológica se analiza en el apartado [4. Reflexión sobre las estimaciones](#4-reflexión-sobre-las-estimaciones).
 
+[Volver al índice](#indice)
+
+<a name="scrum6"></a>
+
 ### 2.6. Product Backlog
 
 Nuestro Product Backlog son las issues del repositorio. Empezó con 20 historias y terminó con 48 identificadores, aunque no todos son funcionalidades distintas: nueve acabaron absorbidos por otra historia. Las fechas de este apartado son las de creación y cierre de las issues y las de los commits que cambiaron las fichas. La lista completa, con estado, prioridad y dependencias, está en el [índice del backlog](../scrum/Indice-backlog.md).
@@ -1431,15 +1581,17 @@ El [anexo de las 18 historias fuera de la entrega](HU-fuera-de-la-entrega.md) re
 
 Mirándolo ahora, añadimos historias con más facilidad de la que revisábamos las que ya teníamos. Las diez del 10 de noviembre siguen sin hacerse, y en el Sprint 5 entraron cuatro minijuegos mientras HU02, que es más importante para el planificador, seguía pendiente. En otro proyecto revisaríamos los duplicados antes de cada planning y no meteríamos una historia nueva en un sprint sin compararla antes con las prioritarias que siguen esperando.
 
+[Volver al índice](#indice)
+
+<a name="scrum7"></a>
+
 ### 2.7. Sprint Backlog
+
+Las estimaciones se expresan en días orientativos de esfuerzo del equipo. Las asignaciones individuales pueden consultarse en las issues cuando constan. Las tablas distinguen el alcance, las tareas y la comprobación prevista. Las evidencias de cierre permiten contrastar el resultado, aunque no siempre permiten fechar cada tarea.
 
 #### Sprint 1 — Sprint Backlog
 **Proyecto:** Planificador de Estudios · IS1, UCM · **Equipo:** Grupo 6  
 **Repositorio:** [main](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios) · **Tablero:** To Do → In Progress → In Review → Completed  
-**Estimación:** días de esfuerzo orientativos (no puntos de historia). **Responsabilidad:** equipo de desarrollo; la asignación individual se registra en la issue correspondiente.  
-  
-
-> Las tablas separan el alcance seleccionado, su desglose y la comprobación prevista. Las evidencias de cierre se refieren a los artefactos disponibles, no a una certificación de que cada tarea se ejecutó exactamente en el día indicado.
 
 ##### Datos y correspondencia con la Wiki
 **Periodo:** 18/09/2026–02/10/2026 (dos semanas). **Denominación de la Wiki:** «Diseño y Definición del Backlog. Historias de usuario». [Sprint 1 en la Wiki](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/wiki/Sprint-1).
@@ -1503,10 +1655,6 @@ Desglose operativo del trabajo del primer sprint, no un Sprint Backlog funcional
 #### Sprint 2 — Sprint Backlog
  
 **Periodo:** 02/10/2026–20/10/2026 · **Estado:** Finalizado  
-**Estimación:** días de esfuerzo orientativos (no puntos de historia). **Responsabilidad:** equipo de desarrollo; la asignación individual se registra en la issue correspondiente.  
-
-
-> Las tablas separan el alcance seleccionado, su desglose y la comprobación prevista. Las evidencias de cierre se refieren a los artefactos disponibles, no a una certificación de que cada tarea se ejecutó exactamente en el día indicado.
 
 ##### Correspondencia con la Wiki
 **Fuente principal:** [Sprint 2 en la Wiki](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/wiki/Sprint-2). **Referencia de cierre reconstruida:** [`a61cbc3`](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/tree/a61cbc3), correspondiente al estado de `main` al 20/10/2026 según la wiki.
@@ -1565,10 +1713,6 @@ La revisión de la wiki registra HU20, HU21 y HU27 como completadas. HU01 y HU23
 
 #### Sprint 3 — Sprint Backlog
 
-**Estimación:** días de esfuerzo orientativos (no puntos de historia). **Responsabilidad:** equipo de desarrollo; la asignación individual se registra en la issue correspondiente.  
-
-
-> Las tablas separan el alcance seleccionado, su desglose y la comprobación prevista. Las evidencias de cierre se refieren a los artefactos disponibles, no a una certificación de que cada tarea se ejecutó exactamente en el día indicado.
 
 ##### Datos y correspondencia con la Wiki
 **Periodo:** 20/10/2026–03/11/2026 (dos semanas). **Estado:** Terminado. [Sprint 3 en la Wiki](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/wiki/Sprint-3).
@@ -1630,10 +1774,6 @@ Riesgo de regresión al ampliar la API (ejecutar toda la batería), riesgo de ac
 #### Sprint 4 — Sprint Backlog
 
   
-**Estimación:** días de esfuerzo orientativos (no puntos de historia). **Responsabilidad:** equipo de desarrollo; la asignación individual se registra en la issue correspondiente.  
-
-
-> Las tablas separan el alcance seleccionado, su desglose y la comprobación prevista. Las evidencias de cierre se refieren a los artefactos disponibles, no a una certificación de que cada tarea se ejecutó exactamente en el día indicado.
 
 ##### Datos y correspondencia con la Wiki
 **Periodo:** 03/11/2026–17/11/2026 (dos semanas). **Estado:** Finalizado. [Sprint 4 en la Wiki](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/wiki/Sprint-4).
@@ -1782,6 +1922,10 @@ La verificación debe incluir criterios de aceptación, pruebas reproducibles, i
 
 El [cierre del Sprint Final](Cierre-del-Sprint-Final.md) resume en una página lo planificado, lo entregado, lo que quedó fuera y lo aprendido, con las pruebas de HU27 y HU41.
 
+[Volver al índice](#indice)
+
+<a name="scrum8"></a>
+
 ### 2.8. Descripción del contenido del repositorio en GitHub
 
 La rama `main` reúne el código del Planificador, sus pruebas y la documentación que entregamos. Para revisar el proyecto se puede empezar por la [carpeta de entrega final](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/tree/main/docs/entrega-final), donde está esta memoria junto con los documentos que la respaldan. La [wiki del proyecto](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/wiki) permite seguir el trabajo en el orden en que lo organizamos por sprints. Para localizar la evidencia de una afirmación concreta, el punto de entrada más directo es el [índice de evidencias](Indice-de-evidencias.md).
@@ -1846,7 +1990,15 @@ El [README](../../README.md) explica cómo poner en marcha la aplicación. [app.
 
 Los materiales de las revisiones técnicas se consultan también fuera de la carpeta de entrega final. En [docs](..) figuran las actas de las revisiones recibidas de los grupos [4](../rtf/Acta_RTF_Planificador_de_Estudios_Grupo-4.md) y [5](../rtf/Acta_RTF_Planificador_de_Estudios_Grupo-5.md), además de las guías de corrección. La carpeta [rtf](../rtf) reúne los informes de revisión y el [registro de seguimiento](../rtf/Seguimiento.md), donde se puede comprobar el estado de cada hallazgo.
 
+[Volver al índice](#indice)
+
+<a name="sec3"></a>
+
 ## 3. Otras tareas de gestión del proyecto
+
+[Volver al índice](#indice)
+
+<a name="riesgos"></a>
 
 ### 3.1. Gestión de riesgos
 
@@ -2096,6 +2248,10 @@ Para R6, el hallazgo G5-04 nos llevó a comprobar qué pasaba con las actividade
 
 A esta fecha, R8 sigue sin una medición específica de rendimiento y en el seguimiento de R10 no consta la salida de ningún integrante. La comprobación de la versión que se publique y el resultado de la revisión entre compañeros corresponden al cierre del sprint. [Verificación de la release](Verificacion-de-la-release.md)
 
+[Volver al índice](#indice)
+
+<a name="revisiones"></a>
+
 ### 3.2. Revisiones técnicas formales
 
 La documentación distingue las RTF que realizamos a otros equipos (Buscador de Sombras y la revisión documental de UniMovil) y las dos que recibimos sobre el Planificador (grupos 4 y 5). El [índice de RTF](../rtf/README.md) reúne los documentos disponibles y el [seguimiento de hallazgos](../rtf/Seguimiento.md) registra las respuestas, las evidencias y los estados.
@@ -2121,9 +2277,13 @@ UniMovil incorporó las correcciones y documentó su verificación en el [PR #91
 
 En el [registro de seguimiento](../rtf/Seguimiento.md) dejamos por escrito qué se corrigió, con qué prueba se comprobó y qué queda pendiente. Por ejemplo, cerramos las incidencias [#34](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/issues/34) y [#35](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/issues/35) con el commit y la prueba de cada una. También verificamos en una copia de SQLite que, al borrar una asignatura, no se pierden sus tareas y entregas (G5-04). Para G5-08 fijamos el objetivo semanal como reserva. Con una única asignatura y un objetivo de 95 minutos, el plan asignó 1.655 minutos en una semana amplia y 60 en una semana con una hora disponible. En el segundo caso comunicó un déficit de 35 minutos. La vista del plan muestra el objetivo y los minutos asignados a cada materia e indica el tiempo adicional cuando supera la reserva. Integramos esta mejora tras superar 23 pruebas Python y 19 de Jest. El seguimiento recoge la excepción a la revisión por pares (G4-G-01/G5-14).
 
-Al cierre documental, cuatro hallazgos siguen **corregidos, pero pendientes de verificar**. Los seis criterios de calidad se comprobarán sobre la versión definitiva (G4-M-07); las fichas ya incluyen evidencias, pero falta la confirmación de cada integrante (G4-L-09 y G5-15); y el histórico de riesgos no permite identificar al responsable de algunas decisiones (G5-29). La entrega no da por superadas las comprobaciones que aún no se han realizado ni asigna autorías sin respaldo. El [seguimiento](../rtf/Seguimiento.md#justificación-de-los-pendientes-de-verificación) detalla cada motivo.
+**Cierre del 15 de diciembre.** De las 50 entradas, 40 se verificaron, 5 se justificaron con evidencia y 5 se cerraron por excepción o contraste. El Product Owner comunicó que los cinco integrantes habían confirmado sus fichas (G4-L-09 y G5-15). Se cerraron por su bajo impacto residual G4-M-07 y G5-29. La autoría de dos decisiones históricas sigue sin determinarse. El [seguimiento de las RTF](../rtf/Seguimiento.md) recoge cada decisión.
 
-**Actualización del 15 de diciembre.** Los [seis controles sobre la versión candidata](Contraste-RTF.md) se superaron en `0c373bf`, con 219 pruebas de Python, 175 de Jest y una cobertura de Python del 93,98 %. Quedan la validación del ZIP oficial, las confirmaciones personales y la acreditación de las decisiones de riesgos indicadas en la matriz.
+Los [seis controles sobre la versión candidata](Contraste-RTF.md) se superaron en `0c373bf`, con 219 pruebas de Python, 175 de Jest y una cobertura de Python del 93,98 %. La verificación del ZIP oficial permanece en la lista de entrega.
+
+[Volver al índice](#indice)
+
+<a name="sec4"></a>
 
 ## 4. Reflexión sobre las estimaciones
 
@@ -2222,6 +2382,10 @@ No disponemos de los tiempos reales dedicados a cada HU, ni de una velocidad his
 
 La reflexión detallada y los datos por sprint también se conservan en [Reflexion-final-estimaciones-Sprints-1-a-5.md](Reflexion-final-estimaciones-Sprints-1-a-5.md).
 
+[Volver al índice](#indice)
+
+<a name="sec5"></a>
+
 ## 5. Código
 
 Al probar el planificador nos interesaba comprobar tres cosas: cómo reparte las horas, qué datos guarda la aplicación y qué horario acaba viendo el usuario. Un fallo en cualquiera de las tres puede dejar un plan que a primera vista parece correcto. Por eso usamos pruebas distintas para cada parte.
@@ -2240,6 +2404,10 @@ Al añadir los descansos al calendario tuvimos que distinguir dos situaciones qu
 
 La revisión técnica también nos llevó a cambiar la forma de arrancar las pruebas. Como Flask puede inicializar la base de datos al importar la aplicación, la ruta de SQLite debe estar configurada **antes** de cargar los tests. El ejecutor crea una carpeta temporal, configura la ruta y comprueba que Flask está usando ese archivo. Así podemos repetir la suite sin tocar la base de desarrollo. [Corrección del aislamiento](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/f45cf9d) · [Ejecutor de pruebas](../../tests/run_tests.py)
 
+[Volver al índice](#indice)
+
+<a name="resultados"></a>
+
 ### 5.3. Resultados y límites
 
 Estas son las últimas ejecuciones registradas. Indicamos el commit en cada fila para que se pueda localizar el código exacto que se probó. [Registro de ejecuciones](../../tests/README.md#resultados-registrados)
@@ -2250,12 +2418,17 @@ Estas son las últimas ejecuciones registradas. Indicamos el commit en cada fila
 | `de23032` | 217 superadas | 166 superadas en 10 suites | Sin medición publicada para esta revisión |
 | `d135b94` (14 dic.) | 218 superadas | 168 superadas en 10 suites | Sin medición publicada para esta revisión |
 | HU27 y HU41 (14 dic., sobre `f8ca3d1`) | 219 superadas | 171 superadas en 10 suites | Sin nueva medición |
+| [`0c373bf` (15 dic.)](Contraste-RTF.md) | 219 superadas | 175 superadas en 10 suites | 1.342 de 1.428 sentencias ejecutadas (93,98 %) |
 
 En el commit anterior a `d135b94` fallaba una prueba de Python. Habíamos quitado de Inicio el catálogo de módulos y la prueba seguía buscándolo, así que actualizamos la prueba.
 
 La medición de `26baf82` incluye `app.py`, `planificador.py` y los módulos de `backend/`. El motor de planificación alcanzó el 97 %. En `backend/utils.py` quedaron 15 de 62 sentencias sin ejecutar (76 % de cobertura). El porcentaje cuenta las sentencias de Python ejecutadas durante las pruebas. La cobertura de ramas y la del código JavaScript quedan fuera de esa cifra.
 
 Al revisar los tests encontramos un ejemplo de por qué conviene leer también las comprobaciones. En el reto de ajedrez hay un caso llamado «fallo de la API se muestra al usuario». Prepara una respuesta fallida y termina sin comprobar qué mensaje aparece. Aunque Jest lo cuenta entre los aprobados, queda pendiente verificar ese mensaje. Además, jsdom simula la página: para comprobar cómo se ve en un navegador real hace falta abrir la aplicación. [Prueba del reto de ajedrez](../../tests/daily-chess.test.js)
+
+[Volver al índice](#indice)
+
+<a name="repetir"></a>
 
 ### 5.4. Cómo repetir las pruebas
 
@@ -2276,6 +2449,10 @@ Para ejecutar solo el backend sin medir cobertura basta con `python tests/run_te
 Una instalación nueva empieza con las tablas vacías. Para probar una actualización preparamos una base antigua con un usuario, un To-Do ya marcado como completado y una asigntura de dificultad alta. Ejecutamos dos veces la inicialización, igual que si el alumno volviera a arrancar la aplicación después de actualizarla. El caso comprueba que la tarea sigue completada y que la asignatura conserva su dificultad.
 
 Después se guarda un usuario nuevo con su propia tarea y asignatura y se compruban sus fechas de creación. Así cubrimos los dos usos de la misma base: recuperar lo que el alumno ya tenía y seguir guardando datos tras la actualización. [Prueba de migración en SQLite](../../tests/test_app.py)
+
+[Volver al índice](#indice)
+
+<a name="sec6"></a>
 
 ## 6. Uso de IA Generativa
 
@@ -2310,6 +2487,10 @@ El formato dependía de para qué se iba a utilizar el documento. En una review 
 Al reunir el material para la memoria final, la revisión más importante era comprobar que una mejora de redacción conservara el significado original. «Se propuso», «se implementó» y «se verificó» describen tres momentos distintos del proyecto. Si una historia seguía en revisión porque faltaba cumplir un criterio, tenía que seguir figurando así aunque el resto de la funcionalidad ya estuviera en la aplicación. Por eso las fechas, los estados y las atribuciones se contrastaban con la wiki, las issues, las actas o los commits correspondientes. La IA nos ahorró mucho trabajo al pasar de notas dispersas a un texto legible. Decidir qué podíamos afirmar en la entrega exigía volver a las evidencias del grupo.
 
 Para preparar el apartado 7 también usamos ChatGPT para recopilar el trabajo de los cinco integrantes. Le pedimos que agrupara por persona y por sprint las aportaciones que aparecían en los commits, las issues, la wiki y las actas de las RTF. Así pudimos recoger tanto los cambios de código como el trabajo de documentación y las revisiones en las que participó cada uno. Cuando una tarea era compartida, volvíamos a la fuente para precisar qué parte podíamos atribuir a cada compañero.
+
+[Volver al índice](#indice)
+
+<a name="ejemplosia"></a>
 
 ### 6.5. Cómo trabajamos con la IA durante el proyecto
 
@@ -2381,9 +2562,17 @@ También hubo que corregir cosas que sonaban bien y no estaban respaldadas. Un b
 
 En las pruebas me sirvió para localizar fallos. El 14 de diciembre, al ejecutar las dos baterías, una prueba de Python falló porque buscaba en Inicio un bloque que ya habíamos retirado. Antes de tocar nada comprobamos si el error estaba en la aplicación o en la prueba. Era la prueba, y bastó con cambiar una línea. [Corrección de la prueba](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/d135b94c8301b6191402a704e6689343c9ae59f5) · [Registro de seguimiento de las RTF](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/3969350bc651696a11c47c629e56d39fd765da96)
 
+[Volver al índice](#indice)
+
+<a name="sec7"></a>
+
 ## 7. Descripción del trabajo realizado por cada miembro del grupo
 
 La distribución de commits muestra la actividad registrada bajo cada cuenta de GitHub. Para valorar las aportaciones individuales también hemos tenido en cuenta el análisis, la coordinación, la documentación, las pruebas, las revisiones, las reuniones y la integración de cambios. Las cinco fichas siguientes relacionan estas tareas con las evidencias disponibles.
+
+[Volver al índice](#indice)
+
+<a name="ficha1"></a>
 
 ### 7.1. Joaquín Palmer Pifarré — Product Owner y desarrollo
 
@@ -2493,7 +2682,7 @@ De esta forma, tareas, entregas y exámenes de la agenda aparecen en el [listado
 
 **Sudoku, 2048 y Simon.** Añadí los tres juegos a la interfaz. En Sudoku implementé el tablero diario, el guardado del progreso y la comprobación en el servidor; ajusté la validación para que pudiera [aceptar otra solución válida](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/2b21c4705b115149d4fb20c1546327d47e59e69c) que respetase las pistas. En 2048 trabajé en el movimiento y fusión de fichas, la puntuación y el reinicio. En Simon añadí la secuencia, las rondas, la comprobación de la respuesta y el guardado local.
 
-Preparé [las rutas de Flask](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/c3bfa42dab5239f81b68919b45162832744b02d8), la [lógica en JavaScript](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/26d0d647d4166335271f21b4a42776e4bb88473c) y pruebas de la API y la interfaz. Helios amplió después el [sistema de récords](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/3b2656786fd0af5570718e9cb86a58ca33c72b0f) de los minijuegos. Corregí también la ejecución de Jest para [incluir las suites de juegos en la batería general](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/36a2f93ec97a2bd26f1b3c0c8b0be6144e414c92).
+Preparé [las rutas de Flask](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/c3bfa42dab5239f81b68919b45162832744b02d8), la [lógica en JavaScript](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/26d0d647d4166335271f21b4a42776e4bb88473c) y pruebas de la API y la interfaz. Pablo (HeliosRH) amplió después el [sistema de récords](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/3b2656786fd0af5570718e9cb86a58ca33c72b0f) de los minijuegos. Corregí también la ejecución de Jest para [incluir las suites de juegos en la batería general](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/36a2f93ec97a2bd26f1b3c0c8b0be6144e414c92).
 
 **Correcciones y mantenimiento.** Además de añadir funcionalidades, corregí casos que aparecieron al usarlas juntas: evitar asignar a una materia una entrega sin vínculo, limpiar selecciones de asignaturas borradas y sumar la duración real de una sesión corta en vez de contarla como una sesión completa.
 
@@ -2509,7 +2698,7 @@ A raíz del hallazgo L-06 añadí límites y validaciones a los nombres de asign
 
 **RTF que hicimos a UniMovil.**
 
-Me encargué de preparar la revisión y colaboré con Diego en el trabajo de revisión. En la reunión formal del 30 de noviembre figuré como **jefe de revisión y registrador**, con **Yong Sheng Zhou Zhou como revisor**.
+Preparé la revisión de UniMovil. Según el [acta del 30 de noviembre](../rtf/Acta_RTF_UniMovil_Revision_Documental.md), ejercí de **jefe de revisión y registrador** y **Yong Sheng Zhou Zhou** participó como **revisor**.
 
 En la revisión documental contrastamos las evidencias de los sprints 1 a 9, los planes de sprint, la relación entre criterios y pruebas, la gestión de riesgos y la guía de demostración. El informe recogió seis hallazgos y el acta documentó también el seguimiento de las observaciones previas.
 
@@ -2564,7 +2753,7 @@ Preparé el [guion de defensa](https://github.com/Qpalmer45/IS1-Planificador-de-
 
 ##### Redacción y montaje de la memoria final
 
-Revisé con ayuda de ChatGPT los cuatro hallazgos que seguían pendientes de verificar y dejé documentado por qué no se daban por cerrados: la comprobación de los seis criterios de calidad sobre la release definitiva, la confirmación de las cinco fichas individuales y la identificación de responsables en el histórico de riesgos. Anoté qué evidencia faltaba en cada caso en el [seguimiento de las RTF](../rtf/Seguimiento.md#justificación-de-los-pendientes-de-verificación), sin dar por hechas las verificaciones.
+Revisé con ayuda de ChatGPT los cuatro hallazgos que quedaban abiertos. En el [seguimiento de las RTF](../rtf/Seguimiento.md) documenté la confirmación de las cinco fichas y los motivos para cerrar por excepción la repetición de los controles de calidad y la atribución de dos decisiones históricas.
 
 Empecé incorporando al documento los apartados del enunciado. Después trabajé con los materiales que ya teníamos en la wiki y con los textos de mis compañeros. Mi parte consistió en reunirlos, contrastar las versiones y completar los puntos en los que faltaba explicar una decisión o aportar una evidencia. [Estructura inicial de la memoria](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/dd8fa62)
 
@@ -2598,7 +2787,7 @@ Expliqué por qué priorizamos cinco riesgos y qué respuesta preveíamos para l
 
 Documenté después cómo quedó G5-08: para una reserva de 95 minutos, el plan mostró el tiempo adicional en una semana amplia y un déficit de 35 minutos en una semana de una hora. Dejé constancia de las 23 pruebas de Python y las 19 de Jest superadas y de que el equipo aceptó integrar el cambio sin revisión por pares. [Resultado y cierre de G5-08](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/544904df6d8494bd79b859564213e44247b25dd8)
 
-En la revisión que hice con Diego, enlacé el PR #91 de UniMovil y dejé constancia del cierre de la RTF tras la verificación de las correcciones por su equipo. [Cierre de la RTF de UniMovil](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/0b1c82753376136a63ec9abdedb2e761694d3451)
+Enlacé la PR #91 de UniMovil y dejé constancia del cierre de la RTF tras la verificación de las correcciones por su equipo. [Cierre de la RTF de UniMovil](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/0b1c82753376136a63ec9abdedb2e761694d3451)
 
 En el 3.2 y en el índice de RTF dejé [una sola entrada para UniMovil](#rtf-documental-de-unimovil), con el informe documental de los sprints 1–9 y el acta de esa misma revisión. Retiré de `main` la copia del acta inicial y ordené las referencias de las fichas para que remitieran a la misma entrada sin repetir los documentos. [Actualización del expediente](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/187c6f684ccb6aa8a3fc5f3c596c63b6751ade45) · [Enlaces unificados en la memoria](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/342ab8b39732e01042116c38c821745a4c0dc160)
 
@@ -2614,9 +2803,9 @@ Documenté la corrección del Sudoku cuando «Comprobar» no podía conectarse c
 
 Redacté cómo utilizamos la IA para aprender las tecnologías, generar código y preparar documentación. Expliqué mi uso de ChatGPT con un ejemplo de revisión de datos y preparé la tabla para que cada compañero pudiera indicar su herramienta. [Redacción del apartado](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/8534b72) · [Herramientas por integrante](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/9023f5a) · [Ejemplo personal](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/807f0af)
 
-Amplié el 6.5 con ejemplos de cómo afiné mis peticiones para la HU04 y acoté a los sprints 1 a 9 la revisión documental que hice con Diego para UniMovil. También expliqué cómo contrastábamos las observaciones de la IA con las fichas y la memoria, incluido el caso del apartado 2.6, que solo tenía título. [HU04, pruebas y RTF](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/fccffedd3d9db6643c9c7d2aa9b0e7eeaa6cd37c) · [Revisión de las historias y de la memoria](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/9ae88a37f90855f6b4df59f753671eceaaf0f5ee)
+En el apartado 6.5 expliqué cómo concreté las reglas de fechas de HU04, qué implementación y pruebas pedí a ChatGPT y cómo contrasté sus sugerencias con las fichas y la memoria. Uno de los problemas detectados fue que el apartado 2.6 solo tenía título. Para UniMovil acoté la revisión documental a los sprints 1 a 9, expliqué el apoyo de la IA en la revisión del código y la redacción de observaciones y recogí en el acta los acuerdos de la reunión.
 
-En el 6.5 concreté qué criterios fijé como Product Owner para las fechas de tareas y exámenes y qué implementación y pruebas pedí a ChatGPT. En la revisión que hice con Diego, precisé cómo me ayudó ChatGPT a revisar el código y a redactar algunas observaciones. También expliqué que repasamos los hallazgos con el grupo de UniMovil y que, como registrador, recogí los acuerdos en el acta. [Criterios de HU04 y papel en la revisión](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/a2ad112f6dcb24d7753e52ea7177c8cbf0822098) · [Uso de ChatGPT y acuerdos de UniMovil](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/0ca9803558f58e17269433b09bbebeda04269620)
+[HU04, pruebas y RTF](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/fccffedd3d9db6643c9c7d2aa9b0e7eeaa6cd37c) · [Revisión de las historias y de la memoria](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/9ae88a37f90855f6b4df59f753671eceaaf0f5ee) · [Criterios de HU04 y papel en la revisión](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/a2ad112f6dcb24d7753e52ea7177c8cbf0822098) · [Uso de ChatGPT y acuerdos de UniMovil](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/0ca9803558f58e17269433b09bbebeda04269620)
 
 Expliqué cómo usamos ChatGPT para agrupar por persona y sprint las evidencias del apartado 7 y cómo volvimos a los commits, las issues, la wiki y las actas para distinguir las aportaciones en tareas compartidas. [Recopilación y contraste de las aportaciones](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/e3efd7fe9144e4d2f674fbc23e1a5a2189811bbb)
 
@@ -2700,11 +2889,21 @@ Para quien entra por primera vez comprobé también que aparezca el mensaje de b
 
 Al revisar cómo ejecutábamos las pruebas de interfaz, encontré un problema fácil de pasar por alto. El comando de Jest llevaba escrita a mano la lista de ficheros. Podíamos añadir una suite nueva para un minijuego y seguir viendo el resultado en verde sin haberla ejecutado. Cambié el comando para que Jest descubriera las suites automáticamente. Con ese cambio, cualquier compañero que añadiera pruebas podía usar el mismo comando del proyecto sin tener que acordarse de editar también el listado. [Cambio en la configuración de Jest](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/36a2f93ec97a2bd26f1b3c0c8b0be6144e414c92)
 
+#### Revisión de autorías y navegación de la memoria
+
+Contrasté las aportaciones compartidas con los commits y el acta de UniMovil. Corregí mi ficha para distinguir mi papel como jefe de revisión y registrador del trabajo de Yong Sheng como revisor. Recogí la confirmación de las cinco fichas en el [seguimiento de las RTF](../rtf/Seguimiento.md), donde G4-L-09 y G5-15 remiten a la misma comprobación.
+
+Con ayuda de ChatGPT, sustituí el resumen repetido de apartados por un [índice con enlaces](#indice), añadí accesos a las historias y a las cinco fichas y reuní las indicaciones comunes de los Sprint Backlogs. También agrupé las explicaciones de HU04 y UniMovil en mi apartado para conservar las evidencias sin repetir la misma descripción.
+
 <a name="joaquin-71-balance"></a>
 
 #### Balance de mi aportación
 
 En conjunto, participé en definir qué se iba a entregar, convertirlo en trabajo que pudiera seguir el equipo, desarrollar una parte importante de la aplicación y dejar constancia de cómo se probó. Mi aportación al Planificador no se limita al código del motor ni a la redacción final: empezó al montar el proyecto y las historias, pasó por los incrementos de cada sprint y continuó con las revisiones y la preparación de la entrega.
+
+[Volver al índice](#indice)
+
+<a name="ficha2"></a>
 
 ### 7.2. Antonio Bucciarelli Imbrondone — Desarrollo, pruebas, refinamiento del Product Backlog y revisiones técnicas
 
@@ -2810,6 +3009,10 @@ También aclaré la denominación de StudyPlan, documenté la personalización d
 
 [Actualización de los requisitos y seguimiento de las RTF](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/361c757)
 
+[Volver al índice](#indice)
+
+<a name="ficha3"></a>
+
 ### 7.3. Yong Sheng Zhou Zhou — Scrum Master y desarrollo
 
 #### Sprint 1
@@ -2874,6 +3077,10 @@ Como Scrum Master trabajé en que se pudiera reconstruir qué habíamos previsto
 
 **Qué nos llevamos de las estimaciones.** Al redactar la reflexión final expliqué por qué una historia que parecía pequeña podía crecer al conectarla con el resto del producto. En el planificador, por ejemplo, además de desarrollar el reparto había que tener en cuenta de dónde venían las actividades y cómo probar el horario resultante. La propuesta que dejé para un proyecto posterior fue refinar primero la historia, desglosar análisis, diseño, implementación, pruebas e integración, y registrar con una misma unidad el esfuerzo previsto y el real. Así una retrospectiva posterior tendría dos cifras comparables y podría explicar en qué parte apareció la desviación. [Reflexión incorporada a la memoria](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/c1a41498cfb468b241c6196bd974191ffd860404)
 
+[Volver al índice](#indice)
+
+<a name="ficha4"></a>
+
 ### 7.4. Andrés Fernández Cordero — Desarrollo, backlog y trazabilidad
 
 #### Sprints 1 a 3
@@ -2899,6 +3106,10 @@ Al contrastar lo que se veía en pantalla con los criterios de aceptación, corr
 En el Sprint Final reuní los resultados de pruebas en una tabla y documenté la relación entre historias y pruebas. Corregí enlaces a la wiki y trabajé en las reflexiones de la memoria sobre cómo evolucionó la forma de planificar. También apliqué una corrección en Flask para leer la clave de sesión del entorno y dejar el modo de depuración desactivado por defecto. [Resultados y trazabilidad](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/2427691d9b12cce9ac38e36b5caa7713701e5ae8) · [Reflexión sobre la planificación](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/f7e44e605954549d42d44d94c529c47f60f97c9a) · [Configuración de Flask](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/74b808c43d35c7dc5fa647c4cd69a15c0db570ec)
 
 En la memoria reuní en un solo documento los apartados 2.1 a 2.5 y 2.7 a partir de lo que ya teníamos escrito entre todos, y redacté las reflexiones del 2.3 y el 2.4 sobre cómo cambiaron los resultados y nuestra forma de trabajar. Del 2.5 escribí un primer texto que Joaquín amplió después. [Apartados reunidos](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/df749ea8acfc6387e94cd08de1cbd7ad17eec824) · [Reflexión del 2.3](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/036fbcdf25b82d012bc214205a5a7fb1ae487e49) · [Reflexión del 2.4](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/commit/75e43b0c7bb8f67dfa29519efbf5aee2723a7b02)
+
+[Volver al índice](#indice)
+
+<a name="ficha5"></a>
 
 ### 7.5. Pablo Hernández Roldán — Horario de clases, usabilidad y modularización del backend
 
