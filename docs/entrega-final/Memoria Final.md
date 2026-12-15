@@ -6,10 +6,10 @@
 
 | Apartado | Acceso directo |
 |---|---|
-| [1. Introducción](#sec1) | Producto y objetivos |
+| [1. Introducción](#sec1) | [Producto y objetivos](#sec1) |
 | [2. Scrum](#sec2) | [Equipo](#scrum1) · [48 historias](#scrum2) · [Reviews](#scrum3) · [Retrospectivas](#scrum4) · [Planificación](#scrum5) · [Product Backlog](#scrum6) · [Sprint Backlog](#scrum7) · [GitHub](#scrum8) |
 | [3. Gestión](#sec3) | [Riesgos](#riesgos) · [Revisiones técnicas](#revisiones) · [Seguimiento de hallazgos](../rtf/Seguimiento.md) |
-| [4. Estimaciones](#sec4) | Desviaciones, ajustes y límites |
+| [4. Estimaciones](#sec4) | [Desviaciones, ajustes y límites](#sec4) |
 | [5. Código](#sec5) | [Resultados](#resultados) · [Repetir las pruebas](#repetir) · [Verificación de la entrega](Verificacion-de-la-release.md) |
 | [6. Uso de IA](#sec6) | [Ejemplos y decisiones del equipo](#ejemplosia) |
 | [7. Aportaciones](#sec7) | [Joaquín](#ficha1) · [Antonio](#ficha2) · [Yong Sheng](#ficha3) · [Andrés](#ficha4) · [Pablo](#ficha5) |
