@@ -3119,7 +3119,7 @@ En el arranque del proyecto participé en las reuniones iniciales del equipo par
 
 #### Sprint 2
 
-Durante este sprint me encargué de probar el funcionamiento inicial de la aplicación y de actualizar directamente la wiki del proyecto con capturas de pantalla para apoyar la presentación en clase, de modo que quedara constancia visual del avance real del producto. También creé y actualicé el pie de página de la wiki para unificar la navegación entre apartados. [Historial del pie de página](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/wiki/_Footer/_history)
+Durante este sprint me encargué de probar el funcionamiento inicial de la aplicación y de actualizar directamente la wiki del proyecto con capturas de pantalla para apoyar la presentación en clase, de modo que quedara constancia visual del avance real del producto. También creé y actualicé el pie de página de la wiki para unificar la navegación entre apartados. [Pie de página de la wiki del 19 de octubre](https://github.com/Qpalmer45/IS1-Planificador-de-Estudios/wiki/_Footer/33684c178ef4ec5f14c69f8b469e3fb56fbe7cce)
 
 Además, añadí comentarios al código existente para mejorar su legibilidad y facilitar que todos los integrantes del grupo entendiéramos el flujo entre las primeras vistas y el servidor antes de seguir ampliando funcionalidades.
 
