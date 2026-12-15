@@ -14,7 +14,7 @@ Para garantizar la coherencia funcional y el cumplimiento de los criterios **INV
     
 * **Disponibilidad semanal neta:** Tiempo útil real disponible para estudiar en una semana concreta. Se obtiene restando a la disponibilidad bruta recurrente del usuario (`HU02`) tanto su horario fijo de clases (`HU05`) como sus compromisos puntuales bloqueados para esa semana (`HU06`).
 
-* **Formulario:** Un formulario (en el contexto de vuestra aplicación web) es simplemente cualquier pantalla, cuadro o conjunto de campos donde el usuario escribe o selecciona datos y pulsa un botón para guardarlos o enviarlos.
+* **Formulario:** Un formulario es cualquier pantalla, cuadro o conjunto de campos de la aplicación donde el usuario escribe o selecciona datos y pulsa un botón para guardarlos o enviarlos.
   
 * **Hitos académicos vs. Objetivos de estudio:**
   * Las **asignaturas** (`HU01`) tienen un objetivo semanal de minutos deseados (`HU13`), dificultad y prioridad (`HU12`).
