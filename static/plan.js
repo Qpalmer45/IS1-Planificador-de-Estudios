@@ -6,10 +6,21 @@
   const week = document.getElementById("plan-week");
   const summary = document.getElementById("plan-summary");
   const dateInput = document.getElementById("plan-fecha");
-  // Fecha local: no usar toISOString(), que puede desplazar el día.
-  const now = new Date();
-  const localDate = new Date(now.getTime() - now.getTimezoneOffset() * 60000);
-  dateInput.value = localDate.toISOString().slice(0, 10);
+  // La API valida las fechas según el calendario de Madrid.
+  const parts = new Intl.DateTimeFormat("es-ES", {
+    timeZone: "Europe/Madrid", year: "numeric", month: "2-digit", day: "2-digit"
+  }).formatToParts(new Date());
+  const part = type => parts.find(p => p.type === type).value;
+  const today = [part("year"), part("month"), part("day")].join("-");
+  dateInput.value = today;
+  const dayOffset = n => new Date(Date.parse(today) + n * 86400000).toISOString().slice(0, 10);
+  dateInput.min = dayOffset(-7);
+  dateInput.max = dayOffset(365);
+  function showStatus(message, failed = false) {
+    feedback.classList.toggle("error", failed);
+    feedback.style.display = "block";
+    feedback.textContent = message;
+  }
 
   // Persistencia por usuario en este navegador.
   const userEmail = document.getElementById("user-email-display")?.textContent?.trim();
@@ -310,10 +321,17 @@
     try {
       const guardado = JSON.parse(localStorage.getItem(storageKey) || "null");
       if (!guardado || !guardado.plan || !Array.isArray(guardado.plan.dias) || guardado.plan.dias.length !== 7) return;
+      const start = guardado.parametros?.["plan-fecha"] || today;
+      const expired = start < dayOffset(-6) || start > dateInput.max || !Number.isFinite(Date.parse(start));
       for (const id of fields) {
+        if (expired && id === "plan-fecha") continue;
         if (typeof guardado.parametros?.[id] === "string") document.getElementById(id).value = guardado.parametros[id];
       }
       renderBlocks();
+      if (expired) {
+        showStatus("El horario guardado está fuera de fecha. Se ha seleccionado hoy. Pulsa Generar horario para actualizarlo.");
+        return;
+      }
       render(guardado.plan);
       renderHomePlan(guardado.plan);
       feedback.textContent = "Último horario recuperado. Si cambiaste asignaturas u objetivos, vuelve a generarlo.";
@@ -405,7 +423,7 @@
 
   form.addEventListener("submit", async event => {
     event.preventDefault();
-    feedback.textContent = "Generando horario…";
+    showStatus("Generando horario…");
     const params = {
       inicio: dateInput.value,
       desde: document.getElementById("plan-desde").value,
@@ -419,14 +437,15 @@
     button.disabled = true;
     try {
       const response = await fetch("/api/plan/semana", { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify(params) });
-      const data = await response.json();
+      if (response.status === 401 || response.redirected) throw new Error("Vuelve a iniciar sesión para generar el horario.");
+      const data = await response.json().catch(() => { throw new Error("Respuesta inesperada del servidor. Comprueba la terminal de Flask."); });
       if (!response.ok) throw new Error(data.error || "No se pudo generar el plan.");
       render(data);
       renderHomePlan(data);
-      feedback.textContent = "Horario generado y conservado en este navegador.";
+      showStatus(data.total_sesiones ? "Horario generado y conservado en este navegador." : "Sin sesiones. Revisa las asignaturas, la disponibilidad y los días bloqueados.");
       guardarPlan(data);
     } catch (error) {
-      feedback.textContent = error.message || "No se pudo conectar con el servidor.";
+      showStatus(error.message || "No se pudo conectar con el servidor.", true);
     } finally {
       button.disabled = false;
     }

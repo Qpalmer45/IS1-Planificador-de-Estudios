@@ -294,3 +294,25 @@ test("Inicio refleja el plan generado y lo restaura sin otra petición", async (
   expect(w.document.querySelectorAll(".home-study-plan-day")).toHaveLength(7);
   expect(w.fetch).toHaveBeenCalledTimes(1);
 });
+
+test("una semana caducada deja hoy seleccionado y permite volver a generar", async () => {
+  const w = setup({ok:false, json:async()=>({error:"Franja inválida"})});
+  const field = w.document.getElementById("plan-fecha");
+  const today = field.value;
+  w.localStorage.setItem("studyplan:plan-semanal:v1:test@example.com", JSON.stringify({
+    parametros:{"plan-fecha":"2000-01-01"}, plan:{dias:Array(7).fill({sesiones:[]})}
+  }));
+  vm.runInContext(source, vm.createContext(w));
+  expect(field.value).toBe(today);
+  expect(w.document.querySelector(".plan-mini-day").dataset.date).toBe(today);
+  expect(w.document.querySelectorAll(".plan-day")).toHaveLength(0);
+});
+test("el rechazo de Flask queda visible", async () => {
+  const w = setup({ok:false,json:async()=>({error:"Franja inválida"})});
+  w.document.getElementById("plan-form").dispatchEvent(new w.Event("submit",{cancelable:true}));
+  await new Promise(resolve=>setImmediate(resolve));
+  const alert=w.document.getElementById("plan-feedback");
+  expect(alert.style.display).toBe("block");
+  expect(alert.textContent).toBe("Franja inválida");
+  expect(alert.classList.contains("error")).toBe(true);
+});
